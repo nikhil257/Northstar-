@@ -719,6 +719,18 @@
 .input-field::placeholder {
   color: var(--color-gray-600);
 }
+/* Validation: message below the field and a red outline on the field itself */
+.form-error {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-danger);
+}
+.input-field[aria-invalid='true'] {
+  box-shadow:
+    inset 0 0 0 1px var(--color-danger),
+    4px 4px 34px 0 rgba(0, 0, 0, 0.05);
+}
 .input-field-textarea {
   display: block;
   height: 10.5rem; /* 168px */

@@ -132,6 +132,7 @@ export type ConnectSection = {
   fields?: ConnectField[];
   consentText?: string;
   buttonText?: string;
+  successMessage?: string;
 };
 
 export type CtaSection = {

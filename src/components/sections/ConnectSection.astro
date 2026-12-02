@@ -6,18 +6,29 @@ import type { ConnectSection } from './types';
 /**
  * Home "Connect with us" (Figma "home page" > Frame 2147294980, 1440 x 718).
  * Props mirror the future Sanity fields:
- * title, contacts[{ label, email }], fields[{ name, label, type, placeholder, required }], consentText, buttonText.
+ * title, contacts[{ label, email }], fields[{ name, label, type, placeholder, required }], consentText,
+ * buttonText, successMessage.
  *
- * Left: heading at the top, contact emails at the bottom (the column is as tall as the form).
- * Right: the blue form panel. Below 1024px the two stack. The form posts to PUBLIC_CONTACT_FORM_ACTION
- * (Formspree, Netlify Forms, your own endpoint); without it, submitting is blocked with a message.
+ * Left: heading at the top, contact emails at the bottom (each opens the user's mail app; they turn brand
+ * blue on hover). Right: the blue form panel. Below 1024px the two stack.
+ *
+ * Form: submitted with fetch to PUBLIC_CONTACT_FORM_ACTION (Formspree, Netlify Forms, your own endpoint).
+ * Required fields are checked on submit; each error shows in red below its field. On success the form is
+ * replaced by `successMessage`. Without PUBLIC_CONTACT_FORM_ACTION nothing is sent and a notice is shown.
  */
 interface Props {
   section: ConnectSection;
 }
 
 const { section } = Astro.props;
-const { title, contacts = [], fields = [], consentText, buttonText = 'Reach out to us' } = section;
+const {
+  title,
+  contacts = [],
+  fields = [],
+  consentText,
+  buttonText = 'Reach out to us',
+  successMessage = 'Thank you. We have received your submission our team will reach out to you.',
+} = section;
 
 const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
 ---
@@ -34,7 +45,10 @@ const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
               {contacts.map((c) => (
                 <li class="flex flex-col gap-1">
                   <p class="text-small text-foreground-muted">{c.label}</p>
-                  <a class="heading-h5 w-fit text-foreground" href={`mailto:${c.email}`}>
+                  <a
+                    class="heading-h5 w-fit text-foreground transition-colors duration-200 hover:text-primary focus-visible:text-primary"
+                    href={`mailto:${c.email}`}
+                  >
                     {c.email}
                   </a>
                 </li>
@@ -45,7 +59,7 @@ const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
       </div>
 
       <div class="bg-accent p-5 md:p-8 lg:w-[716px] lg:shrink-0">
-        <form id="connect-form" class="flex flex-col gap-6" method="post" action={formAction}>
+        <form id="connect-form" class="flex flex-col gap-6" method="post" action={formAction} novalidate>
           <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
             {
               fields.map((f) => (
@@ -61,6 +75,7 @@ const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
                       name={f.name}
                       placeholder={f.placeholder}
                       required={f.required}
+                      aria-required={f.required ? 'true' : undefined}
                       maxlength="5000"
                     />
                   ) : (
@@ -71,10 +86,12 @@ const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
                       name={f.name}
                       placeholder={f.placeholder}
                       required={f.required}
+                      aria-required={f.required ? 'true' : undefined}
                       maxlength="200"
                       autocomplete={f.autocomplete}
                     />
                   )}
+                  <p class="form-error" id={`connect-${f.name}-error`} data-label={f.label} hidden />
                 </div>
               ))
             }
@@ -93,23 +110,115 @@ const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
               )
             }
             <ButtonA text={buttonText} type="submit" class="self-start" />
-            <p id="connect-form-status" class="text-small text-foreground empty:hidden" role="status"></p>
+            <p id="connect-form-status" class="form-error empty:hidden" role="alert"></p>
           </div>
         </form>
+
+        <!-- Shown instead of the form after a successful submission -->
+        <div id="connect-success" class="hidden min-h-[200px] items-center outline-none lg:min-h-[514px]" role="status" tabindex="-1">
+          <p class="heading-h5 max-w-[520px]">{successMessage}</p>
+        </div>
       </div>
     </div>
   </Container>
 </section>
 
 <script>
-  // Without PUBLIC_CONTACT_FORM_ACTION the form has nowhere to go: block the submit so nothing is
-  // sent in the URL or lost silently.
   const form = document.getElementById('connect-form') as HTMLFormElement | null;
-  const status = document.getElementById('connect-form-status');
-  form?.addEventListener('submit', (event) => {
-    if (!form.getAttribute('action')) {
+  const successBox = document.getElementById('connect-success');
+  const formStatus = document.getElementById('connect-form-status');
+
+  if (form) {
+    const controls = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input.input-field, textarea.input-field'),
+    );
+    const errorOf = (el: HTMLElement) => document.getElementById(`${el.id}-error`) as HTMLElement | null;
+
+    const setError = (el: HTMLInputElement | HTMLTextAreaElement, message: string) => {
+      const error = errorOf(el);
+      if (!error) return;
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', error.id);
+      } else {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    };
+
+    // Returns an error message, or '' when the field is fine
+    const check = (el: HTMLInputElement | HTMLTextAreaElement): string => {
+      const label = errorOf(el)?.dataset.label ?? 'This field';
+      const value = el.value.trim();
+      if (el.required && !value) return `${label} is required.`;
+      if (value && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        return 'Please enter a valid email address.';
+      }
+      if (value && el.type === 'tel' && value.replace(/\D/g, '').length < 7) {
+        return 'Please enter a valid phone number.';
+      }
+      return '';
+    };
+
+    // Clear a field's error as soon as the person fixes it
+    controls.forEach((el) => {
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') setError(el, check(el));
+        if (formStatus) formStatus.textContent = '';
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (status) status.textContent = 'The contact form is not configured yet. Please email us instead.';
-    }
-  });
+      if (formStatus) formStatus.textContent = '';
+
+      let firstInvalid: HTMLElement | null = null;
+      controls.forEach((el) => {
+        const message = check(el);
+        setError(el, message);
+        if (message && !firstInvalid) firstInvalid = el;
+      });
+      if (firstInvalid) {
+        (firstInvalid as HTMLElement).focus();
+        return;
+      }
+
+      const showSuccess = () => {
+        form.classList.add('hidden');
+        successBox?.classList.remove('hidden');
+        successBox?.classList.add('flex');
+        successBox?.focus();
+      };
+
+      // Bots fill the hidden field: pretend it worked, send nothing
+      const honeypot = form.elements.namedItem('website') as HTMLInputElement | null;
+      if (honeypot?.value) return showSuccess();
+
+      // Without PUBLIC_CONTACT_FORM_ACTION there is nowhere to send the message
+      const action = form.getAttribute('action');
+      if (!action) {
+        if (formStatus) formStatus.textContent = 'The contact form is not configured yet. Please email us instead.';
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (button) button.disabled = true;
+      try {
+        const response = await fetch(action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        showSuccess();
+      } catch {
+        if (formStatus) formStatus.textContent = 'Something went wrong. Please try again or email us.';
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
 </script>
