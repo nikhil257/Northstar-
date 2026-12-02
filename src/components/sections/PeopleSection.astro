@@ -43,8 +43,8 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
                   loading="lazy"
                   class="aspect-[333/429] w-full object-cover"
                 />
-                <p class="heading-h5 mt-4 uppercase">{p.name}</p>
-                <p class="text-body mt-1 font-light uppercase">{p.designation}</p>
+                <p class="heading-h5 people-card-name mt-4 uppercase">{p.name}</p>
+                <p class="text-body people-card-role mt-1 font-light uppercase">{p.designation}</p>
               </li>
             ))}
           </ul>
@@ -129,6 +129,15 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
   }
   .people-slider {
     scrollbar-width: none;
+  }
+  /* card text is smaller from 768px down (tablet start and mobile) */
+  @media (max-width: 768px) {
+    .people-card-name {
+      font-size: 1rem;
+    }
+    .people-card-role {
+      font-size: 0.875rem;
+    }
   }
   .people-arrow {
     display: inline-flex;
