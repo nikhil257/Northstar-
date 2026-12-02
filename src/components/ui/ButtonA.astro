@@ -1,43 +1,47 @@
 ---
-import { cva } from 'class-variance-authority';
-
+/**
+ * Northstar button: pill label + notch + circular arrow (one shape in Figma).
+ * Colors come from `.button` / `.button-white` in global.css.
+ *
+ * - `text`: label
+ * - `variant`: 'black' (default, on light backgrounds) | 'white' (on blue)
+ * - `href`: renders an <a>; otherwise a <button>
+ */
 interface Props {
   text: string;
-  variant?: 'primary' | 'secondary' | 'nav';
+  variant?: 'black' | 'white';
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   class?: string;
 }
 
-const { text, variant = 'primary', href, type = 'button', class: className = '' } = Astro.props;
+const { text, variant = 'black', href, type = 'button', class: className = '' } = Astro.props;
 
-const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-full font-normal transition-colors duration-300 px-4 py-2',
-  {
-    variants: {
-      variant: {
-        primary: 'gap-2 bg-primary border border-secondary hover:bg-secondary text-white',
-        secondary: 'gap-2 bg-secondary border border-secondary hover:bg-primary text-white',
-        nav: 'bg-secondary border border-secondary hover:bg-primary text-white',
-      },
-    },
-    defaultVariants: {
-      variant: 'primary',
-    },
-  },
-);
-
-const styles = buttonVariants({ variant, class: className });
+const classes = ['button', variant === 'white' ? 'button-white' : '', className].filter(Boolean).join(' ');
 ---
 
 {
   href ? (
-    <a href={href} class={styles}>
-      {text}
+    <a href={href} class={classes}>
+      <span class="button-label">{text}</span>
+      <svg class="button-notch" viewBox="0 0 20.1846 25.6787" aria-hidden="true">
+        <path d="M0.282227 0C2.41771 3.24174 6.08854 5.38281 10.2607 5.38281C14.3973 5.38273 18.0414 3.27839 20.1846 0.0830078V25.1465C18.0414 21.9515 14.397 19.8477 10.2607 19.8477C5.8989 19.8477 2.08424 22.1871 0 25.6787V0H0.282227Z" />
+      </svg>
+      <svg class="button-icon" viewBox="0 0 42.7235 42.7235" fill="none" aria-hidden="true">
+        <rect width="42.7235" height="42.7235" rx="21.3618" />
+        <path d="M15 28L27 16M15 16H27V28" stroke-width="1.5" />
+      </svg>
     </a>
   ) : (
-    <button type={type} class={styles}>
-      {text}
+    <button type={type} class={classes}>
+      <span class="button-label">{text}</span>
+      <svg class="button-notch" viewBox="0 0 20.1846 25.6787" aria-hidden="true">
+        <path d="M0.282227 0C2.41771 3.24174 6.08854 5.38281 10.2607 5.38281C14.3973 5.38273 18.0414 3.27839 20.1846 0.0830078V25.1465C18.0414 21.9515 14.397 19.8477 10.2607 19.8477C5.8989 19.8477 2.08424 22.1871 0 25.6787V0H0.282227Z" />
+      </svg>
+      <svg class="button-icon" viewBox="0 0 42.7235 42.7235" fill="none" aria-hidden="true">
+        <rect width="42.7235" height="42.7235" rx="21.3618" />
+        <path d="M15 28L27 16M15 16H27V28" stroke-width="1.5" />
+      </svg>
     </button>
   )
 }

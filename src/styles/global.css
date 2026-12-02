@@ -5,39 +5,71 @@
   padding-inline: 1rem;
 }
 
+/*
+  NORTHSTAR DESIGN TOKENS
+  Source of truth: Figma file "Nikhil-s-Internal", section "Northstar - 26-10"
+  (home, Your First Cheque, News and insight frames, 1440px desktop).
+  Every desktop value below is measured from the design. Tablet and mobile
+  values are responsive scalings (clamp) and are NOT checked against a design.
+*/
 @theme {
   /*
-    Brand Colors
+    Brand colors (exact hex from Figma)
   */
-  --color-brand-primary: #4c3bcf;
-  --color-brand-secondary: #f5a623;
-  --color-brand-bg-primary: #fafafa;
-  --color-brand-bg-secondary: #f2f0fb;
-  --color-brand-bg-tertiary: var(--color-brand-primary);
-  --color-brand-text-dark: #0a0a0a;
-  --color-brand-text-light: #ffffff;
-  --color-brand-bg-beige: #f2f0fb;
-  --color-brand-orange: #f5a623;
-  --color-primary: var(--color-brand-primary);
-  --color-secondary: var(--color-brand-secondary);
-  --color-background: var(--color-brand-bg-primary);
-  --color-background-secondary: var(--color-brand-bg-secondary);
-  --color-background-tertiary: var(--color-brand-bg-tertiary);
-  --color-foreground: var(--color-brand-text-dark);
-  --color-text-dark: var(--color-brand-text-dark);
-  --color-text-light: var(--color-brand-text-light);
+  --color-brand-blue: #0963f3; /* hero background */
+  --color-brand-blue-deep: #0438bc; /* footer background, active tab */
+  --color-brand-blue-light: #b4cdf5; /* cards, contact panel, CTA block */
+  --color-brand-beige: #f2e6d3; /* tinted cards and panels */
+  --color-brand-black: #000000;
+  --color-brand-white: #ffffff;
+
+  /* Neutrals */
+  --color-gray-900: #363636; /* secondary text, checkbox border */
+  --color-gray-700: #595959; /* team list divider */
+  --color-gray-500: #909090; /* meta text (date, read more) */
+  --color-gray-300: #c3c3c3; /* placeholder, card border */
+  --color-gray-250: #cfcfcf; /* company card border */
+  --color-gray-200: #d7d7d7; /* dividers, inactive tab underline */
+  --color-gray-150: #d9d9d9; /* image placeholder */
+  --color-gray-100: #eaeaea; /* description text on blue */
+
+  /* Status */
+  --color-danger: #e80e2f; /* required asterisk */
+
+  /* Translucent surfaces and text (rgba values from Figma) */
+  --color-nav-surface: rgba(238, 238, 238, 0.2);
+  --color-on-dark-muted: rgba(255, 255, 255, 0.5); /* footer column labels */
+  --color-on-dark-legal: rgba(227, 227, 227, 0.6); /* footer legal row */
+  --color-footer-divider: #8a9ed3; /* footer rule */
+
+  /* Semantic tokens: use these in components */
+  --color-primary: var(--color-brand-blue);
+  --color-secondary: var(--color-brand-blue-deep);
+  --color-accent: var(--color-brand-blue-light);
+  --color-background: var(--color-brand-white);
+  --color-background-secondary: var(--color-brand-beige);
+  --color-background-tertiary: var(--color-brand-blue-deep);
+  --color-foreground: var(--color-brand-black);
+  --color-foreground-muted: var(--color-gray-900);
+  --color-text-dark: var(--color-brand-black);
+  --color-text-light: var(--color-brand-white);
+  --color-border: var(--color-gray-200);
 
   /*
-    Font Families
-    (Plus Jakarta Sans is the closest free Google Fonts match to Satoshi —
-    a similar geometric, rounded-terminal sans. Loaded via <link> in
-    Layout.astro.)
+    Font families
+    Geist: body, UI, headings h4-h6, stats. Loaded from Google Fonts in Layout.astro.
+    Zodiak: display headings, eyebrow, stat units. Self-hosted (@font-face below,
+    files in public/fonts/).
   */
-  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Zodiak", Georgia, "Times New Roman", serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
 
-  /* Border Radius */
-  --radius-default: 1rem;
+  /* Border radius (Figma) */
+  --radius-none: 0; /* cards, inputs, tabs are square in the design */
+  --radius-icon: 0.5rem; /* 8px icon tile */
+  --radius-tag: 3.125rem; /* 50px solid tag */
+  --radius-button: 2.733125rem; /* 43.733px button label */
+  --radius-nav: 6.875rem; /* 110px navbar pill */
 
   /* Custom breakpoints */
   --breakpoint-xsmall: 480px;
@@ -46,60 +78,50 @@
   --breakpoint-large: 1200px;
   --breakpoint-xlarge: 1440px;
 
-  --spacing-safe-x: 5%;
-
   /*
-    TYPOGRAPHY
+    Layout
+    Design frame is 1440px with 64px side padding => 1312px content width.
   */
-
-  --text-h1: clamp(2.5rem, 8vw, 4rem);
-  --text-h1--line-height: 110%;
-  --text-h1--letter-spacing: -0.02em;
-  --text-h1--font-weight: 500;
-
-  --text-h1-mobile: 2.5rem;
-  --text-h1-mobile--line-height: 110%;
-  --text-h1-mobile--letter-spacing: -0.02em;
-  --text-h1-mobile--font-weight: 500;
-
-  /* h2 */
-
-  --text-h2: clamp(3rem, 6vw, 6rem);
-  --text-h2--line-height: 100%;
-  --text-h2--letter-spacing: -0.03em;
-  --text-h2--font-weight: 500;
-
-  --text-h2-mobile: 2.125rem;
-  --text-h2-mobile--line-height: 100%;
-  --text-h2-mobile--letter-spacing: -0.02em;
-  --text-h2-mobile--font-weight: 500;
-
-  /*
-    Typography Paragraphs / Body
-  */
-
-  --text-p1-24: 1.5rem;
-  --text-p1-24--line-height: 110%;
-  --text-p1-24--letter-spacing: -0.01em;
-  --text-p1-24--font-weight: 500;
-
-  --text-p2-18-semibold: 1.125rem;
-  --text-p2-18-semibold--line-height: 120%;
-  --text-p2-18-semibold--letter-spacing: -0.01em;
-  --text-p2-18-semibold--font-weight: 600;
-
-  --text-p2-18-medium: 1.125rem;
-  --text-p2-18-medium--line-height: 130%;
-  --text-p2-18-medium--letter-spacing: -0.01em;
-  --text-p2-18-medium--font-weight: 500;
-
-  /* Containers */
+  --spacing-page-x: 4rem; /* 64px, desktop gutter */
+  --spacing-page-x-tablet: 2rem;
+  --spacing-page-x-mobile: 1.25rem;
+  --spacing-section: 5rem; /* 80px, most common section padding */
+  --spacing-section-lg: 6.25rem; /* 100px, e.g. "Why us" */
+  --spacing-section-sm: 3.75rem; /* 60px, e.g. testimonials, footer */
 
   --max-width-xsmall: 30rem; /* (480px) */
   --max-width-small: 48rem; /* (768px) */
   --max-width-medium: 62rem; /* (992px) */
   --max-width-large: 76.5rem; /* (1224px) */
-  --max-width-xlarge: 86rem; /* (1376px) */
+  --max-width-xlarge: 82rem; /* (1312px) design content width */
+
+  /*
+    Typography scale (desktop values measured at 1440; fluid below that)
+    Format: size / line-height / letter-spacing
+  */
+
+  /* Display numerals (Zodiak Light) */
+  --text-display-xl: clamp(8rem, 23.853vw, 21.4677rem); /* 343.483px, lh 0.7, -0.11em */
+  --text-display-lg: clamp(7rem, 18.593vw, 16.7338rem); /* 267.741px, lh 1.16, -0.11em */
+  --text-stat: clamp(4rem, 7.77vw, 6.9933rem); /* 111.892px Geist, lh 1, -0.07em */
+
+  /* Headings (Zodiak Light, capitalize) */
+  --text-display: clamp(2.75rem, 5vw, 4.5rem); /* 72px  lh 1.2   -0.05em (contact) */
+  --text-h1: clamp(2.5rem, 4.444vw, 4rem); /* 64px  lh 1.1   -0.02em (page title) */
+  --text-hero: clamp(2.5rem, 4.444vw, 4rem); /* 64px  lh 1.2   0 (home hero) */
+  --text-h2: clamp(2.25rem, 3.889vw, 3.5rem); /* 56px  lh 1.2   0 (section) */
+  --text-h3: clamp(1.75rem, 2.778vw, 2.5rem); /* 40px  lh 1.2   0 (sub-section) */
+
+  /* Stat units (Zodiak Regular) */
+  --text-unit-lg: clamp(1.75rem, 2.778vw, 2.5rem); /* 40px lh 1.5 -0.02em */
+  --text-unit: clamp(1.5rem, 2.222vw, 2rem); /* 32px lh 1.5 -0.03em */
+
+  /* Geist text */
+  --text-h4: 1.5rem; /* 24px Medium lh 1.5 +0.02em (card title, team name) */
+  --text-lead: 1.25rem; /* 20px lh 1.5 +0.02em (quote, email) */
+  --text-body: 1rem; /* 16px lh 1.5 +0.02em */
+  --text-small: 0.875rem; /* 14px lh 1.5 +0.02em (nav, tag, form) */
+  --text-meta: 0.75rem; /* 12px Medium lh 1.5 +0.02em uppercase */
 }
 
 @layer base {
@@ -108,19 +130,24 @@
   }
   h1,
   h2,
-  h3,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 300;
+  }
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
+    font-family: var(--font-body);
+    font-weight: 500;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    font-size: var(--text-sm);
-    letter-spacing: -0.03em;
+    font-size: var(--text-body);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
   }
 
   img {
@@ -141,16 +168,27 @@
    section/page should reach for before inventing a new class)
 ========================= */
 .padding-global {
-  padding-inline: 1.25rem;
+  padding-inline: var(--spacing-page-x-mobile);
 }
 @media (min-width: 768px) {
   .padding-global {
-    padding-inline: var(--spacing-safe-x);
+    padding-inline: var(--spacing-page-x-tablet);
+  }
+}
+@media (min-width: 1200px) {
+  .padding-global {
+    padding-inline: var(--spacing-page-x);
   }
 }
 
 .section-padding {
-  padding-block: 5rem;
+  padding-block: var(--spacing-section);
+}
+.section-padding-lg {
+  padding-block: var(--spacing-section-lg);
+}
+.section-padding-sm {
+  padding-block: var(--spacing-section-sm);
 }
 
 .container-small {
@@ -174,102 +212,271 @@
   width: 100%;
 }
 
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+/* Display numerals: "80", "56" */
+.display-xl,
+.display-lg {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  letter-spacing: -0.11em;
+}
+.display-xl {
+  font-size: var(--text-display-xl);
+  line-height: 0.7;
+}
+.display-lg {
+  font-size: var(--text-display-lg);
+  line-height: 1.16;
+}
+
+/* Testimonial stat: "92%", "3x" (Geist Regular) */
+.text-stat {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-stat);
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+/* Stat units: "million", "start up" (Zodiak Regular) */
+.stat-unit,
+.stat-unit-lg {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.stat-unit {
+  font-size: var(--text-unit);
+  letter-spacing: -0.03em;
+}
+.stat-unit-lg {
+  font-size: var(--text-unit-lg);
+  letter-spacing: -0.02em;
+}
+
+/* Headings: Zodiak Light, capitalized */
+.heading-display,
+.heading-h1,
+.heading-hero,
+.heading-h2,
+.heading-h3 {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  text-transform: capitalize;
+}
+.heading-display {
+  font-size: var(--text-display);
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
 .heading-h1 {
   font-size: var(--text-h1);
-  line-height: var(--text-h1--line-height);
-  letter-spacing: var(--text-h1--letter-spacing);
-  font-weight: var(--text-h1--font-weight);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.heading-hero {
+  font-size: var(--text-hero);
+  line-height: 1.2;
 }
 .heading-h2 {
   font-size: var(--text-h2);
-  line-height: var(--text-h2--line-height);
-  letter-spacing: var(--text-h2--letter-spacing);
-  font-weight: var(--text-h2--font-weight);
+  line-height: 1.2;
 }
 .heading-h3 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 105%;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  font-size: var(--text-h3);
+  line-height: 1.2;
 }
+
+/* Geist headings */
 .heading-h4 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  line-height: 110%;
-  letter-spacing: -0.01em;
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
   font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
 .heading-h5 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  line-height: 120%;
-  letter-spacing: -0.01em;
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
   font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
 .heading-h6 {
-  font-size: 1.125rem;
-  line-height: 130%;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
   font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
 
+/* Body text (Geist) */
+.text-lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
 .text-body {
-  font-size: 1rem;
-  line-height: 150%;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
 }
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+.text-small {
+  font-size: var(--text-small);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.text-meta {
+  font-size: var(--text-meta);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
-.button-primary,
-.button-secondary,
-.button-nav {
+/* Eyebrow: Zodiak Regular 16, uppercase, 0.1em ("Pioneers in", "Your First Cheque") */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Tags (section label with star): outline on light, solid on the people section */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.tag-outline {
+  border: 1px solid var(--color-foreground);
+  padding: 0.375rem 0.75rem;
+  font-size: var(--text-small);
+  color: var(--color-foreground);
+}
+.tag-solid {
+  border-radius: var(--radius-tag);
+  background-color: var(--color-foreground);
+  padding: 0.5rem 1rem;
+  font-size: var(--text-body);
+  color: var(--color-text-light);
+}
+
+/* =========================
+   BUTTON
+   Pill label + notch + circular arrow, one visual shape (Figma "Union").
+   Markup lives in ButtonA.astro. Colors come from two custom properties.
+========================= */
+.button {
+  --button-bg: var(--color-brand-black);
+  --button-fg: var(--color-brand-white);
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+.button:hover {
+  opacity: 0.85; /* hover is not specified in the design: assumed, confirm */
+}
+.button-white {
+  --button-bg: var(--color-brand-white);
+  --button-fg: var(--color-brand-black);
+}
+.button-label {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.75rem 1.75rem;
+  height: 2.6875rem; /* 43px */
+  margin-right: -5px;
+  padding: 6px 17px 7px 19px;
+  border-radius: var(--radius-button);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+  font-size: var(--text-body);
   font-weight: 500;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 29.7px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-.button-primary {
-  background-color: var(--color-primary);
-  color: var(--color-text-light);
-  border: 1px solid var(--color-secondary);
+.button-notch {
+  flex: none;
+  width: 20.185px;
+  height: 25.679px;
+  margin-right: -5px;
+  fill: var(--button-bg);
 }
-.button-primary:hover {
-  background-color: var(--color-secondary);
+.button-icon {
+  flex: none;
+  width: 42.724px;
+  height: 42.724px;
 }
-.button-secondary {
-  background-color: var(--color-secondary);
-  color: var(--color-text-light);
-  border: 1px solid var(--color-secondary);
+.button-icon rect {
+  fill: var(--button-bg);
 }
-.button-secondary:hover {
-  background-color: var(--color-primary);
-}
-.button-nav {
-  background-color: var(--color-secondary);
-  color: var(--color-text-light);
-  border: 1px solid var(--color-secondary);
-}
-.button-nav:hover {
-  background-color: var(--color-primary);
+.button-icon path {
+  stroke: var(--button-fg);
 }
 
-.input-field {
-  border-radius: 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--color-foreground) 15%, transparent);
-  padding: 0.625rem 0.875rem;
-  font-size: 0.9375rem;
-  background-color: white;
+/* =========================
+   FORMS
+========================= */
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-foreground);
 }
-.input-field:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
+.form-required {
+  color: var(--color-danger);
+}
+.input-field {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-none);
+  background-color: var(--color-brand-white);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-foreground);
+}
+.input-field::placeholder {
+  color: var(--color-gray-300);
+}
+.input-field:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 0;
+}
+.checkbox-field {
+  appearance: none;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--color-gray-900);
+  border-radius: var(--radius-none);
+  background-color: transparent;
+}
+.checkbox-field:checked {
+  background-color: var(--color-gray-900);
+  box-shadow: inset 0 0 0 3px var(--color-accent);
+}
+.checkbox-field:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
 }
 
 /* =========================

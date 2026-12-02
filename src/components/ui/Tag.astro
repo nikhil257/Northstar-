@@ -1,0 +1,21 @@
+---
+/**
+ * Section tag with a star: "About us", "Why us", "Our people".
+ * - `variant`: 'outline' (default, 18px star) | 'solid' (black pill, 23px star)
+ */
+interface Props {
+  variant?: 'outline' | 'solid';
+  class?: string;
+}
+
+const { variant = 'outline', class: className = '' } = Astro.props;
+const size = variant === 'solid' ? 23 : 18;
+const classes = ['tag', variant === 'solid' ? 'tag-solid' : 'tag-outline', className].filter(Boolean).join(' ');
+---
+
+<p class={classes}>
+  <svg width={size} height={size} viewBox="0 0 17.119 16.2812" fill="currentColor" aria-hidden="true">
+    <path d="M8.55951 0L10.5801 6.21885H17.119L11.8289 10.0623L13.8496 16.2812L8.55951 12.4377L3.26944 16.2812L5.29007 10.0623L0 6.21885H6.53888L8.55951 0Z" />
+  </svg>
+  <slot />
+</p>

@@ -2,25 +2,24 @@
 import ButtonA from '../ui/ButtonA.astro';
 
 const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/first-cheque#portfolio', label: 'Portfolio' },
+  { href: '/first-cheque', label: 'First Cheque' },
+  { href: '/news-and-insights', label: 'News and Insights' },
 ];
 ---
 
-<header class="fixed left-0 top-0 z-50 w-full px-4 py-4 md:px-6">
+<header class="fixed left-0 top-5 z-50 w-full px-4 md:px-6">
   <div
-    class="relative z-50 mx-auto flex max-w-[1200px] items-center justify-between rounded-full bg-black/70 px-5 py-2.5 text-white shadow-lg backdrop-blur-md md:px-6"
+    class="relative z-50 mx-auto flex max-w-[1161px] items-center justify-between rounded-nav bg-nav-surface py-4 pl-8 pr-4 text-white"
   >
-    <a href="/" aria-label="Flowdojo home" class="flex items-center">
-      <img src="/images/flowdojo-logo.png" alt="Flowdojo" class="h-6 w-auto" />
+    <a href="/" aria-label="Northstar home" class="flex w-[161px] items-center">
+      <img src="/images/brand/northstar-logo.svg" alt="Northstar" width="160" height="30" class="h-[30px] w-auto" />
     </a>
 
-    <nav class="hidden items-center gap-1 text-sm font-medium md:flex">
+    <nav class="hidden items-center gap-6 text-small md:flex">
       {
         navItems.map((item) => (
-          <a href={item.href} class="rounded-full px-4 py-2 transition hover:bg-white/10">
+          <a href={item.href} class="transition-opacity hover:opacity-75">
             {item.label}
           </a>
         ))
@@ -28,14 +27,14 @@ const navItems = [
     </nav>
 
     <div class="hidden md:block">
-      <ButtonA href="/contact" text="Get Started" variant="primary" />
+      <ButtonA href="/contact" text="Contact us" variant="white" />
     </div>
 
     <!-- Mobile menu toggle: Menu/Close text swap + plus-to-cross icon -->
     <button
       type="button"
       id="nav-menu-toggle"
-      class="menu-toggle-btn relative z-60 flex items-center gap-2 rounded-full bg-white/10 py-2 pl-4 pr-2 text-sm font-medium md:hidden"
+      class="menu-toggle-btn relative z-60 flex items-center gap-2 rounded-full bg-white/20 py-2 pl-4 pr-2 text-small font-medium md:hidden"
       aria-label="Open menu"
       aria-expanded="false"
     >
@@ -62,17 +61,17 @@ const navItems = [
   <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 hidden" aria-hidden="true">
     <div class="mobile-menu-scrim absolute inset-0 bg-black/50 opacity-0"></div>
 
-    <nav class="mobile-menu-panel absolute inset-y-0 right-0 flex w-full flex-col justify-center overflow-hidden bg-foreground px-8 text-white">
+    <nav class="mobile-menu-panel absolute inset-y-0 right-0 flex w-full flex-col justify-center overflow-hidden bg-secondary px-8 text-white">
       <div class="mobile-menu-backdrop absolute inset-0 -z-10">
         <div class="mobile-menu-layer absolute inset-0 bg-primary"></div>
-        <div class="mobile-menu-layer absolute inset-0 bg-foreground"></div>
+        <div class="mobile-menu-layer absolute inset-0 bg-secondary"></div>
       </div>
 
       <ul class="flex flex-col">
         {
           navItems.map((item) => (
-            <li class="overflow-hidden border-b border-white/10 py-2 first:border-t">
-              <a href={item.href} class="mobile-nav-link mobile-nav-link-text block py-3 font-heading text-4xl leading-none transition-colors hover:text-secondary">
+            <li class="overflow-hidden border-b border-white/20 py-2 first:border-t">
+              <a href={item.href} class="mobile-nav-link mobile-nav-link-text block py-3 font-heading text-4xl font-light leading-none transition-opacity hover:opacity-75">
                 {item.label}
               </a>
             </li>
@@ -81,7 +80,7 @@ const navItems = [
       </ul>
 
       <div class="mobile-nav-link mobile-nav-link-text mt-8">
-        <ButtonA href="/contact" text="Get Started" variant="primary" class="min-h-14 px-8 text-lg" />
+        <ButtonA href="/contact" text="Contact us" variant="white" />
       </div>
     </nav>
   </div>

@@ -1,0 +1,319 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import Tag from '../components/ui/Tag.astro';
+import ButtonA from '../components/ui/ButtonA.astro';
+
+const meta = { title: 'Style guide | Northstar', noIndex: true, canonical: '' };
+
+// Hex values are shown for reference only; swatches render from the CSS tokens.
+const brandColors = [
+  { token: '--color-brand-blue', hex: '#0963f3', use: 'Hero background (semantic: primary)' },
+  { token: '--color-brand-blue-deep', hex: '#0438bc', use: 'Footer, active tab (semantic: secondary)' },
+  { token: '--color-brand-blue-light', hex: '#b4cdf5', use: 'Cards, contact panel (semantic: accent)' },
+  { token: '--color-brand-beige', hex: '#f2e6d3', use: 'Tinted cards and panels' },
+  { token: '--color-brand-black', hex: '#000000', use: 'Text, buttons, tags' },
+  { token: '--color-brand-white', hex: '#ffffff', use: 'Page background, text on blue' },
+];
+
+const neutrals = [
+  { token: '--color-gray-900', hex: '#363636', use: 'Secondary text, checkbox border' },
+  { token: '--color-gray-700', hex: '#595959', use: 'Team list divider' },
+  { token: '--color-gray-500', hex: '#909090', use: 'Meta text (date, read more)' },
+  { token: '--color-gray-300', hex: '#c3c3c3', use: 'Placeholder, card border' },
+  { token: '--color-gray-250', hex: '#cfcfcf', use: 'Company card border' },
+  { token: '--color-gray-200', hex: '#d7d7d7', use: 'Dividers, inactive tab underline' },
+  { token: '--color-gray-150', hex: '#d9d9d9', use: 'Image placeholder' },
+  { token: '--color-gray-100', hex: '#eaeaea', use: 'Description text on blue' },
+  { token: '--color-danger', hex: '#e80e2f', use: 'Required asterisk' },
+  { token: '--color-nav-surface', hex: 'rgba(238,238,238,.2)', use: 'Navbar pill on hero' },
+  { token: '--color-on-dark-muted', hex: 'rgba(255,255,255,.5)', use: 'Footer column labels' },
+  { token: '--color-on-dark-legal', hex: 'rgba(227,227,227,.6)', use: 'Footer legal row' },
+  { token: '--color-footer-divider', hex: '#8a9ed3', use: 'Footer rule' },
+];
+
+const headings = [
+  { cls: 'heading-display', spec: 'Zodiak Light · 72 / 1.2 / -0.05em', sample: 'Connect with us.' },
+  { cls: 'heading-h1', spec: 'Zodiak Light · 64 / 1.1 / -0.02em', sample: 'The first “Yes” to your build to last journey' },
+  { cls: 'heading-hero', spec: 'Zodiak Light · 64 / 1.2 / 0', sample: 'early-stage AI, infrastructure, and deep-tech.' },
+  { cls: 'heading-h2', spec: 'Zodiak Light · 56 / 1.2 / 0', sample: 'We back the companies shaping the future of technology.' },
+  { cls: 'heading-h3', spec: 'Zodiak Light · 40 / 1.2 / 0', sample: 'Companies with $100M+ revenue' },
+  { cls: 'heading-h4', spec: 'Geist Medium · 24 / 1.5 / +0.02em', sample: 'Founder-led community' },
+  { cls: 'heading-h5', spec: 'Geist Medium · 20 / 1.5 / +0.02em', sample: 'hello@northstar.vc' },
+  { cls: 'heading-h6', spec: 'Geist Medium · 16 / 1.5 / +0.02em', sample: 'Spotlights' },
+];
+
+const bodies = [
+  { cls: 'text-lead', spec: 'Geist Regular · 20 / 1.5 / +0.02em', sample: '“Northstar understood our vision from day one.”' },
+  { cls: 'text-body', spec: 'Geist Regular · 16 / 1.5 / +0.02em', sample: 'We invest early in bold ideas with the potential to transform industries, combining capital, conviction, and a long-term perspective.' },
+  { cls: 'text-small', spec: 'Geist Regular · 14 / 1.5 / +0.02em', sample: 'I’m happy to receive occasional updates from Northstar.' },
+  { cls: 'text-meta', spec: 'Geist Medium · 12 / 1.5 / +0.02em · uppercase', sample: 'October 24, 2026 | AI & Tech' },
+];
+
+const radii = [
+  { token: '--radius-none', value: '0', use: 'Cards, inputs, tabs', cls: 'rounded-none' },
+  { token: '--radius-icon', value: '8px', use: 'Icon tile', cls: 'rounded-icon' },
+  { token: '--radius-tag', value: '50px', use: 'Solid tag', cls: 'rounded-tag' },
+  { token: '--radius-nav', value: '110px', use: 'Navbar pill', cls: 'rounded-nav' },
+];
+
+const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
+---
+
+<Layout meta={meta}>
+  <main class="bg-background">
+    <!-- Header band: shows the white-on-blue context -->
+    <section class="bg-primary pb-20 pt-40 text-white">
+      <Container>
+        <Eyebrow class="mb-4">Northstar</Eyebrow>
+        <h1 class="heading-h1 max-w-[760px]">Style guide</h1>
+        <p class="text-body mt-6 max-w-[504px]">
+          Every value on this page is read from the CSS tokens in <code>src/styles/global.css</code>. Desktop values are measured from the
+          Figma file; tablet and mobile are fluid scalings that are not checked against a design.
+        </p>
+      </Container>
+    </section>
+
+    <!-- Colors -->
+    <section class="section-padding">
+      <Container>
+        <Tag class="mb-4">Colors</Tag>
+        <h2 class="heading-h2 mb-10">Brand and neutrals</h2>
+
+        <h3 class="heading-h4 mb-4">Brand</h3>
+        <div class="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            brandColors.map((c) => (
+              <div class="border border-border">
+                <div class="h-28" style={`background: var(${c.token})`} />
+                <div class="p-4">
+                  <p class="heading-h6">{c.hex}</p>
+                  <p class="text-small text-foreground-muted">{c.token}</p>
+                  <p class="text-small text-foreground-muted">{c.use}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <h3 class="heading-h4 mb-4">Neutrals, status and translucent</h3>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            neutrals.map((c) => (
+              <div class="border border-border">
+                <div class="h-16 bg-secondary">
+                  <div class="h-full" style={`background: var(${c.token})`} />
+                </div>
+                <div class="p-4">
+                  <p class="heading-h6">{c.hex}</p>
+                  <p class="text-small text-foreground-muted">{c.token}</p>
+                  <p class="text-small text-foreground-muted">{c.use}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </Container>
+    </section>
+
+    <!-- Typography -->
+    <section class="section-padding bg-background-secondary">
+      <Container>
+        <Tag class="mb-4">Typography</Tag>
+        <h2 class="heading-h2 mb-4">Zodiak and Geist</h2>
+        <p class="text-body mb-12 max-w-[640px] text-foreground-muted">
+          Zodiak (Light 300, Regular 400) carries display headings, the eyebrow and stat units. Geist (300-700) carries everything else.
+        </p>
+
+        <div class="divide-y divide-border border-y border-border">
+          {
+            headings.map((h) => (
+              <div class="grid gap-3 py-8 lg:grid-cols-[280px_1fr] lg:gap-10">
+                <div>
+                  <p class="heading-h6">.{h.cls}</p>
+                  <p class="text-small text-foreground-muted">{h.spec}</p>
+                </div>
+                <p class={h.cls}>{h.sample}</p>
+              </div>
+            ))
+          }
+          <div class="grid gap-3 py-8 lg:grid-cols-[280px_1fr] lg:gap-10">
+            <div>
+              <p class="heading-h6">.eyebrow</p>
+              <p class="text-small text-foreground-muted">Zodiak Regular · 16 / 1 / +0.1em · uppercase</p>
+            </div>
+            <Eyebrow>Pioneers in</Eyebrow>
+          </div>
+          {
+            bodies.map((b) => (
+              <div class="grid gap-3 py-8 lg:grid-cols-[280px_1fr] lg:gap-10">
+                <div>
+                  <p class="heading-h6">.{b.cls}</p>
+                  <p class="text-small text-foreground-muted">{b.spec}</p>
+                </div>
+                <p class={`${b.cls} max-w-[640px]`}>{b.sample}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <h3 class="heading-h4 mb-6 mt-16">Display numerals and stats</h3>
+        <div class="grid gap-10 lg:grid-cols-2">
+          <div class="overflow-hidden bg-background p-6">
+            <p class="text-small mb-2 text-foreground-muted">.display-lg · Zodiak Light · 267.741 / 1.16 / -0.11em</p>
+            <div class="flex items-end gap-4">
+              <span class="display-lg">80</span>
+              <span class="stat-unit pb-6">million</span>
+            </div>
+            <p class="text-small mt-2 text-foreground-muted">.stat-unit · Zodiak Regular · 32 / 1.5 / -0.03em</p>
+          </div>
+          <div class="overflow-hidden bg-background p-6">
+            <p class="text-small mb-2 text-foreground-muted">.text-stat · Geist Regular · 111.892 / 1 / -0.07em</p>
+            <span class="text-stat">92%</span>
+            <p class="text-body mt-2">year-on-year revenue growth</p>
+          </div>
+          <div class="overflow-hidden bg-background p-6 lg:col-span-2">
+            <p class="text-small mb-2 text-foreground-muted">.display-xl · Zodiak Light · 343.483 / 0.7 / -0.11em &nbsp;·&nbsp; .stat-unit-lg · 40 / 1.5 / -0.02em</p>
+            <div class="flex items-end gap-4">
+              <span class="display-xl">56</span>
+              <span class="stat-unit-lg pb-4">Start ups</span>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <!-- Buttons and tags -->
+    <section class="section-padding">
+      <Container>
+        <Tag class="mb-4">UI elements</Tag>
+        <h2 class="heading-h2 mb-10">Buttons, tags, tabs</h2>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div class="border border-border p-8">
+            <p class="heading-h6 mb-1">Button · black</p>
+            <p class="text-small mb-6 text-foreground-muted">On light backgrounds. Geist Medium 16 / 29.7 / -0.03em, 43px tall.</p>
+            <ButtonA text="See all companies" href="#" />
+          </div>
+          <div class="bg-primary p-8 text-white">
+            <p class="heading-h6 mb-1">Button · white</p>
+            <p class="text-small mb-6 text-on-dark-legal">On blue backgrounds (navbar, hero).</p>
+            <ButtonA text="Contact us" href="#" variant="white" />
+          </div>
+          <div class="border border-border p-8">
+            <p class="heading-h6 mb-1">Tag · outline</p>
+            <p class="text-small mb-6 text-foreground-muted">Geist Regular 14, uppercase, 1px black border, 18px star.</p>
+            <Tag>About us</Tag>
+          </div>
+          <div class="border border-border p-8">
+            <p class="heading-h6 mb-1">Tag · solid</p>
+            <p class="text-small mb-6 text-foreground-muted">Geist Regular 16, uppercase, black pill, 23px star.</p>
+            <Tag variant="solid">Our people</Tag>
+          </div>
+        </div>
+
+        <h3 class="heading-h4 mb-4 mt-12">Tabs</h3>
+        <div class="flex max-w-[640px]">
+          <div class="heading-h6 flex-1 border-b border-secondary px-3 py-3 text-secondary">All</div>
+          <div class="heading-h6 flex-1 border-b border-border px-3 py-3">Spotlights</div>
+          <div class="heading-h6 flex-1 border-b border-border px-3 py-3">Insights</div>
+        </div>
+        <p class="text-small mt-2 text-foreground-muted">Geist Medium 16, 12px vertical padding, 1px underline: #0438bc active, #d7d7d7 inactive.</p>
+      </Container>
+    </section>
+
+    <!-- Forms -->
+    <section class="section-padding bg-background-secondary">
+      <Container>
+        <Tag class="mb-4">Forms</Tag>
+        <h2 class="heading-h2 mb-10">Contact form</h2>
+
+        <form class="bg-accent px-6 py-8 lg:max-w-[716px]" onsubmit="return false">
+          <div class="grid gap-6 sm:grid-cols-2">
+            <label>
+              <span class="form-label">Full name <span class="form-required">*</span></span>
+              <input class="input-field" type="text" name="name" placeholder="Your full name" autocomplete="name" />
+            </label>
+            <label>
+              <span class="form-label">Email <span class="form-required">*</span></span>
+              <input class="input-field" type="email" name="email" placeholder="Your email" autocomplete="email" />
+            </label>
+            <label class="sm:col-span-2">
+              <span class="form-label">Message <span class="form-required">*</span></span>
+              <textarea class="input-field h-[168px]" name="message" placeholder="Tell us what are you building."></textarea>
+            </label>
+          </div>
+          <label class="mt-6 flex items-center gap-2 text-small">
+            <input class="checkbox-field" type="checkbox" name="updates" />
+            I’m happy to receive occasional updates from the Northstar.
+          </label>
+          <div class="mt-6">
+            <ButtonA text="Reach out to us" type="submit" />
+          </div>
+        </form>
+        <p class="text-small mt-4 text-foreground-muted">
+          Inputs: white fill, 12 / 16px padding, 14px text, #c3c3c3 placeholder, no border or radius. Labels 16px with a #e80e2f asterisk.
+        </p>
+      </Container>
+    </section>
+
+    <!-- Radius, spacing, containers -->
+    <section class="section-padding">
+      <Container>
+        <Tag class="mb-4">Structure</Tag>
+        <h2 class="heading-h2 mb-10">Radius, spacing, layout</h2>
+
+        <h3 class="heading-h4 mb-4">Radius</h3>
+        <div class="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            radii.map((r) => (
+              <div>
+                <div class={`h-24 bg-primary ${r.cls}`} />
+                <p class="heading-h6 mt-3">{r.value}</p>
+                <p class="text-small text-foreground-muted">{r.token}</p>
+                <p class="text-small text-foreground-muted">{r.use}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <h3 class="heading-h4 mb-2">Spacing</h3>
+        <p class="text-small mb-4 text-foreground-muted">
+          All design gaps sit on Tailwind's 4px scale: 4, 8, 12, 16, 24, 32, 40, 60, 72, 80. Use <code>gap-*</code>, <code>p-*</code>.
+        </p>
+        <div class="mb-12 space-y-2">
+          {
+            spacing.map((n) => (
+              <div class="flex items-center gap-4">
+                <span class="text-small w-12 text-foreground-muted">{n}px</span>
+                <span class="h-4 bg-primary" style={`width:${n}px`} />
+              </div>
+            ))
+          }
+        </div>
+
+        <h3 class="heading-h4 mb-4">Layout</h3>
+        <div class="overflow-x-auto">
+          <table class="text-small w-full min-w-[560px] border-collapse text-left">
+            <thead>
+              <tr class="border-b border-border">
+                <th class="py-2 pr-4 font-medium">Token / class</th>
+                <th class="py-2 pr-4 font-medium">Value</th>
+                <th class="py-2 font-medium">Use</th>
+              </tr>
+            </thead>
+            <tbody class="text-foreground-muted">
+              <tr class="border-b border-border"><td class="py-2 pr-4">.container-xlarge</td><td class="pr-4">max 1312px</td><td>Page content (1440 frame, 64px gutters)</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-4">.padding-global</td><td class="pr-4">20px / 32px / 64px</td><td>Gutter: mobile / ≥768 / ≥1200</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-4">.section-padding</td><td class="pr-4">80px</td><td>Default section vertical padding</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-4">.section-padding-lg</td><td class="pr-4">100px</td><td>"Why us"</td></tr>
+              <tr class="border-b border-border"><td class="py-2 pr-4">.section-padding-sm</td><td class="pr-4">60px</td><td>Testimonials, footer</td></tr>
+              <tr><td class="py-2 pr-4">Breakpoints</td><td class="pr-4">480 / 768 / 992 / 1200 / 1440</td><td>Mobile first</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </Container>
+    </section>
+  </main>
+</Layout>
