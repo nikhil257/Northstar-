@@ -49,6 +49,15 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
             ))}
           </ul>
 
+          <div class="mt-6 flex gap-3 lg:hidden" data-people-controls>
+            <button type="button" class="people-arrow" data-people-prev aria-label="Previous person">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="M11 18l-6-6 6-6" /></svg>
+            </button>
+            <button type="button" class="people-arrow" data-people-next aria-label="Next person">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+
           {/* Desktop: hover list + one sliding image window */}
           <div class="people relative mt-[120px] hidden lg:block" data-people>
             <ul>
@@ -120,6 +129,30 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
   }
   .people-slider {
     scrollbar-width: none;
+  }
+  .people-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-foreground);
+    border-radius: 50%;
+    color: var(--color-foreground);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      opacity 0.3s ease;
+  }
+  .people-arrow:hover:not(:disabled) {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+  .people-arrow:disabled {
+    opacity: 0.25;
+    cursor: default;
   }
   .people-slider::-webkit-scrollbar {
     display: none;
@@ -233,5 +266,29 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     list.addEventListener('mouseleave', () => {
       win.classList.remove('is-visible');
     });
+  }
+
+  // Slider arrows (below 1024px): scroll one card at a time, disable at either end
+  const slider = document.querySelector<HTMLElement>('.people-slider');
+  const prev = document.querySelector<HTMLButtonElement>('[data-people-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-people-next]');
+  if (slider && prev && next) {
+    const cards = Array.from(slider.querySelectorAll<HTMLElement>('li'));
+    const padding = () => parseFloat(getComputedStyle(slider).scrollPaddingLeft) || 0;
+    // how far a card's left edge is from where a snapped card sits (negative = scrolled past it)
+    const offsetOf = (card: HTMLElement) =>
+      card.getBoundingClientRect().left - slider.getBoundingClientRect().left - padding();
+    const goTo = (card: HTMLElement | undefined) => {
+      if (card) slider.scrollTo({ left: slider.scrollLeft + offsetOf(card), behavior: 'smooth' });
+    };
+    const update = () => {
+      prev.disabled = slider.scrollLeft <= 1;
+      next.disabled = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 1;
+    };
+    prev.addEventListener('click', () => goTo([...cards].reverse().find((card) => offsetOf(card) < -4)));
+    next.addEventListener('click', () => goTo(cards.find((card) => offsetOf(card) > 4)));
+    slider.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 </script>

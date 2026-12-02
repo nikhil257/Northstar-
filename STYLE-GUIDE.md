@@ -120,7 +120,7 @@ Pill, `max-width 1161px`, `top: 20px`, `rgba(238,238,238,.2)` fill, 110px radius
 
 ### People list (`PeopleSection`)
 
-Rows: Geist 24 uppercase (+0.02em), name Medium and designation Light, `#595959` bottom border, `12px` vertical padding, 20% opacity until hovered or focused. One 333 × 429 image window sits over the list (15px above the first row); the photo slides in from the top when the pointer moves down and from the bottom when it moves up. Below 1024px it becomes a scroll-snap slider of cards. The hover motion is a project spec, not taken from Figma.
+Rows: Geist 24 uppercase (+0.02em), name Medium and designation Light, `#595959` bottom border, `12px` vertical padding, 20% opacity until hovered or focused. One 333 × 429 image window sits over the list (15px above the first row); the photo slides in from the top when the pointer moves down and from the bottom when it moves up. Below 1024px it becomes a scroll-snap slider of cards with previous / next arrow buttons (44px circles, 1px black border, disabled at either end). The hover motion is a project spec, not taken from Figma.
 
 ### Forms
 
