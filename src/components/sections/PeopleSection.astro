@@ -102,7 +102,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
   .people-window.is-visible {
     opacity: 1;
   }
-  /* every person's photo is stacked in the window; only the active one is visible */
+  /* every person's photo is stacked in the window; the active one is revealed with clip-path */
   .people-photo {
     position: absolute;
     inset: 0;
@@ -110,11 +110,13 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     height: 100%;
     max-width: none;
     object-fit: cover;
-    opacity: 0;
-    transition: opacity 0.4s ease; /* keep in sync with FADE_MS in the script */
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1); /* keep in sync with REVEAL_MS */
   }
-  .people-photo.is-active {
-    opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .people-photo {
+      transition: none;
+    }
   }
   .people-slider {
     scrollbar-width: none;
@@ -163,17 +165,21 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     });
     const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-person]'));
     const photos = Array.from(win.querySelectorAll<HTMLElement>('.people-photo'));
-    // Crossfade: the new photo fades in ON TOP of the old one, which stays fully opaque underneath
-    // until the fade is done (so the window never dips through to the background).
-    const FADE_MS = 400;
+    // The new photo is revealed with clip-path ON TOP of the old one, which stays fully visible
+    // underneath until the reveal is done. Pointer moving down the list: reveals from the top
+    // downward; moving up: from the bottom upward.
+    const REVEAL_MS = 500;
+    const HIDDEN_FROM_TOP = 'inset(0 0 100% 0)';
+    const HIDDEN_FROM_BOTTOM = 'inset(100% 0 0 0)';
     let current = -1;
     let layer = 1;
     let cleanup: number | undefined;
 
+    // change a style without animating it
     const instant = (photo: HTMLElement, fn: () => void) => {
       photo.style.transition = 'none';
       fn();
-      void photo.offsetWidth; // apply without animating
+      void photo.offsetWidth;
       photo.style.transition = '';
     };
 
@@ -183,21 +189,26 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
         const photo = photos[i];
         window.clearTimeout(cleanup);
 
-        // if this photo is still lying under the newest one, restart it from 0 so it can fade in
-        if (photo.classList.contains('is-active')) instant(photo, () => photo.classList.remove('is-active'));
-
-        photo.style.zIndex = String(++layer);
+        const movingDown = current === -1 || i > current;
+        instant(photo, () => {
+          photo.style.clipPath = movingDown ? HIDDEN_FROM_TOP : HIDDEN_FROM_BOTTOM;
+          photo.style.zIndex = String(++layer);
+        });
         photo.classList.add('is-active');
+        photo.style.clipPath = 'inset(0 0 0 0)';
         current = i;
 
-        // after the fade, switch off every photo that is now fully covered
+        // after the reveal, hide every photo that is now fully covered
         cleanup = window.setTimeout(() => {
           photos.forEach((other, k) => {
             if (k !== current && other.classList.contains('is-active')) {
-              instant(other, () => other.classList.remove('is-active'));
+              instant(other, () => {
+                other.classList.remove('is-active');
+                other.style.clipPath = '';
+              });
             }
           });
-        }, FADE_MS + 30);
+        }, REVEAL_MS + 30);
       });
     });
 
