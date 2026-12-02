@@ -85,7 +85,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
   .person:hover {
     opacity: 1;
   }
-  /* Figma: 333 x 429 window, 12.5px left of centre. It follows the pointer vertically (JS sets translateY). */
+  /* Figma: 333 x 429 window, 12.5px left of centre. It follows the pointer vertically (JS sets the translate). */
   .people-window {
     position: absolute;
     top: 0;
@@ -127,7 +127,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
 </style>
 
 <script>
-  // The image window follows the pointer vertically while it is inside the list (listeners on the
+  // The image window follows the pointer vertically (and drifts up to 20px sideways) inside the list (listeners on the
   // list container). Each row shows its own photo on mouseenter; there is no row mouseleave.
   const list = document.querySelector<HTMLElement>('[data-people]');
   if (list) {
@@ -135,34 +135,52 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const SMOOTHING = 0.18; // 0..1, how fast the window catches up with the pointer
 
-    let target = 0; // where the window should be (px from the top of the list)
+    const MAX_X = 20; // px the window may drift sideways (left edge of the list = -20, right edge = +20)
+
+    let targetY = 0; // where the window should be (px from the top of the list)
+    let targetX = 0;
     let y = 0; // where it is now
+    let x = 0;
     let frame = 0;
 
-    // keep the window inside the list
+    // keep the window inside the list vertically
     const clamp = (value: number) => Math.min(Math.max(value, 0), list.offsetHeight - win.offsetHeight);
-    // centre the window on the pointer
-    const targetFor = (clientY: number) => clamp(clientY - list.getBoundingClientRect().top - win.offsetHeight / 2);
+    // centre the window on the pointer vertically; drift sideways with the pointer across the list width
+    const targetYFor = (clientY: number) => clamp(clientY - list.getBoundingClientRect().top - win.offsetHeight / 2);
+    const targetXFor = (clientX: number) => {
+      const rect = list.getBoundingClientRect();
+      const t = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+      return (t - 0.5) * 2 * MAX_X;
+    };
 
+    const place = () => {
+      win.style.transform = `translate(${x}px, ${y}px)`;
+    };
     const render = () => {
-      y += (target - y) * (reduceMotion.matches ? 1 : SMOOTHING);
-      if (Math.abs(target - y) < 0.1) y = target;
-      win.style.transform = `translateY(${y}px)`;
-      frame = y === target ? 0 : requestAnimationFrame(render);
+      const k = reduceMotion.matches ? 1 : SMOOTHING;
+      y += (targetY - y) * k;
+      x += (targetX - x) * k;
+      if (Math.abs(targetY - y) < 0.1) y = targetY;
+      if (Math.abs(targetX - x) < 0.1) x = targetX;
+      place();
+      frame = x === targetX && y === targetY ? 0 : requestAnimationFrame(render);
     };
     const follow = () => {
       if (!frame) frame = requestAnimationFrame(render);
     };
 
     list.addEventListener('mouseenter', (e) => {
-      target = y = targetFor(e.clientY); // start under the pointer, no sweep from the old position
-      win.style.transform = `translateY(${y}px)`;
+      targetY = y = targetYFor(e.clientY); // start under the pointer, no sweep from the old position
+      targetX = x = targetXFor(e.clientX);
+      place();
       win.classList.add('is-visible');
     });
     list.addEventListener('mousemove', (e) => {
-      target = targetFor(e.clientY);
+      targetY = targetYFor(e.clientY);
+      targetX = targetXFor(e.clientX);
       follow();
     });
+
     const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-person]'));
     const photos = Array.from(win.querySelectorAll<HTMLElement>('.people-photo'));
     // The new photo is revealed with clip-path ON TOP of the old one, which stays fully visible
