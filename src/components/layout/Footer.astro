@@ -1,20 +1,44 @@
 ---
 import Container from '../ui/Container.astro';
 
-const company = [
-  { href: '/', label: 'Home' },
-  { href: '/first-cheque', label: 'Our Solutions' },
-  { href: '/first-cheque', label: 'About Us' },
-  { href: '/first-cheque#portfolio', label: 'Recent Transactions' },
-  { href: '/news-and-insights', label: 'Insights & Resources' },
-  { href: '/contact', label: 'Contact Us' },
-];
+/**
+ * Site footer (Figma "home page" > Frame 2147294894, 1440 x 720). Included once from Layout.astro.
+ *
+ * Every prop is optional; the defaults are the Northstar content. They mirror the future Sanity
+ * "site settings" fields: company[], links[], legalLinks[], credit { text, label, href }.
+ * The big wordmark links to the home page; the "Website by" credit opens in a new tab.
+ */
+interface FooterLink {
+  href: string;
+  label: string;
+}
+interface Props {
+  company?: FooterLink[];
+  links?: FooterLink[];
+  legalLinks?: FooterLink[];
+  credit?: { text: string; label: string; href: string };
+}
 
-const links = [
-  { href: '#', label: 'LinkedIn' },
-  { href: '#', label: 'Investor Login' },
-  { href: '#', label: 'Data Room' },
-];
+const {
+  company = [
+    { href: '/', label: 'Home' },
+    { href: '/first-cheque', label: 'Our Solutions' },
+    { href: '/first-cheque', label: 'About Us' },
+    { href: '/first-cheque#portfolio', label: 'Recent Transactions' },
+    { href: '/news-and-insights', label: 'Insights & Resources' },
+    { href: '/contact', label: 'Contact Us' },
+  ],
+  links = [
+    { href: '#', label: 'LinkedIn' },
+    { href: '#', label: 'Investor Login' },
+    { href: '#', label: 'Data Room' },
+  ],
+  legalLinks = [
+    { href: '#', label: 'Privacy policy' },
+    { href: '#', label: 'Cookie policy' },
+  ],
+  credit = { text: 'Website by', label: 'Flowdojo', href: 'https://www.flowdojo.in' },
+} = Astro.props;
 ---
 
 <footer class="bg-secondary text-white">
@@ -55,23 +79,30 @@ const links = [
       </div>
     </div>
 
-    <img
-      src="/images/brand/footer-wordmark.svg"
-      alt="Northstar"
-      width="1313"
-      height="250"
-      class="mt-[72px] h-auto w-full"
-    />
+    <a href="/" aria-label="Northstar home" class="mt-[72px] block">
+      <img src="/images/brand/footer-wordmark.svg" alt="Northstar" width="1313" height="250" class="h-auto w-full" />
+    </a>
 
     <div class="mt-10 flex flex-col gap-6 border-t border-footer-divider pt-6 text-small font-light text-on-dark-legal sm:flex-row sm:items-center sm:justify-between">
       <p>© The NorthStar {new Date().getFullYear()}</p>
       <div class="flex flex-wrap items-center gap-6">
-        <a href="#" class="transition-opacity hover:opacity-75">Privacy policy</a>
-        <a href="#" class="transition-opacity hover:opacity-75">Cookie policy</a>
-        <span class="inline-flex items-center gap-1.5">
-          Website by
+        {
+          legalLinks.map((item) => (
+            <a href={item.href} class="transition-opacity hover:opacity-75">
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href={credit.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${credit.text} ${credit.label} (opens in a new tab)`}
+          class="inline-flex items-center gap-1.5 transition-opacity hover:opacity-75"
+        >
+          {credit.text}
           <img src="/images/brand/website-by.svg" alt="" width="52" height="12" class="h-3 w-auto" />
-        </span>
+        </a>
       </div>
     </div>
   </Container>

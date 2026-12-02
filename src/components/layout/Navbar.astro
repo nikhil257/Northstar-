@@ -1,11 +1,27 @@
 ---
 import ButtonA from '../ui/ButtonA.astro';
 
-const navItems = [
-  { href: '/first-cheque#portfolio', label: 'Portfolio' },
-  { href: '/first-cheque', label: 'First Cheque' },
-  { href: '/news-and-insights', label: 'News and Insights' },
-];
+/**
+ * Site navbar (Figma "home page" > Frame 232): a floating pill over the page, with a full-screen menu
+ * below 768px. Each page renders it once at the top.
+ *
+ * Every prop is optional; the defaults are the Northstar content. They mirror the future Sanity
+ * "site settings" fields: navItems[{ href, label }], cta { text, href }.
+ * The logo links to the home page.
+ */
+interface Props {
+  navItems?: { href: string; label: string }[];
+  cta?: { text: string; href: string };
+}
+
+const {
+  navItems = [
+    { href: '/first-cheque#portfolio', label: 'Portfolio' },
+    { href: '/first-cheque', label: 'First Cheque' },
+    { href: '/news-and-insights', label: 'News and Insights' },
+  ],
+  cta = { text: 'Contact us', href: '/contact' },
+} = Astro.props;
 ---
 
 <header class="fixed left-0 top-5 z-50 w-full px-4 md:px-6">
@@ -27,7 +43,7 @@ const navItems = [
     </nav>
 
     <div class="hidden md:block">
-      <ButtonA href="/contact" text="Contact us" variant="white" />
+      <ButtonA href={cta.href} text={cta.text} variant="white" />
     </div>
 
     <!-- Mobile menu toggle: Menu/Close text swap + plus-to-cross icon -->
@@ -80,7 +96,7 @@ const navItems = [
       </ul>
 
       <div class="mobile-nav-link mobile-nav-link-text mt-8">
-        <ButtonA href="/contact" text="Contact us" variant="white" />
+        <ButtonA href={cta.href} text={cta.text} variant="white" />
       </div>
     </nav>
   </div>

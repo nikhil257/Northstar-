@@ -114,11 +114,11 @@ Pill label + notch + circular arrow icon (one shape in the design). Props: `text
 
 ### Navbar
 
-Pill, `max-width 1161px`, `top: 20px`, `rgba(238,238,238,.2)` fill, 110px radius, `16px 16px 16px 32px` padding. Logo 161px wide, links Geist 14 white with 24px gap, white `ButtonA`.
+Pill, `max-width 1161px`, `top: 20px`, `rgba(238,238,238,.2)` fill, 110px radius, `16px 16px 16px 32px` padding. Logo 161px wide, links Geist 14 white with 24px gap, white `ButtonA`. `<Navbar navItems cta />`: both props optional (defaults are the Northstar content); the logo links to `/`.
 
 ### Footer
 
-`#0438bc` background, `60px` vertical / `64px` horizontal padding. Top row: "Back to the top" (14 uppercase underline) and two link columns (80px gap). Then the full-width wordmark (72px gap), a `#8a9ed3` rule, and the legal row (Geist Light 14, `rgba(227,227,227,.6)`).
+`#0438bc` background, `60px` vertical / `64px` horizontal padding. Top row: "Back to the top" (14 uppercase underline) and two link columns (80px gap). Then the full-width wordmark (72px gap), a `#8a9ed3` rule, and the legal row (Geist Light 14, `rgba(227,227,227,.6)`). `<Footer company links legalLinks credit />`: all props optional (defaults are the Northstar content); the big wordmark links to `/`, and "Website by Flowdojo" opens `https://www.flowdojo.in` in a new tab (`rel="noopener noreferrer"`).
 
 ### People list (`PeopleSection`)
 
