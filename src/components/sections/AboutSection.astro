@@ -32,15 +32,15 @@ const { tag, title, stats = [] } = section;
         <div class="mt-10 flex flex-col gap-12 lg:ml-auto lg:w-[765px] lg:gap-0">
           {stats.map((stat, i) => {
                         return (
-              <div class={`flex flex-col lg:grid lg:grid-cols-[517px_248px] lg:items-end ${i > 0 ? 'lg:-mt-[29px]' : ''}`}>
-                <div class="flex items-end">
+              <div class={`flex flex-col md:grid md:grid-cols-[1fr_248px] md:items-end md:gap-8 lg:grid-cols-[517px_248px] lg:gap-0 ${i > 0 ? 'lg:-mt-[29px]' : ''}`}>
+                <div class="flex items-baseline">
                   <p class="display-lg whitespace-nowrap">{stat.value}</p>
                   {stat.unit && (
-                    <p class={`stat-unit whitespace-pre lg:mb-[47px] lg:ml-[25px]`}>{stat.unit}</p>
+                    <p class={`stat-unit whitespace-pre ml-3 md:ml-5 lg:ml-[25px] lg:-translate-y-[2.4px]`}>{stat.unit}</p>
                   )}
                 </div>
                 {stat.description && (
-                  <p class={`text-body mt-4 max-w-[248px] lg:mt-0 lg:pb-[54px]`}>{stat.description}</p>
+                  <p class={`text-body mt-4 max-w-[248px] md:mt-0 md:pb-10 lg:pb-[54px]`}>{stat.description}</p>
                 )}
               </div>
             );
