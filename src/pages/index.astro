@@ -14,6 +14,8 @@ import george from '../assets/home/portfolio/george.png';
 import panorama from '../assets/home/portfolio/panorama.png';
 import magnitude from '../assets/home/portfolio/magnitude.png';
 
+import personPlaceholder from '../assets/home/people/placeholder.png';
+
 const homePage = await getHomePage();
 
 const fallbackSections = [
@@ -93,6 +95,26 @@ const fallbackSections = [
           { src: '/images/why-us/card3-ellipse-sm.svg', x: 337, y: -75, width: 140, height: 140, flip: true },
         ],
       },
+    ],
+  },
+  {
+    _type: 'peopleSection' as const,
+    _key: 'fallback-people',
+    tag: 'Our people',
+    title: 'Deep fund finance expertise guided by a highly experienced leadership team',
+    description:
+      'The Northstar team blends innovation with decades of industry experience — grounded in collaboration, and driven by integrity and excellence.',
+    people: [
+      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPlaceholder },
+      { name: 'Rafael Castro', designation: 'Managing Partner', image: personPlaceholder },
+      { name: 'Rich Davis', designation: 'Principal', image: personPlaceholder },
+      { name: 'Ben Lee', designation: 'Managing Partner', image: personPlaceholder },
+      { name: 'Peter Wright', designation: 'Founder', image: personPlaceholder },
+      { name: 'Emily Oppenheimer', designation: 'Managing Partner', image: personPlaceholder },
+      { name: 'Randell De Wet', designation: 'Principal', image: personPlaceholder },
+      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPlaceholder },
+      { name: 'Albert Randell', designation: 'Principal', image: personPlaceholder },
+      { name: 'Peter Wright', designation: 'Founder', image: personPlaceholder },
     ],
   },
 ];

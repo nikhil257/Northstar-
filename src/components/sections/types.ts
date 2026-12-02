@@ -81,6 +81,22 @@ export type WhyUsSection = {
   cards?: WhyUsCard[];
 };
 
+export type Person = {
+  _key?: string;
+  name: string;
+  designation?: string;
+  image?: any;
+};
+
+export type PeopleSection = {
+  _key?: string;
+  _type: 'peopleSection';
+  tag?: string;
+  title?: string;
+  description?: string;
+  people?: Person[];
+};
+
 export type CtaSection = {
   _key?: string;
   _type: 'cta';
@@ -102,5 +118,5 @@ export type FeaturesSection = {
   featureCards?: FeatureCard[];
 };
 
-export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

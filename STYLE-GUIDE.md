@@ -118,6 +118,10 @@ Pill, `max-width 1161px`, `top: 20px`, `rgba(238,238,238,.2)` fill, 110px radius
 
 `#0438bc` background, `60px` vertical / `64px` horizontal padding. Top row: "Back to the top" (14 uppercase underline) and two link columns (80px gap). Then the full-width wordmark (72px gap), a `#8a9ed3` rule, and the legal row (Geist Light 14, `rgba(227,227,227,.6)`).
 
+### People list (`PeopleSection`)
+
+Rows: Geist 24 uppercase (+0.02em), name Medium and designation Light, `#595959` bottom border, `12px` vertical padding, 20% opacity until hovered or focused. One 333 × 429 image window sits over the list (15px above the first row); the photo slides in from the top when the pointer moves down and from the bottom when it moves up. Below 1024px it becomes a scroll-snap slider of cards. The hover motion is a project spec, not taken from Figma.
+
 ### Forms
 
 `.input-field`: white fill, `12px 16px` padding, Geist 14, `#c3c3c3` placeholder, no border, no radius. `.form-label` 16px, 8px above the control; `.form-required` for the red asterisk. `.checkbox-field`: 20px square, 1px `#363636` border. Fields sit in a `#b4cdf5` panel (`24px 32px` padding) with 24px gaps. Textarea height 168px.
