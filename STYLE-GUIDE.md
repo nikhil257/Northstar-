@@ -108,7 +108,7 @@ Defined in `@theme`. Use the **semantic** names in components; brand tokens are 
 
 ### Button (`<ButtonA>`)
 
-Pill label + notch + circular arrow icon (one shape in the design). Props: `text`, `variant` (`primary` default, black; `white` on blue), `href`, `type`. Label: Geist Medium 16 / 29.7 / -0.03em, 43px tall, `6px 17px 7px 19px` padding. Colors come from `--button-bg` / `--button-fg` set by `.button` and `.button-white`. Hover: the arrow exits up while a second arrow rises in from below (clipped to the circle with `clip-path`), reversing on hover out. This motion was specified by the project, not taken from Figma.
+Pill label + notch + circular arrow icon (one shape in the design). Props: `text`, `variant` (`primary` default, black; `white` on blue), `href`, `type`. Label: Geist Medium 16 / 29.7 / -0.03em, 43px tall, `6px 17px 7px 19px` padding. Colors come from `--button-bg` / `--button-fg` set by `.button` and `.button-white`. Hover: the arrow exits to the top right while a second arrow slides in from the bottom left (clipped to the circle with `clip-path`, so one is visible at a time), reversing on hover out. This motion was specified by the project, not taken from Figma.
 
 ### Navbar
 

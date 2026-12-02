@@ -512,18 +512,18 @@
 .button-arrow path {
   stroke: var(--button-fg);
 }
-/* resting: the second arrow waits below the circle */
+/* resting: the second arrow waits outside the circle, bottom left */
 .button-arrow-in {
-  transform: translateY(30px);
+  transform: translate(-30px, 30px);
 }
-/* hover / keyboard focus: first arrow exits up, second rises in; reverses on leave */
+/* hover / keyboard focus: first arrow exits to the top right, second slides in from the bottom left; reverses on leave */
 .button:hover .button-arrow-out,
 .button:focus-visible .button-arrow-out {
-  transform: translateY(-30px);
+  transform: translate(30px, -30px);
 }
 .button:hover .button-arrow-in,
 .button:focus-visible .button-arrow-in {
-  transform: translateY(0);
+  transform: translate(0, 0);
 }
 @media (prefers-reduced-motion: reduce) {
   .button-arrow {
