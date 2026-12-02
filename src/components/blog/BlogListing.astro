@@ -1,0 +1,107 @@
+---
+import Eyebrow from '../ui/Eyebrow.astro';
+
+interface Post {
+  slug: string;
+  title: string;
+  excerpt?: string;
+  category?: string;
+  publishedAt?: string;
+  coverImageUrl?: string | null;
+  coverImageAlt?: string;
+}
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+
+const categories = ['All', ...Array.from(new Set(posts.map((post) => post.category).filter(Boolean)))];
+
+function formatDate(date?: string) {
+  if (!date) return '';
+  return new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(date));
+}
+---
+
+<div class="blog-listing space-y-10">
+  <div class="flex flex-wrap gap-3">
+    {
+      categories.map((category) => (
+        <button
+          type="button"
+          data-category={category}
+          class={`category-filter rounded-full border px-5 py-2 text-sm transition-colors ${
+            category === 'All' ? 'border-primary bg-primary text-white' : 'border-primary/30 text-primary hover:bg-primary hover:text-white'
+          }`}
+        >
+          {category}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="post-grid grid gap-6 md:grid-cols-2">
+    {
+      posts.map((post) => (
+        <a
+          href={`/blog/${post.slug}`}
+          data-category={post.category}
+          class="post-card group overflow-hidden rounded-lg border border-primary/15 bg-white transition hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="relative aspect-[2/1] bg-background-secondary">
+            {post.coverImageUrl ? (
+              <img
+                src={post.coverImageUrl}
+                alt={post.coverImageAlt || post.title}
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div class="flex h-full items-center justify-center bg-primary text-white">
+                <Eyebrow as="span">{post.category}</Eyebrow>
+              </div>
+            )}
+          </div>
+
+          <div class="space-y-4 p-6">
+            <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest text-primary">
+              <span>{post.category}</span>
+              <span>{formatDate(post.publishedAt)}</span>
+            </div>
+            <h2 class="heading-h5 text-foreground">{post.title}</h2>
+            <p class="text-body text-foreground/75">{post.excerpt}</p>
+            <p class="text-sm font-medium text-primary">Read article</p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.blog-listing').forEach((listing) => {
+    const buttons = Array.from(listing.querySelectorAll<HTMLButtonElement>('.category-filter'));
+    const cards = Array.from(listing.querySelectorAll<HTMLElement>('.post-card'));
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const active = button.dataset.category || 'All';
+
+        buttons.forEach((btn) => {
+          const isActive = btn === button;
+          btn.classList.toggle('bg-primary', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('border-primary', isActive);
+          btn.classList.toggle('border-primary/30', !isActive);
+          btn.classList.toggle('text-primary', !isActive);
+        });
+
+        cards.forEach((card) => {
+          const show = active === 'All' || card.dataset.category === active;
+          card.hidden = !show;
+        });
+      });
+    });
+  });
+</script>

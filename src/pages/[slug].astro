@@ -1,0 +1,22 @@
+---
+// Generic CMS page route — mirrors the Next.js src/app/[slug]/page.tsx.
+// Renders any Sanity `page` document through the same PageSections registry
+// used by the homepage. Add a page in Studio, publish it, and it appears here.
+import Layout from '../layouts/Layout.astro';
+import PageSections from '../components/sections/PageSections.astro';
+import { getAllPageSlugs, getPage } from '../lib/sanity/queries';
+import { formatMetaData } from '../lib/sanity/seo';
+
+export async function getStaticPaths() {
+  const slugs = await getAllPageSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const page = await getPage(slug as string);
+const meta = formatMetaData({ seo: page?.seo, defaultTitle: page?.name || slug, pageUrl: `/${slug}` });
+---
+
+<Layout meta={meta}>
+  <PageSections sections={page?.pageSections ?? []} />
+</Layout>

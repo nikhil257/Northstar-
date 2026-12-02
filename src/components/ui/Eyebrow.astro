@@ -1,0 +1,11 @@
+---
+interface Props {
+  as?: string;
+  class?: string;
+}
+
+const { as: Tag = 'p', class: className = '' } = Astro.props;
+const classes = ['eyebrow', className].filter(Boolean).join(' ');
+---
+
+<Tag class={classes}><slot /></Tag>

@@ -1,0 +1,57 @@
+---
+import type { HeroSection } from './types';
+
+interface Props {
+  section: HeroSection;
+}
+
+const { section } = Astro.props;
+const DEFAULT_TECH_STACK = ['Astro', 'Sanity', 'Tailwind CSS', 'GSAP', 'Lenis'];
+
+const { title = 'New Flowdojo Clonable', subtitle, techStack } = section;
+const stack = techStack?.length ? techStack : DEFAULT_TECH_STACK;
+---
+
+<section class="hero-gradient relative flex min-h-screen items-center justify-center overflow-hidden px-6 text-center">
+  <div class="relative z-10 flex flex-col items-center gap-6">
+    <img src="/images/flowdojo-logo.png" alt="Flowdojo" fd-animate="fade-up" class="h-8 w-auto md:h-9" />
+
+    <h1 fd-animate="fade-up" class="heading-h2 max-w-3xl text-white">
+      {title}
+    </h1>
+
+    {subtitle && (
+      <p fd-animate="fade-up" class="text-sm font-bold tracking-wide text-white/90">
+        {subtitle}
+      </p>
+    )}
+
+    <ul
+      aria-label="Tech stack"
+      fd-animate="child-fade-up"
+      class="mt-2 flex max-w-xl flex-wrap items-center justify-center gap-2"
+    >
+      {
+        stack.map((tech) => (
+          <li class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
+            {tech}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero-gradient {
+    background: linear-gradient(
+      180deg,
+      #000000 0%,
+      #050505 28%,
+      #1a0f57 45%,
+      #4b2fd6 58%,
+      #8f7ae8 72%,
+      #ffffff 100%
+    );
+  }
+</style>

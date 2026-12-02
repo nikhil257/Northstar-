@@ -1,0 +1,38 @@
+---
+// The page-builder renderer: maps each Sanity `_type` to its section
+// component. To add a new section, add its component to SECTION_COMPONENTS
+// below and follow the rest of the recipe in GUIDE.md.
+import Hero from './Hero.astro';
+import Cta from './Cta.astro';
+import FeaturesSection from './FeaturesSection.astro';
+import type { Sections } from './types';
+
+interface Props {
+  sections?: Sections;
+}
+
+const { sections = [] } = Astro.props;
+
+const SECTION_COMPONENTS: Record<string, any> = {
+  hero: Hero,
+  cta: Cta,
+  featuresSection: FeaturesSection,
+};
+---
+
+{
+  sections.map((section) => {
+    const { _key, _type, ...sectionProps } = section as any;
+    const SectionComponent = SECTION_COMPONENTS[_type];
+
+    if (!SectionComponent) {
+      return (
+        <div class="flex items-center justify-center p-8 my-8 text-center text-muted-foreground bg-muted rounded-lg">
+          Component not found for block type: <code>{_type}</code>
+        </div>
+      );
+    }
+
+    return <SectionComponent section={{ _type, ...sectionProps }} />;
+  })
+}

@@ -1,0 +1,101 @@
+---
+import Container from '../ui/Container.astro';
+const quickLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const socials = [
+  {
+    label: 'X',
+    href: '#',
+    path: 'M18.9 1.5h3.3l-7.2 8.2 8.5 11.3h-6.6l-5.2-6.8-6 6.8H2.4l7.7-8.8L1.9 1.5h6.8l4.7 6.2 5.5-6.2Zm-1.2 17.5h1.8L7.3 3.4H5.4l12.3 15.6Z',
+  },
+  {
+    label: 'LinkedIn',
+    href: '#',
+    path: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.97V21h-4V9Z',
+  },
+  {
+    label: 'GitHub',
+    href: '#',
+    path: 'M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z',
+  },
+  {
+    label: 'Instagram',
+    href: '#',
+    path: 'M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.77 1.15.5.51.9 1.11 1.15 1.77.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.77A4.9 4.9 0 0 1 5.45.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.17 1.17 0 1 0 0-2.34 1.17 1.17 0 0 0 0 2.34Z',
+  },
+];
+---
+
+<footer class="border-t border-white/10 bg-foreground text-white">
+  <Container class="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+    <div class="space-y-4">
+      <a href="/" aria-label="Flowdojo home" class="flex items-center">
+        <img src="/images/flowdojo-logo.png" alt="Flowdojo" class="h-7 w-auto" />
+      </a>
+      <p class="max-w-sm text-sm text-white/60">
+        A clean, modern Astro starter with smooth scrolling, responsive layouts, and polished components.
+      </p>
+      <div class="flex items-center gap-3 pt-2">
+        {
+          socials.map((social) => (
+            <a
+              href={social.href}
+              aria-label={social.label}
+              class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-secondary hover:text-secondary"
+            >
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path d={social.path} />
+              </svg>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Quick Links</p>
+      <ul class="space-y-3 text-sm">
+        {
+          quickLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-white/75 transition-colors hover:text-secondary">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Contact</p>
+      <ul class="space-y-3 text-sm">
+        <li>
+          <a href="mailto:hello@flowdojo.com" class="text-white/75 transition-colors hover:text-secondary">
+            hello@flowdojo.com
+          </a>
+        </li>
+        <li>
+          <a href="tel:+1234567890" class="text-white/75 transition-colors hover:text-secondary">
+            +1 (234) 567-890
+          </a>
+        </li>
+      </ul>
+    </div>
+  </Container>
+
+  <div class="border-t border-white/10">
+    <Container class="flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/40 sm:flex-row">
+      <p>© {new Date().getFullYear()} Flowdojo. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="transition-colors hover:text-white/70">Privacy Policy</a>
+        <a href="#" class="transition-colors hover:text-white/70">Terms of Service</a>
+      </div>
+    </Container>
+  </div>
+</footer>

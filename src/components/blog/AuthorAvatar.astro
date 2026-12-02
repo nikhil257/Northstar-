@@ -1,0 +1,26 @@
+---
+import { urlForImage } from '../../lib/sanity/image';
+
+interface Props {
+  author?: { name?: string; image?: any; imageAlt?: string } | null;
+}
+
+const { author } = Astro.props;
+const imageUrl = author?.image ? urlForImage(author.image)?.width(160).height(160).url() : undefined;
+const initials =
+  author?.name
+    ?.split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2) || 'A';
+---
+
+<div class="relative h-14 w-14 overflow-hidden rounded-full bg-primary text-white">
+  {
+    imageUrl ? (
+      <img src={imageUrl} alt={author?.imageAlt || author?.name} class="w-full h-full object-cover" />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center text-sm font-medium">{initials}</div>
+    )
+  }
+</div>

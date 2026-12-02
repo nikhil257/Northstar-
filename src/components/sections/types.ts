@@ -1,0 +1,54 @@
+// Loosely typed page-builder section shapes, mirroring what `pageBuilderFragment`
+// (src/lib/sanity/fragments.ts) returns for each `_type`. Hand-maintained since
+// Studio's generated types (studio/sanity.types.ts) aren't shared with this
+// package — keep these in sync with the fragments and with
+// studio/schemaTypes/pageSections when you add a new section.
+
+export type ButtonType = {
+  _key?: string;
+  _type: 'button';
+  variant?: string;
+  withoutBackground?: boolean;
+  text?: string;
+  link?: {
+    type?: 'internal' | 'external';
+    external?: string;
+    href?: string;
+    openInNewTab?: boolean;
+    internal?: { _type?: string; _id?: string; slug?: string };
+  };
+};
+
+export type HeroSection = {
+  _key?: string;
+  _type: 'hero';
+  title?: string;
+  subtitle?: string;
+  techStack?: string[];
+  image?: any;
+  buttons?: ButtonType[];
+};
+
+export type CtaSection = {
+  _key?: string;
+  _type: 'cta';
+};
+
+export type FeatureCard = {
+  _key?: string;
+  title?: string;
+  description?: string;
+  image?: any;
+};
+
+export type FeaturesSection = {
+  _key?: string;
+  _type: 'featuresSection';
+  heading?: string;
+  description?: string;
+  buttons?: ButtonType[];
+  featureCards?: FeatureCard[];
+};
+
+export type Section = HeroSection | CtaSection | FeaturesSection;
+export type Sections = Section[];

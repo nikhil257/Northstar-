@@ -1,0 +1,79 @@
+---
+import Container from './Container.astro';
+import Eyebrow from './Eyebrow.astro';
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  items?: FaqItem[];
+  defaultOpenIndex?: number;
+  class?: string;
+}
+
+const {
+  id = 'faq',
+  title = 'Helpful answers before you reach out',
+  description = 'Everything you need to know about the process, timing, and what comes next after your message.',
+  items = [],
+  defaultOpenIndex = 0,
+  class: className = '',
+} = Astro.props;
+---
+
+<section id={id} class={`faq-section bg-white py-16 md:py-24 ${className}`.trim()}>
+  <Container class="flex flex-col gap-10">
+      <div class="mx-auto flex flex-col items-center gap-4 text-center">
+        <h2 class="heading-h3 max-w-lg">{title}</h2>
+        <p class="max-w-108 text-body text-black/60">{description}</p>
+      </div>
+
+      <div class="faq-list flex flex-col gap-4">
+        {
+          items.map((item, index) => (
+            <details class="faq-item rounded-xl border border-black/10" open={index === defaultOpenIndex}>
+              <summary class="flex cursor-pointer p-5 list-none items-center justify-between gap-4 text-base font-semibold text-black md:text-lg">
+                <span>{item.question}</span>
+                <span class="faq-icon text-xl text-black/60">+</span>
+              </summary>
+              <div class="p-4 pt-0 text-body text-black/65">{item.answer}</div>
+            </details>
+          ))
+        }
+      </div>
+    </Container>
+</section>
+
+<style>
+  .faq-item > summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-icon {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.faq-list').forEach((list) => {
+    const items = Array.from(list.querySelectorAll<HTMLDetailsElement>('.faq-item'));
+
+    items.forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (!item.open) return;
+        items.forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+  });
+</script>

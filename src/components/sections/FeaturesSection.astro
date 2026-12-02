@@ -1,0 +1,24 @@
+---
+import type { FeaturesSection } from './types';
+
+interface Props {
+  section: FeaturesSection;
+}
+
+const { section } = Astro.props;
+const { heading, description, featureCards } = section;
+---
+
+<h5>Hello Features</h5>
+<h2>{heading}</h2>
+<p>{description}</p>
+
+{
+  featureCards?.length ? (
+    featureCards.map((featureCard) => (
+      <div>
+        <h4>{featureCard.title}</h4>
+      </div>
+    ))
+  ) : null
+}

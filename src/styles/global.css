@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@theme {
+  /*
+    Brand Colors
+  */
+  --color-brand-primary: #4c3bcf;
+  --color-brand-secondary: #f5a623;
+  --color-brand-bg-primary: #fafafa;
+  --color-brand-bg-secondary: #f2f0fb;
+  --color-brand-bg-tertiary: var(--color-brand-primary);
+  --color-brand-text-dark: #0a0a0a;
+  --color-brand-text-light: #ffffff;
+  --color-brand-bg-beige: #f2f0fb;
+  --color-brand-orange: #f5a623;
+  --color-primary: var(--color-brand-primary);
+  --color-secondary: var(--color-brand-secondary);
+  --color-background: var(--color-brand-bg-primary);
+  --color-background-secondary: var(--color-brand-bg-secondary);
+  --color-background-tertiary: var(--color-brand-bg-tertiary);
+  --color-foreground: var(--color-brand-text-dark);
+  --color-text-dark: var(--color-brand-text-dark);
+  --color-text-light: var(--color-brand-text-light);
+
+  /*
+    Font Families
+    (Plus Jakarta Sans is the closest free Google Fonts match to Satoshi —
+    a similar geometric, rounded-terminal sans. Loaded via <link> in
+    Layout.astro.)
+  */
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Border Radius */
+  --radius-default: 1rem;
+
+  /* Custom breakpoints */
+  --breakpoint-xsmall: 480px;
+  --breakpoint-small: 768px;
+  --breakpoint-medium: 992px;
+  --breakpoint-large: 1200px;
+  --breakpoint-xlarge: 1440px;
+
+  --spacing-safe-x: 5%;
+
+  /*
+    TYPOGRAPHY
+  */
+
+  --text-h1: clamp(2.5rem, 8vw, 4rem);
+  --text-h1--line-height: 110%;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 500;
+
+  --text-h1-mobile: 2.5rem;
+  --text-h1-mobile--line-height: 110%;
+  --text-h1-mobile--letter-spacing: -0.02em;
+  --text-h1-mobile--font-weight: 500;
+
+  /* h2 */
+
+  --text-h2: clamp(3rem, 6vw, 6rem);
+  --text-h2--line-height: 100%;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 500;
+
+  --text-h2-mobile: 2.125rem;
+  --text-h2-mobile--line-height: 100%;
+  --text-h2-mobile--letter-spacing: -0.02em;
+  --text-h2-mobile--font-weight: 500;
+
+  /*
+    Typography Paragraphs / Body
+  */
+
+  --text-p1-24: 1.5rem;
+  --text-p1-24--line-height: 110%;
+  --text-p1-24--letter-spacing: -0.01em;
+  --text-p1-24--font-weight: 500;
+
+  --text-p2-18-semibold: 1.125rem;
+  --text-p2-18-semibold--line-height: 120%;
+  --text-p2-18-semibold--letter-spacing: -0.01em;
+  --text-p2-18-semibold--font-weight: 600;
+
+  --text-p2-18-medium: 1.125rem;
+  --text-p2-18-medium--line-height: 130%;
+  --text-p2-18-medium--letter-spacing: -0.01em;
+  --text-p2-18-medium--font-weight: 500;
+
+  /* Containers */
+
+  --max-width-xsmall: 30rem; /* (480px) */
+  --max-width-small: 48rem; /* (768px) */
+  --max-width-medium: 62rem; /* (992px) */
+  --max-width-large: 76.5rem; /* (1224px) */
+  --max-width-xlarge: 86rem; /* (1376px) */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    letter-spacing: -0.03em;
+  }
+
+  img {
+    width: 100%;
+    display: block;
+  }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+/* =========================
+   LAYOUT UTILITIES
+   (documented in GUIDE.md as the shared vocabulary every
+   section/page should reach for before inventing a new class)
+========================= */
+.padding-global {
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .padding-global {
+    padding-inline: var(--spacing-safe-x);
+  }
+}
+
+.section-padding {
+  padding-block: 5rem;
+}
+
+.container-small {
+  max-width: var(--max-width-small);
+  margin-inline: auto;
+  width: 100%;
+}
+.container-medium {
+  max-width: var(--max-width-medium);
+  margin-inline: auto;
+  width: 100%;
+}
+.container-large {
+  max-width: var(--max-width-large);
+  margin-inline: auto;
+  width: 100%;
+}
+.container-xlarge {
+  max-width: var(--max-width-xlarge);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.heading-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--text-h1--letter-spacing);
+  font-weight: var(--text-h1--font-weight);
+}
+.heading-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+  font-weight: var(--text-h2--font-weight);
+}
+.heading-h3 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 105%;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.heading-h4 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 110%;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+.heading-h5 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 120%;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+.heading-h6 {
+  font-size: 1.125rem;
+  line-height: 130%;
+  font-weight: 500;
+}
+
+.text-body {
+  font-size: 1rem;
+  line-height: 150%;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.button-primary,
+.button-secondary,
+.button-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.75rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-secondary);
+}
+.button-primary:hover {
+  background-color: var(--color-secondary);
+}
+.button-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-secondary);
+}
+.button-secondary:hover {
+  background-color: var(--color-primary);
+}
+.button-nav {
+  background-color: var(--color-secondary);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-secondary);
+}
+.button-nav:hover {
+  background-color: var(--color-primary);
+}
+
+.input-field {
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 15%, transparent);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  background-color: white;
+}
+.input-field:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* =========================
+   LENIS
+========================= */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+.scroll-locked {
+  overflow: hidden;
+}
+
+/* =========================
+   ANIMATION INITIAL STATES
+========================= */
+[fd-animate] {
+  will-change: transform, opacity, visibility;
+}
+
+[fd-animate="fade-up"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 100px, 0);
+}
+
+[fd-animate="fade-in-up"],
+[fd-animate="fade-in-bottom"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 80px, 0);
+}
+
+[fd-animate="fade-in-left"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-80px, 0, 0);
+}
+
+[fd-animate="fade-in-right"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(80px, 0, 0);
+}
+
+[fd-animate="child-fade-up"] > *,
+[fd-animate="child-fade-in-up"] > *,
+[fd-animate="child-fade-in-bottom"] > * {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 80px, 0);
+}
+
+[fd-animate="child-fade-in-left"] > * {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-80px, 0, 0);
+}
+
+[fd-animate="child-fade-in-right"] > * {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(80px, 0, 0);
+}
+
+[fd-animate="heading-anime"] [data-fd-char] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 110%, 0);
+}
+

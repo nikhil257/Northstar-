@@ -1,0 +1,116 @@
+---
+import Container from '../../components/ui/Container.astro';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import AuthorAvatar from '../../components/blog/AuthorAvatar.astro';
+import TableOfContents from '../../components/blog/TableOfContents.astro';
+import BlogBody from '../../components/blog/BlogBody.astro';
+import RelatedBlogs from '../../components/blog/RelatedBlogs.astro';
+import { sampleBlogs, findSampleBlog, getSampleRelatedBlogs } from '../../lib/sampleBlogs';
+import { getBlogPosts, getBlogPost, getRelatedBlogPosts } from '../../lib/sanity/queries';
+import { urlForImage } from '../../lib/sanity/image';
+
+export async function getStaticPaths() {
+  const sanityPosts = await getBlogPosts();
+  const posts = sanityPosts.length ? sanityPosts : sampleBlogs;
+
+  return posts.map((post: any) => ({
+    params: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const post = (await getBlogPost(slug as string)) || findSampleBlog(slug as string) || sampleBlogs[0];
+
+function formatDate(date?: string) {
+  if (!date) return '';
+  return new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric' }).format(new Date(date));
+}
+
+function getBlockText(block: any) {
+  return block?.children?.map((child: any) => child.text).join('') || '';
+}
+
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
+
+function getTocItems(blocks: any[]) {
+  if (!blocks?.length) return [];
+
+  return blocks
+    .map((block, index) => {
+      const text = getBlockText(block);
+      if (!text || !['h2', 'h3'].includes(block.style)) return null;
+      return { id: slugify(text) || `section-${index}`, level: block.style, title: text };
+    })
+    .filter(Boolean) as { id: string; level: 'h2' | 'h3'; title: string }[];
+}
+
+const coverImageUrl = post.coverImage ? urlForImage(post.coverImage)?.width(1800).height(1000).url() : undefined;
+const sanityRelated = await getRelatedBlogPosts({ slug: post.slug, category: post.category });
+const relatedPosts = sanityRelated.length ? sanityRelated : getSampleRelatedBlogs(post.slug, post.category);
+const tocItems = getTocItems(post.body);
+---
+
+<Layout title={post.seo?.title || post.title} description={post.seo?.description || post.excerpt}>
+  <Navbar />
+  <main class="bg-background">
+    <article>
+      <section class="section-padding pt-40">
+        <Container>
+            <div class="mx-auto max-w-4xl space-y-8 text-center">
+              <div class="flex flex-wrap items-center justify-center gap-3 text-xs uppercase tracking-widest text-primary">
+                <span>{post.category}</span>
+                <span>{formatDate(post.publishedAt)}</span>
+              </div>
+              <h1 class="heading-h1">{post.title}</h1>
+              <p class="text-body mx-auto max-w-2xl text-foreground/75">{post.excerpt}</p>
+              <div class="flex items-center justify-center gap-4 text-left">
+                <AuthorAvatar author={post.author} />
+                <div>
+                  <p class="text-sm font-medium">{post.author?.name}</p>
+                  {post.author?.bio && <p class="text-sm text-foreground/60">{post.author.bio}</p>}
+                </div>
+              </div>
+            </div>
+
+            <div class="relative mt-14 aspect-[16/9] overflow-hidden rounded-lg bg-background-secondary">
+              {
+                coverImageUrl ? (
+                  <img
+                    src={coverImageUrl}
+                    alt={post.coverImageAlt || post.title}
+                    class="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div class="flex h-full items-center justify-center bg-primary text-white">
+                    <Eyebrow as="span">{post.category}</Eyebrow>
+                  </div>
+                )
+              }
+            </div>
+          </Container>
+      </section>
+
+      <section class="pb-28">
+        <Container class="grid gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+            <div class="lg:sticky lg:top-28 lg:self-start">
+              <TableOfContents items={tocItems} />
+            </div>
+            <div class="max-w-3xl">
+              <BlogBody blocks={post.body} tocItems={tocItems} />
+            </div>
+          </Container>
+      </section>
+    </article>
+
+    <RelatedBlogs posts={relatedPosts} />
+  </main>
+</Layout>

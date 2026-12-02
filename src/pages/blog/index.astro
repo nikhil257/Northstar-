@@ -1,0 +1,33 @@
+---
+import Container from '../../components/ui/Container.astro';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import BlogListing from '../../components/blog/BlogListing.astro';
+import { sampleBlogs } from '../../lib/sampleBlogs';
+import { getBlogPosts } from '../../lib/sanity/queries';
+import { urlForImage } from '../../lib/sanity/image';
+
+const sanityPosts = await getBlogPosts();
+const posts = (sanityPosts.length ? sanityPosts : sampleBlogs).map((post: any) => ({
+  ...post,
+  coverImageUrl: post.coverImage ? urlForImage(post.coverImage)?.width(1200).height(750).url() ?? null : null,
+}));
+---
+
+<Layout title="Blog - Astro Starter" description="Notes on Ayurveda, ritual, Panchang, and grounded practice.">
+  <Navbar />
+  <main class="bg-background">
+    <section class="section-padding pt-40">
+      <Container class="space-y-12">
+          <div class="max-w-3xl space-y-5">
+            <Eyebrow class="text-primary">Journal</Eyebrow>
+            <h1 class="heading-h1">Blog</h1>
+            <p class="text-body text-foreground/75">Notes on Ayurveda, ritual, Panchang, and grounded practice.</p>
+          </div>
+
+          <BlogListing posts={posts} />
+        </Container>
+    </section>
+  </main>
+</Layout>

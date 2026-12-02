@@ -1,0 +1,159 @@
+---
+import ButtonA from '../ui/ButtonA.astro';
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="fixed left-0 top-0 z-50 w-full px-4 py-4 md:px-6">
+  <div
+    class="relative z-50 mx-auto flex max-w-[1200px] items-center justify-between rounded-full bg-black/70 px-5 py-2.5 text-white shadow-lg backdrop-blur-md md:px-6"
+  >
+    <a href="/" aria-label="Flowdojo home" class="flex items-center">
+      <img src="/images/flowdojo-logo.png" alt="Flowdojo" class="h-6 w-auto" />
+    </a>
+
+    <nav class="hidden items-center gap-1 text-sm font-medium md:flex">
+      {
+        navItems.map((item) => (
+          <a href={item.href} class="rounded-full px-4 py-2 transition hover:bg-white/10">
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden md:block">
+      <ButtonA href="/contact" text="Get Started" variant="primary" />
+    </div>
+
+    <!-- Mobile menu toggle: Menu/Close text swap + plus-to-cross icon -->
+    <button
+      type="button"
+      id="nav-menu-toggle"
+      class="menu-toggle-btn relative z-60 flex items-center gap-2 rounded-full bg-white/10 py-2 pl-4 pr-2 text-sm font-medium md:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+    >
+      <span class="menu-toggle-label relative block h-4 overflow-hidden">
+        <span class="menu-toggle-text block leading-4">Menu</span>
+        <span class="menu-toggle-text block leading-4">Close</span>
+      </span>
+      <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/10">
+        <svg
+          class="menu-toggle-icon h-3 w-3"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M7.33 16V0h1.34v16H7.33Z" fill="currentColor"></path>
+          <path d="M16 8.67H0V7.33h16v1.34Z" fill="currentColor"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- Fullscreen kinetic mobile menu -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 hidden" aria-hidden="true">
+    <div class="mobile-menu-scrim absolute inset-0 bg-black/50 opacity-0"></div>
+
+    <nav class="mobile-menu-panel absolute inset-y-0 right-0 flex w-full flex-col justify-center overflow-hidden bg-foreground px-8 text-white">
+      <div class="mobile-menu-backdrop absolute inset-0 -z-10">
+        <div class="mobile-menu-layer absolute inset-0 bg-primary"></div>
+        <div class="mobile-menu-layer absolute inset-0 bg-foreground"></div>
+      </div>
+
+      <ul class="flex flex-col">
+        {
+          navItems.map((item) => (
+            <li class="overflow-hidden border-b border-white/10 py-2 first:border-t">
+              <a href={item.href} class="mobile-nav-link mobile-nav-link-text block py-3 font-heading text-4xl leading-none transition-colors hover:text-secondary">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mobile-nav-link mobile-nav-link-text mt-8">
+        <ButtonA href="/contact" text="Get Started" variant="primary" class="min-h-14 px-8 text-lg" />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .menu-toggle-label {
+    width: 3rem;
+    white-space: nowrap;
+  }
+  .menu-toggle-icon {
+    transform-origin: 50% 50%;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const toggle = document.getElementById('nav-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  if (toggle && menu) {
+    const scrim = menu.querySelector<HTMLElement>('.mobile-menu-scrim');
+    const layers = menu.querySelectorAll<HTMLElement>('.mobile-menu-layer');
+    const links = menu.querySelectorAll<HTMLElement>('.mobile-nav-link-text');
+    const label = toggle.querySelectorAll<HTMLElement>('.menu-toggle-text');
+    const icon = toggle.querySelector<HTMLElement>('.menu-toggle-icon');
+
+    let isOpen = false;
+    let tl: gsap.core.Timeline | null = null;
+
+    // Built lazily, on first open — not at page load. The menu starts
+    // `display: none` (Tailwind's `hidden`), so xPercent/yPercent tweens
+    // built against it up front would cache a zero-width/height reference
+    // and animate to the wrong place.
+    const buildTimeline = () => {
+      // Set the closed-state transforms here (not as Tailwind classes) —
+      // the container is visible by now (menu.classList has just lost
+      // `hidden`), so xPercent/yPercent measure real dimensions instead of
+      // caching a zero-width/height reference from a `display: none` parent.
+      gsap.set(layers, { xPercent: 100 });
+      gsap.set(links, { yPercent: 120 });
+
+      return gsap
+        .timeline({ paused: true, defaults: { ease: 'power4.inOut' } })
+        .to(scrim, { autoAlpha: 1, duration: 0.3 }, 0)
+        .to(layers, { xPercent: 0, stagger: 0.08, duration: 0.5 }, 0)
+        .to(label, { yPercent: -100, duration: 0.4 }, 0)
+        .to(icon, { rotate: 315, duration: 0.4 }, 0)
+        .to(links, { yPercent: 0, stagger: 0.05, duration: 0.5 }, 0.25)
+        .eventCallback('onReverseComplete', () => menu.classList.add('hidden'));
+    };
+
+    const setOpen = (open: boolean) => {
+      isOpen = open;
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-hidden', String(!open));
+
+      if (open) {
+        menu.classList.remove('hidden');
+        if (!tl) tl = buildTimeline();
+        tl.play();
+        (window as any).lenisCustomStop?.();
+      } else {
+        tl?.reverse();
+        (window as any).lenisCustomStart?.();
+      }
+    };
+
+    toggle.addEventListener('click', () => setOpen(!isOpen));
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  }
+</script>

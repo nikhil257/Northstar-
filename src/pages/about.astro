@@ -1,0 +1,20 @@
+---
+import Container from '../components/ui/Container.astro';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+---
+
+<Layout title="About - Astro Starter" description="Learn more about Astro Starter and our approach to rooted wellbeing.">
+  <Navbar />
+  <main>
+    <section class="section-padding min-h-[60vh] flex items-center pt-32">
+      <Container wrapperClass="w-full">
+          <div class="text-center">
+            <Eyebrow class="mb-4">About Us</Eyebrow>
+            <h1 class="heading-h1">About Us</h1>
+          </div>
+        </Container>
+    </section>
+  </main>
+</Layout>

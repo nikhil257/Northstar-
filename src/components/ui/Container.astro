@@ -1,0 +1,41 @@
+---
+/**
+ * Page container: a `padding-global` wrapper around a `container-*` div.
+ *
+ * - `size`: 'small' | 'medium' | 'large' | 'xlarge' (default) | 'none' (no max-width container)
+ * - `padded`: set to false to drop the `padding-global` wrapper (e.g. full-bleed layouts)
+ * - `class`: classes for the inner container (grid, gap, space-y, ...)
+ * - `wrapperClass`: classes for the `padding-global` wrapper (e.g. 'w-full')
+ */
+interface Props {
+  size?: 'small' | 'medium' | 'large' | 'xlarge' | 'none';
+  padded?: boolean;
+  class?: string;
+  wrapperClass?: string;
+}
+
+const { size = 'xlarge', padded = true, class: className = '', wrapperClass = '' } = Astro.props;
+
+const SIZES = {
+  small: 'container-small',
+  medium: 'container-medium',
+  large: 'container-large',
+  xlarge: 'container-xlarge',
+  none: '',
+};
+
+const containerClass = [SIZES[size], className].filter(Boolean).join(' ');
+const wrapper = ['padding-global', wrapperClass].filter(Boolean).join(' ');
+---
+
+{
+  padded ? (
+    <div class={wrapper}>
+      {containerClass ? <div class={containerClass}><slot /></div> : <slot />}
+    </div>
+  ) : containerClass ? (
+    <div class={containerClass}><slot /></div>
+  ) : (
+    <slot />
+  )
+}
