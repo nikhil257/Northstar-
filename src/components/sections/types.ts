@@ -61,6 +61,26 @@ export type PortfolioSection = {
   button?: { text?: string; href?: string };
 };
 
+export type WhyUsDecor = { src: string; x: number; y: number; width: number; height: number; flip?: boolean };
+
+export type WhyUsCard = {
+  _key?: string;
+  icon: string;
+  title: string;
+  description: string;
+  tone?: 'beige' | 'white';
+  bordered?: boolean;
+  decor?: WhyUsDecor[];
+};
+
+export type WhyUsSection = {
+  _key?: string;
+  _type: 'whyUsSection';
+  tag?: string;
+  title?: string;
+  cards?: WhyUsCard[];
+};
+
 export type CtaSection = {
   _key?: string;
   _type: 'cta';
@@ -82,5 +102,5 @@ export type FeaturesSection = {
   featureCards?: FeatureCard[];
 };
 
-export type Section = HeroSection | AboutSection | PortfolioSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

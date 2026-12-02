@@ -128,6 +128,8 @@ Geist Medium 16, `12px` vertical padding, 1px bottom border: `#0438bc` (and text
 
 ### Cards
 
+`<WhyUsCard icon title description tone decor />`: 593px tall (min 420 on mobile), beige (`#f2e6d3`) or white fill, 1px `#c3c3c3` border, icon tile (50px, 8px radius, 1px black border), `.heading-h4` title, `.text-body` description in `foreground-muted`. Decorative gradient SVGs (`/public/images/why-us/`) are placed at the top via the `decor` prop and clipped by the card.
+
 `<CompanyCard logo name description />`: white, `#cfcfcf` border, 16px padding, 307px min height, logo top and text bottom. Hover / focus: `#b4cdf5` fill with the border blending in (Figma's blue Dots card); the text weight does not change. Text: Geist 16 / 24, name Regular, description Light, tracking -0.08em. The hover is the project's reading of the blue card, not a separate Figma state.
 
 Company cards are square-cornered, `16px` padding, 307px tall: white with a `#cfcfcf` border, `#f2e6d3`, or `#b4cdf5` fill. Feature cards are `593px` tall in a three-column grid with `16px` gap.

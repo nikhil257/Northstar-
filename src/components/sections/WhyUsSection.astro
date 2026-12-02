@@ -1,0 +1,31 @@
+---
+import Container from '../ui/Container.astro';
+import SectionTag from '../ui/SectionTag.astro';
+import WhyUsCard from '../ui/WhyUsCard.astro';
+import type { WhyUsSection } from './types';
+
+/**
+ * Home "Why us" (Figma "home page" > Frame 250, 1440 x 1018).
+ * Props mirror the future Sanity fields: tag, title, cards[{ icon, title, description, tone, decor }].
+ * Use a line break in `title` for the design's two-line heading.
+ */
+interface Props {
+  section: WhyUsSection;
+}
+
+const { section } = Astro.props;
+const { tag, title, cards = [] } = section;
+---
+
+<section class="bg-background section-padding-lg">
+  <Container size="xlarge">
+    <div class="flex flex-col items-start gap-4">
+      {tag && <SectionTag text={tag} />}
+      {title && <h2 class="heading-h2 whitespace-pre-line">{title}</h2>}
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+      {cards.map((c) => <WhyUsCard {...c} />)}
+    </div>
+  </Container>
+</section>
