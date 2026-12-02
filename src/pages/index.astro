@@ -14,7 +14,11 @@ import george from '../assets/home/portfolio/george.png';
 import panorama from '../assets/home/portfolio/panorama.png';
 import magnitude from '../assets/home/portfolio/magnitude.png';
 
-import personPlaceholder from '../assets/home/people/placeholder.png';
+import personPhotoA from '../assets/home/people/placeholder.png';
+import personPhotoB from '../assets/home/people/person-2.png';
+
+// Placeholder photos: alternate the two supplied images until real ones are added
+const personPhotos = [personPhotoA, personPhotoB];
 
 const homePage = await getHomePage();
 
@@ -105,16 +109,16 @@ const fallbackSections = [
     description:
       'The Northstar team blends innovation with decades of industry experience — grounded in collaboration, and driven by integrity and excellence.',
     people: [
-      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPlaceholder },
-      { name: 'Rafael Castro', designation: 'Managing Partner', image: personPlaceholder },
-      { name: 'Rich Davis', designation: 'Principal', image: personPlaceholder },
-      { name: 'Ben Lee', designation: 'Managing Partner', image: personPlaceholder },
-      { name: 'Peter Wright', designation: 'Founder', image: personPlaceholder },
-      { name: 'Emily Oppenheimer', designation: 'Managing Partner', image: personPlaceholder },
-      { name: 'Randell De Wet', designation: 'Principal', image: personPlaceholder },
-      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPlaceholder },
-      { name: 'Albert Randell', designation: 'Principal', image: personPlaceholder },
-      { name: 'Peter Wright', designation: 'Founder', image: personPlaceholder },
+      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPhotos[0] },
+      { name: 'Rafael Castro', designation: 'Managing Partner', image: personPhotos[1] },
+      { name: 'Rich Davis', designation: 'Principal', image: personPhotos[0] },
+      { name: 'Ben Lee', designation: 'Managing Partner', image: personPhotos[1] },
+      { name: 'Peter Wright', designation: 'Founder', image: personPhotos[0] },
+      { name: 'Emily Oppenheimer', designation: 'Managing Partner', image: personPhotos[1] },
+      { name: 'Randell De Wet', designation: 'Principal', image: personPhotos[0] },
+      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPhotos[1] },
+      { name: 'Albert Randell', designation: 'Principal', image: personPhotos[0] },
+      { name: 'Peter Wright', designation: 'Founder', image: personPhotos[1] },
     ],
   },
 ];

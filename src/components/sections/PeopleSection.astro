@@ -56,7 +56,6 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
                 <li
                   class="person flex items-center justify-between border-b border-gray-700 py-3 text-2xl uppercase"
                   data-person
-                  data-image={imageUrl(p.image)}
                 >
                   <span class="font-medium">{p.name}</span>
                   <span class="font-light">{p.designation}</span>
@@ -65,7 +64,9 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
             </ul>
 
             <div class="people-window" data-people-window aria-hidden="true">
-              <img alt="" class="people-photo" draggable="false" src={imageUrl(people[0].image)} />
+              {people.map((p) => (
+                <img alt="" class="people-photo" draggable="false" src={imageUrl(p.image)} />
+              ))}
             </div>
           </div>
         </>
@@ -101,11 +102,19 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
   .people-window.is-visible {
     opacity: 1;
   }
+  /* every person's photo is stacked in the window; only the active one is visible */
   .people-photo {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     max-width: none;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .people-photo.is-active {
+    opacity: 1;
   }
   .people-slider {
     scrollbar-width: none;
@@ -116,8 +125,8 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
 </style>
 
 <script>
-  // Step 1: the image window follows the pointer vertically while it is inside the list.
-  // The mousemove listener is on the list container, not on the rows.
+  // The image window follows the pointer vertically while it is inside the list (listeners on the
+  // list container). Each row shows its own photo on mouseenter; there is no row mouseleave.
   const list = document.querySelector<HTMLElement>('[data-people]');
   if (list) {
     const win = list.querySelector<HTMLElement>('[data-people-window]')!;
@@ -152,6 +161,14 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
       target = targetFor(e.clientY);
       follow();
     });
+    const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-person]'));
+    const photos = Array.from(win.querySelectorAll<HTMLElement>('.people-photo'));
+    rows.forEach((row, i) => {
+      row.addEventListener('mouseenter', () => {
+        photos.forEach((photo, k) => photo.classList.toggle('is-active', k === i));
+      });
+    });
+
     list.addEventListener('mouseleave', () => {
       win.classList.remove('is-visible');
     });
