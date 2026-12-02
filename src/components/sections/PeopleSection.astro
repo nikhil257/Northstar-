@@ -127,7 +127,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
 </style>
 
 <script>
-  // The image window follows the pointer vertically (and drifts up to 20px sideways) inside the list (listeners on the
+  // The image window follows the pointer vertically (and drifts up to 60px sideways) inside the list (listeners on the
   // list container). Each row shows its own photo on mouseenter; there is no row mouseleave.
   const list = document.querySelector<HTMLElement>('[data-people]');
   if (list) {
@@ -135,7 +135,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const SMOOTHING = 0.18; // 0..1, how fast the window catches up with the pointer
 
-    const MAX_X = 20; // px the window may drift sideways (left edge of the list = -20, right edge = +20)
+    const MAX_X = 60; // px the window may drift sideways (left edge of the list = -60, right edge = +60)
 
     let targetY = 0; // where the window should be (px from the top of the list)
     let targetX = 0;
