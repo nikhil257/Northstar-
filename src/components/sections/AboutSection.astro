@@ -17,10 +17,10 @@ interface Props {
 const { section } = Astro.props;
 const { tag, title, stats = [] } = section;
 
-// Every stat uses the same row layout (the first stat in Figma); rows after the first overlap by 29px.
+// Every stat uses the same row layout (the first stat in Figma). From 1024px the rows are bottom aligned with a 60px gap.
 ---
 
-<section class="bg-background pb-16 pt-20 lg:pb-0">
+<section class="bg-background pb-16 pt-20 lg:pb-10">
   <Container size="xlarge">
     <div class="flex max-w-[990px] flex-col items-start gap-4">
       {tag && <SectionTag text={tag} />}
@@ -29,18 +29,18 @@ const { tag, title, stats = [] } = section;
 
     {
       stats.length > 0 && (
-        <div class="mt-10 flex flex-col gap-12 lg:ml-auto lg:w-[765px] lg:gap-0">
+        <div class="mt-10 flex flex-col gap-12 lg:ml-auto lg:w-[764px] lg:gap-[60px]">
           {stats.map((stat, i) => {
                         return (
-              <div class={`flex flex-col md:grid md:grid-cols-[1fr_248px] md:items-end md:gap-8 lg:grid-cols-[517px_248px] lg:gap-0 ${i > 0 ? 'lg:-mt-[29px]' : ''}`}>
-                <div class="flex items-baseline">
-                  <p class="display-lg whitespace-nowrap">{stat.value}</p>
+              <div class={`flex flex-col md:grid md:grid-cols-[1fr_248px] md:items-end md:gap-8 lg:grid-cols-[516px_248px] lg:gap-0`}>
+                <div class="flex items-baseline lg:items-end">
+                  <p class={`display-lg whitespace-nowrap ${i > 0 ? 'display-lg-tight' : ''}`}>{stat.value}</p>
                   {stat.unit && (
-                    <p class={`stat-unit whitespace-pre ml-3 md:ml-5 lg:ml-[25px] lg:-translate-y-[2.4px]`}>{stat.unit}</p>
+                    <p class={`stat-unit whitespace-pre ml-3 md:ml-5 lg:ml-[29px]`}>{stat.unit}</p>
                   )}
                 </div>
                 {stat.description && (
-                  <p class={`text-body mt-4 max-w-[248px] md:mt-0 md:pb-10 lg:pb-[54px]`}>{stat.description}</p>
+                  <p class={`text-body mt-4 max-w-[248px] md:mt-0 md:pb-10 lg:pb-0`}>{stat.description}</p>
                 )}
               </div>
             );

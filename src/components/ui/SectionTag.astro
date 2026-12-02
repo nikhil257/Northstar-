@@ -3,11 +3,11 @@
  * Section tag: the star + label above a section heading ("About us", "Why us", "Our people").
  *
  * Usage:  <SectionTag text="About us" />
- *         <SectionTag text="Our people" variant="solid" />
+ *         <SectionTag text="Legacy" variant="outline" />
  *
  * Props:
  * - `text` (required): the label (rendered uppercase by CSS)
- * - `variant`: 'outline' (default; 1px border, 18px star) | 'solid' (black pill, 23px star)
+ * - `variant`: 'solid' (default; black pill, 23px star) | 'outline' (1px border, 18px star; unused since the Figma update)
  * - `class`: extra classes (e.g. margins)
  */
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
   class?: string;
 }
 
-const { text, variant = 'outline', class: className = '' } = Astro.props;
+const { text, variant = 'solid', class: className = '' } = Astro.props;
 const size = variant === 'solid' ? 23 : 18;
 const classes = ['section-tag', variant === 'solid' ? 'section-tag-solid' : 'section-tag-outline', className]
   .filter(Boolean)

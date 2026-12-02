@@ -14,6 +14,9 @@ import george from '../assets/home/portfolio/george.png';
 import panorama from '../assets/home/portfolio/panorama.png';
 import magnitude from '../assets/home/portfolio/magnitude.png';
 
+import alexMorgan from '../assets/home/testimonials/alex-morgan.png';
+import sarahChen from '../assets/home/testimonials/sarah-chen.png';
+
 import personPhotoA from '../assets/home/people/placeholder.png';
 import personPhotoB from '../assets/home/people/person-2.png';
 
@@ -109,16 +112,41 @@ const fallbackSections = [
     description:
       'The Northstar team blends innovation with decades of industry experience — grounded in collaboration, and driven by integrity and excellence.',
     people: [
-      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPhotos[0] },
-      { name: 'Rafael Castro', designation: 'Managing Partner', image: personPhotos[1] },
-      { name: 'Rich Davis', designation: 'Principal', image: personPhotos[0] },
-      { name: 'Ben Lee', designation: 'Managing Partner', image: personPhotos[1] },
-      { name: 'Peter Wright', designation: 'Founder', image: personPhotos[0] },
-      { name: 'Emily Oppenheimer', designation: 'Managing Partner', image: personPhotos[1] },
-      { name: 'Randell De Wet', designation: 'Principal', image: personPhotos[0] },
-      { name: 'Doug Cruikshank', designation: 'Founder & Managing Partner', image: personPhotos[1] },
-      { name: 'Albert Randell', designation: 'Principal', image: personPhotos[0] },
-      { name: 'Peter Wright', designation: 'Founder', image: personPhotos[1] },
+      { name: 'Doug Cruikshank', designation: 'Co-Founder @dots', image: personPhotos[0] },
+      { name: 'Rafael Castro', designation: 'Founder @housing', image: personPhotos[1] },
+      { name: 'Rich Davis', designation: 'Founder @Aveniq', image: personPhotos[0] },
+      { name: 'Ben Lee', designation: 'Founder @solvra', image: personPhotos[1] },
+      { name: 'Peter Wright', designation: 'Founder @magnitude', image: personPhotos[0] },
+      { name: 'Emily Oppenheimer', designation: 'Founder @rivelo', image: personPhotos[1] },
+      { name: 'Randell De Wet', designation: 'Founder @panorama', image: personPhotos[0] },
+      { name: 'Doug Cruikshank', designation: 'Founder @switch', image: personPhotos[1] },
+      { name: 'Albert Randell', designation: 'Co-Founder @housing', image: personPhotos[0] },
+      { name: 'Peter Wright', designation: 'Co-Founder @dots', image: personPhotos[1] },
+    ],
+  },
+  {
+    _type: 'testimonialsSection' as const,
+    _key: 'fallback-testimonials',
+    tag: 'Testimony',
+    title: 'Trusted by founders building what comes next.',
+    button: { text: 'Read all case studies', href: '/news-and-insights' },
+    testimonials: [
+      {
+        quote:
+          'Northstar understood our vision from day one. Beyond capital, they brought strategic clarity, meaningful connections, and the confidence to tackle our most ambitious goals.',
+        name: 'Alex Morgan',
+        role: 'Co-founder & CEO, NeuralForge AI',
+        image: alexMorgan,
+        stat: { value: '92%', label: 'year-on-year revenue growth' },
+      },
+      {
+        quote:
+          'Building deep-tech companies is never straightforward. Northstar has been a genuine partner through the hard decisions, helping us move faster while staying focused on the bigger picture.',
+        name: 'Sarah Chen',
+        role: 'Founder & CEO, Vector Systems',
+        image: sarahChen,
+        stat: { value: '3×', label: 'increase in adoption' },
+      },
     ],
   },
 ];

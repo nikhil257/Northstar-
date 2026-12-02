@@ -316,6 +316,16 @@
     font-size: var(--text-display-lg);
   }
 }
+/* From 1024px the Figma rows use line-height 0.83 ("80") and 0.76 ("56", .display-lg-tight); no padding */
+@media (min-width: 1024px) {
+  .display-lg {
+    line-height: 0.83;
+    padding-block: 0;
+  }
+  .display-lg-tight {
+    line-height: 0.76;
+  }
+}
 
 /* Testimonial stat: "92%", "3x" (Geist Regular) */
 .text-stat {
@@ -474,7 +484,106 @@
   text-transform: uppercase;
 }
 
-/* Section tag (<SectionTag>): label with a star; outline on light, solid on the people section */
+/* Testimonial ticket (<TestimonialTicket>): beige "ticket".
+   From 1200px: [photo + quote] | dashed divider | stat, with two triangular notches cut into the top and
+   bottom edge over the divider (Figma "Subtract": centre 359px from the right edge of the 1312px card,
+   35.8px wide, 31px deep). Below 1200px it stacks with a dashed rule (not in the design). */
+.testimonial-card {
+  --notch-x: 359px;
+  --notch-w: 17.9px;
+  --notch-d: 31px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--color-background-secondary);
+}
+.testimonial-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.testimonial-photo {
+  flex: none;
+  width: min(100%, 267px);
+  aspect-ratio: 267 / 314;
+  overflow: hidden;
+  background-color: var(--color-gray-150);
+}
+/* The photo is scaled to the box width and anchored to the top (Figma crops the bottom) */
+.testimonial-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.testimonial-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-width: 0;
+}
+.testimonial-person {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--color-foreground-muted);
+}
+.testimonial-name {
+  font-weight: var(--font-weight-semibold);
+}
+.testimonial-divider {
+  border-top: 1px dashed var(--color-foreground);
+}
+@media (min-width: 768px) {
+  .testimonial-main {
+    flex-direction: row;
+  }
+}
+@media (min-width: 1200px) {
+  .testimonial-card {
+    flex-direction: row;
+    gap: 3rem;
+    padding: 24px 38px 24px 21px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--notch-x) - var(--notch-w)) 0,
+      calc(100% - var(--notch-x)) var(--notch-d),
+      calc(100% - var(--notch-x) + var(--notch-w)) 0,
+      100% 0,
+      100% 100%,
+      calc(100% - var(--notch-x) + var(--notch-w)) 100%,
+      calc(100% - var(--notch-x)) calc(100% - var(--notch-d)),
+      calc(100% - var(--notch-x) - var(--notch-w)) 100%,
+      0 100%
+    );
+  }
+  .testimonial-main {
+    flex: 1;
+  }
+  /* The design's dashed line is a 1px-wide SVG that stretches to the card height */
+  .testimonial-divider {
+    align-self: stretch;
+    width: 1px;
+    border: 0;
+    background: url('/images/testimonials/divider.svg') center / 100% 100% no-repeat;
+  }
+  .testimonial-stat {
+    flex: none;
+    align-self: flex-end;
+    width: 272px;
+  }
+  /* Figma sets the 111.9px numeral in a 98px box (line box overflows) */
+  .testimonial-stat-value {
+    height: 98px;
+  }
+}
+
+/* Section tag (<SectionTag>): label with a star; black pill (solid) everywhere since the Figma update, outline kept as an option */
 .section-tag {
   display: inline-flex;
   align-items: center;

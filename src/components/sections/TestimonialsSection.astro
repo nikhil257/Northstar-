@@ -1,0 +1,41 @@
+---
+import Container from '../ui/Container.astro';
+import SectionTag from '../ui/SectionTag.astro';
+import ButtonA from '../ui/ButtonA.astro';
+import TestimonialTicket from '../ui/TestimonialTicket.astro';
+import type { TestimonialsSection } from './types';
+
+/**
+ * Home testimonials (Figma "home page" > Frame 273, 1440 x 1146).
+ * Props mirror the future Sanity fields: tag, title, button, testimonials[{ quote, name, role, image, stat }].
+ * Header row: tag + title on the left, button bottom-aligned on the right; then the cards 80px below.
+ */
+interface Props {
+  section: TestimonialsSection;
+}
+
+const { section } = Astro.props;
+const { tag, title, button, testimonials = [] } = section;
+---
+
+<section class="bg-background section-padding-sm">
+  <Container size="xlarge">
+    <div class="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-20">
+      <div class="flex flex-col items-start gap-4">
+        {tag && <SectionTag text={tag} />}
+        {title && <h2 class="heading-h2 max-w-[759px]">{title}</h2>}
+      </div>
+      {button?.text && <ButtonA text={button.text} href={button.href} />}
+    </div>
+
+    {
+      testimonials.length > 0 && (
+        <div class="mt-10 flex flex-col gap-8 lg:mt-20">
+          {testimonials.map((t) => (
+            <TestimonialTicket quote={t.quote} name={t.name} role={t.role} image={t.image} stat={t.stat} />
+          ))}
+        </div>
+      )
+    }
+  </Container>
+</section>

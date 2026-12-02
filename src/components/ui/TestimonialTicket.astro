@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+
+/**
+ * Testimonial ticket (Figma "home page" > Group 126 / 127, 1312 x 362): beige "ticket" with a photo,
+ * quote, name + role, and a big stat on the right of a dashed divider.
+ *
+ * Usage:  <TestimonialTicket quote="..." name="Alex Morgan" role="Co-founder & CEO, NeuralForge AI"
+ *           image={photo} stat={{ value: '92%', label: 'year-on-year revenue growth' }} />
+ *
+ * Props mirror the future Sanity fields:
+ * - `quote` (required): the quote text, without quotation marks (they are added here)
+ * - `name` (required), `role`: attribution
+ * - `image`: an imported asset (optimised by astro:assets) or a plain URL string
+ * - `stat`: { value, label }, rendered to the right of the divider from 1200px, below it otherwise
+ *
+ * From 1200px the card is the ticket from the design: two triangular notches are cut into the top and
+ * bottom edge over the divider (CSS `clip-path`, see `.testimonial-card` in global.css). Below 1200px it
+ * stacks (not in the design).
+ */
+interface Props {
+  quote: string;
+  name: string;
+  role?: string;
+  image?: any;
+  stat?: { value?: string; label?: string };
+}
+
+const { quote, name, role, image, stat } = Astro.props;
+
+// An imported asset has width/height metadata; anything else (e.g. a CMS URL) is used as-is
+const isAsset = image && typeof image === 'object' && 'width' in image && 'height' in image;
+const imageUrl: string = typeof image === 'string' ? image : (image?.src ?? '');
+---
+
+<article class="testimonial-card">
+  <div class="testimonial-main">
+    {
+      image && (
+        <div class="testimonial-photo">
+          {isAsset ? (
+            <Image src={image} alt={name} widths={[267, 534]} sizes="267px" />
+          ) : (
+            <img src={imageUrl} alt={name} loading="lazy" decoding="async" />
+          )}
+        </div>
+      )
+    }
+
+    <div class="testimonial-body">
+      <blockquote class="text-lead">“{quote}”</blockquote>
+      <footer class="testimonial-person">
+        <p class="testimonial-name">{name}</p>
+        {role && <p>{role}</p>}
+      </footer>
+    </div>
+  </div>
+
+  {
+    stat?.value && (
+      <>
+        <div class="testimonial-divider" aria-hidden="true" />
+        <div class="testimonial-stat">
+          <p class="text-stat testimonial-stat-value">{stat.value}</p>
+          {stat.label && <p class="text-body mt-4">{stat.label}</p>}
+        </div>
+      </>
+    )
+  }
+</article>

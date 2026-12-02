@@ -55,7 +55,7 @@ Sizes are fluid below 1440 (see `--text-*` tokens). `h1`-`h3` elements default t
 
 | Class | Spec |
 | --- | --- |
-| `.display-lg` | Zodiak Light 267.741 / 1.16 / -0.11em ("80", "56" on Home); fixed size from 992px, fluid below |
+| `.display-lg` | Zodiak Light 267.741 / -0.11em ("80", "56" on Home); fixed size from 992px, fluid below. Line height 1.16 below 1024px; from 1024px 0.83 ("80") or 0.76 (`.display-lg-tight`, "56"), no padding, rows bottom aligned with a 60px gap |
 | `.display-xl` | Zodiak Light 343.483 / 0.7 / -0.11em ("56" on the News CTA) |
 | `.stat-unit` | Zodiak Regular 32 / 1.5 / -0.03em ("million", "start up") |
 | `.stat-unit-lg` | Zodiak Regular 40 / 1.5 / -0.02em ("Start ups") |
@@ -64,8 +64,8 @@ Sizes are fluid below 1440 (see `--text-*` tokens). `h1`-`h3` elements default t
 ### Eyebrow and tags
 
 - `.eyebrow` / `<Eyebrow>`: Zodiak Regular 16 / 1 / +0.1em, uppercase ("Pioneers in", "Your First Cheque").
-- `<SectionTag text="About us" />` (outline): Geist 14 uppercase, 1px black border, `6px 12px` padding, 18px star ("About us", "Why us").
-- `<SectionTag text="Our people" variant="solid" />`: Geist 16 uppercase, black pill (50px radius), `8px 16px` padding, 23px star ("Our people").
+- `<SectionTag text="About us" />` (solid, the default): Geist 16 uppercase, black pill (50px radius), `8px 16px` padding, 23px star. Used by every section ("About us", "Why us", "Our people", "Testimony").
+- `<SectionTag text="..." variant="outline" />`: Geist 14 uppercase, 1px black border, `6px 12px` padding, 18px star. Unused since the Figma update (all tags became the black pill); kept as an option.
 
 ---
 
@@ -133,6 +133,8 @@ Geist Medium 16, `12px` vertical padding, 1px bottom border: `#0438bc` (and text
 ### Cards
 
 `<WhyUsCard icon title description tone decor />`: 593px tall (min 420 on mobile), beige (`#f2e6d3`) or white fill, 1px `#c3c3c3` border, icon tile (50px, 8px radius, 1px black border), `.heading-h4` title, `.text-body` description in `foreground-muted`. Decorative gradient SVGs (`/public/images/why-us/`) are placed at the top via the `decor` prop and clipped by the card.
+
+`<TestimonialTicket quote name role image stat />`: beige (`#f2e6d3`) ticket, 1312 x 362 at desktop. Photo 267 x 314 (image scaled to the width, top aligned), quote `.text-lead`, name Geist SemiBold and role in `foreground-muted`, a dashed divider (`/public/images/testimonials/divider.svg`, stretches to the card height) and the stat (`.text-stat` in a 98px box + `.text-body` label) bottom aligned to its right. From 1200px two triangular notches (35.8px wide, 31px deep, centred 359px from the right edge) are cut into the top and bottom edge over the divider with `clip-path`; below 1200px it stacks with a dashed rule (not in the design).
 
 `<CompanyCard logo name description />`: white, `#cfcfcf` border, 16px padding, 307px min height, logo top and text bottom. Hover / focus: `#b4cdf5` fill with the border blending in (Figma's blue Dots card); the text weight does not change. Text: Geist 16 / 24, name Regular, description Light, tracking -0.08em. The hover is the project's reading of the blue card, not a separate Figma state.
 

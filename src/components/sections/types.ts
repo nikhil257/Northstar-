@@ -97,6 +97,24 @@ export type PeopleSection = {
   people?: Person[];
 };
 
+export type Testimonial = {
+  _key?: string;
+  quote: string;
+  name: string;
+  role?: string;
+  image?: any;
+  stat?: { value?: string; label?: string };
+};
+
+export type TestimonialsSection = {
+  _key?: string;
+  _type: 'testimonialsSection';
+  tag?: string;
+  title?: string;
+  button?: { text?: string; href?: string };
+  testimonials?: Testimonial[];
+};
+
 export type CtaSection = {
   _key?: string;
   _type: 'cta';
@@ -118,5 +136,5 @@ export type FeaturesSection = {
   featureCards?: FeatureCard[];
 };
 
-export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | CtaSection | FeaturesSection;
 export type Sections = Section[];
