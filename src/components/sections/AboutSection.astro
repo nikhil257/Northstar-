@@ -17,13 +17,7 @@ interface Props {
 const { section } = Astro.props;
 const { tag, title, stats = [] } = section;
 
-// Per-stat design offsets (literal class names so Tailwind picks them up).
-// Rows are bottom aligned (items-end). row: pull up / indent; unit: gap after the number;
-// description: bottom padding that lifts it to its design height.
-const STAT_LAYOUT = [
-  { row: '', unit: 'lg:ml-[25px]', description: 'lg:pb-[54px]' },
-  { row: 'lg:-mt-[29px]', value: 'lg:ml-[22px]', unit: 'lg:ml-[34px]', description: 'lg:pb-[75px]' },
-];
+// Every stat uses the same row layout (the first stat in Figma); rows after the first overlap by 29px.
 ---
 
 <section class="bg-background pb-16 pt-20 lg:pb-0">
@@ -37,17 +31,16 @@ const STAT_LAYOUT = [
       stats.length > 0 && (
         <div class="mt-10 flex flex-col gap-12 lg:ml-auto lg:w-[765px] lg:gap-0">
           {stats.map((stat, i) => {
-            const layout = STAT_LAYOUT[i] ?? STAT_LAYOUT[STAT_LAYOUT.length - 1];
-            return (
-              <div class={`flex flex-col lg:grid lg:grid-cols-[517px_248px] lg:items-end ${layout.row}`}>
-                <div class={`flex items-end ${layout.value ?? ''}`}>
+                        return (
+              <div class={`flex flex-col lg:grid lg:grid-cols-[517px_248px] lg:items-end ${i > 0 ? 'lg:-mt-[29px]' : ''}`}>
+                <div class="flex items-end">
                   <p class="display-lg whitespace-nowrap">{stat.value}</p>
                   {stat.unit && (
-                    <p class={`stat-unit whitespace-pre lg:mb-[47px] ${layout.unit}`}>{stat.unit}</p>
+                    <p class={`stat-unit whitespace-pre lg:mb-[47px] lg:ml-[25px]`}>{stat.unit}</p>
                   )}
                 </div>
                 {stat.description && (
-                  <p class={`text-body mt-4 max-w-[248px] lg:mt-0 ${layout.description}`}>{stat.description}</p>
+                  <p class={`text-body mt-4 max-w-[248px] lg:mt-0 lg:pb-[54px]`}>{stat.description}</p>
                 )}
               </div>
             );
