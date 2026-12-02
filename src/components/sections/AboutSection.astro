@@ -6,8 +6,9 @@ import type { AboutSection } from './types';
 /**
  * Home "About us" (Figma "home page" > Frame 235, 1440 x 898).
  * Props mirror the future Sanity fields: tag, title, stats[{ value, unit, description }].
- * From 1024px the stats sit on the design's 765 x 593 composition (absolute offsets
- * per stat, taken from Figma); below that they stack.
+ * Each stat is a bottom-aligned row: [number + unit] [description]. Figma's spacing
+ * (line-height) is expressed as padding. From 1024px the rows match the 765 x 593
+ * composition; below that they stack.
  */
 interface Props {
   section: AboutSection;
@@ -16,19 +17,12 @@ interface Props {
 const { section } = Astro.props;
 const { tag, title, stats = [] } = section;
 
-// Design offsets inside the 765 x 593 composition, in stat order (value, unit, description).
-// Literal class names so Tailwind picks them up.
+// Per-stat design offsets (literal class names so Tailwind picks them up).
+// Rows are bottom aligned (items-end). row: pull up / indent; unit: gap after the number;
+// description: bottom padding that lifts it to its design height.
 const STAT_LAYOUT = [
-  {
-    value: 'lg:left-0 lg:top-0',
-    unit: 'lg:left-[321px] lg:top-[216px]',
-    description: 'lg:left-[517px] lg:top-[185px]',
-  },
-  {
-    value: 'lg:left-[22px] lg:top-[282px]',
-    unit: 'lg:left-[325px] lg:top-[498px]',
-    description: 'lg:left-[517px] lg:top-[446px]',
-  },
+  { row: '', unit: 'lg:ml-[25px]', description: 'lg:pb-[54px]' },
+  { row: 'lg:-mt-[29px]', value: 'lg:ml-[22px]', unit: 'lg:ml-[34px]', description: 'lg:pb-[75px]' },
 ];
 ---
 
@@ -41,19 +35,19 @@ const STAT_LAYOUT = [
 
     {
       stats.length > 0 && (
-        <div class="mt-10 flex flex-col gap-12 lg:relative lg:ml-auto lg:block lg:h-[593px] lg:w-[765px] lg:gap-0">
+        <div class="mt-10 flex flex-col gap-12 lg:ml-auto lg:w-[765px] lg:gap-0">
           {stats.map((stat, i) => {
             const layout = STAT_LAYOUT[i] ?? STAT_LAYOUT[STAT_LAYOUT.length - 1];
             return (
-              <div class="relative lg:contents">
-                <p class={`display-lg whitespace-nowrap lg:absolute ${layout.value}`}>{stat.value}</p>
-                {stat.unit && (
-                  <p class={`stat-unit whitespace-pre lg:absolute ${layout.unit}`}>{stat.unit}</p>
-                )}
+              <div class={`flex flex-col lg:grid lg:grid-cols-[517px_248px] lg:items-end ${layout.row}`}>
+                <div class={`flex items-end ${layout.value ?? ''}`}>
+                  <p class="display-lg whitespace-nowrap">{stat.value}</p>
+                  {stat.unit && (
+                    <p class={`stat-unit whitespace-pre lg:mb-[47px] ${layout.unit}`}>{stat.unit}</p>
+                  )}
+                </div>
                 {stat.description && (
-                  <p class={`text-body mt-4 max-w-[248px] lg:absolute lg:mt-0 lg:w-[248px] ${layout.description}`}>
-                    {stat.description}
-                  </p>
+                  <p class={`text-body mt-4 max-w-[248px] lg:mt-0 ${layout.description}`}>{stat.description}</p>
                 )}
               </div>
             );
