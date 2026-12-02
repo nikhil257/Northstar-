@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/**
+ * Portfolio company card (Figma "Frame 238", 310 x 307).
+ *
+ * Usage:  <CompanyCard logo={logo} logoWidth={85} name="Fastrack" description="helps people express..." />
+ *
+ * Default: white with a 1px #cfcfcf border. Hover / keyboard focus: light blue
+ * (`accent`) fill with the border blending in, and the name goes semibold (Figma's blue card).
+ *
+ * Props:
+ * - `logo` (required): image (ImageMetadata or URL string)
+ * - `logoWidth` / `logoHeight`: rendered logo size in px
+ * - `name` (required): company name, shown in the heavier weight
+ * - `description`: the rest of the sentence, shown in Geist Light
+ * - `href`: makes the whole card a link
+ * - `alt`: logo alt text (defaults to the name)
+ * - `class`: extra classes
+ */
+interface Props {
+  logo: ImageMetadata | string;
+  logoWidth?: number;
+  logoHeight?: number;
+  name: string;
+  description?: string;
+  href?: string;
+  alt?: string;
+  class?: string;
+}
+
+const { logo, logoWidth = 85, logoHeight, name, description, href, alt, class: className = '' } = Astro.props;
+
+const Tag = href ? 'a' : 'article';
+const attrs = href ? { href } : { tabindex: 0 };
+const classes = ['company-card', className].filter(Boolean).join(' ');
+---
+
+<Tag class={classes} {...attrs}>
+  {
+    typeof logo === 'string' ? (
+      <img src={logo} alt={alt ?? name} width={logoWidth} height={logoHeight} class="max-w-none" style={`width:${logoWidth}px;${logoHeight ? `height:${logoHeight}px` : "height:auto"}`} />
+    ) : (
+      <Image src={logo} alt={alt ?? name} width={logoWidth} height={logoHeight} class="max-w-none" style={`width:${logoWidth}px;${logoHeight ? `height:${logoHeight}px` : "height:auto"}`} />
+    )
+  }
+  <p class="company-card-text">
+    <span class="company-card-name">{name}</span>
+    {description && <span class="company-card-desc">{' '}{description}</span>}
+  </p>
+</Tag>

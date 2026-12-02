@@ -5,6 +5,15 @@ import PageSections from '../components/sections/PageSections.astro';
 import { getHomePage } from '../lib/sanity/queries';
 import { formatMetaData } from '../lib/sanity/seo';
 
+import fastrack from '../assets/home/portfolio/fastrack.png';
+import mountainClimber from '../assets/home/portfolio/mountain-climber.png';
+import housingRepair from '../assets/home/portfolio/housing-repair.png';
+import dots from '../assets/home/portfolio/dots.png';
+import apex from '../assets/home/portfolio/apex.png';
+import george from '../assets/home/portfolio/george.png';
+import panorama from '../assets/home/portfolio/panorama.png';
+import magnitude from '../assets/home/portfolio/magnitude.png';
+
 const homePage = await getHomePage();
 
 const fallbackSections = [
@@ -29,6 +38,21 @@ const fallbackSections = [
         description: 'Partnering with teams building solutions across AI, infrastructure and deep tech.',
       },
     ],
+  },
+  {
+    _type: 'portfolioSection' as const,
+    _key: 'fallback-portfolio',
+    companies: [
+      { logo: fastrack, logoWidth: 85, logoHeight: 35, name: 'Fastrack', description: 'helps people express their individuality through bold, contemporary watches and accessories.' },
+      { logo: mountainClimber, logoWidth: 85, logoHeight: 46, name: 'Mountain Climber', description: 'helps outdoor enthusiasts discover climbing gear and equipment for every ascent.' },
+      { logo: housingRepair, logoWidth: 85, logoHeight: 42, name: 'Housing Repair', description: 'Tools helps homeowners find reliable tools and supplies for everyday repairs.' },
+      { logo: dots, logoWidth: 85, logoHeight: 35, name: 'Dots', description: 'helps enterprises understand employee skills, roles, and workforce gaps using AI.' },
+      { logo: apex, logoWidth: 85, logoHeight: 46, name: 'Apex', description: 'helps athletes push their limits with performance-driven sportswear and equipment.' },
+      { logo: george, logoWidth: 105, logoHeight: 46, name: 'George', description: 'helps modern consumers discover timeless fashion and everyday essentials.' },
+      { logo: panorama, logoWidth: 85, logoHeight: 42, name: 'Panorama', description: 'helps businesses capture new perspectives through immersive visual experiences.' },
+      { logo: magnitude, logoWidth: 116, logoHeight: 42, name: 'Magnitude', description: 'helps businesses build precision-engineered solutions backed by decades of expertise.' },
+    ],
+    button: { text: 'See all companies', href: '/first-cheque#portfolio' },
   },
 ];
 

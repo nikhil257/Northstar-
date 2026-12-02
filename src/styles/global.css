@@ -344,6 +344,47 @@
   letter-spacing: -0.02em;
 }
 
+/* Company card (<CompanyCard>): white + border, light blue on hover/focus */
+.company-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 307px;
+  padding: 16px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-gray-250);
+  color: var(--color-foreground);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.company-card:hover,
+.company-card:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.company-card-text {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.08em; /* tracking used by most cards in Figma (-1.28px) */
+}
+.company-card-name,
+.company-card-desc {
+  /* keep the paragraph's 24px line: the two weights have different font metrics */
+  line-height: 1;
+}
+.company-card-name {
+  font-weight: var(--font-weight-regular);
+  transition: font-weight 0.3s ease;
+}
+.company-card:hover .company-card-name,
+.company-card:focus-visible .company-card-name {
+  font-weight: var(--font-weight-semibold);
+}
+.company-card-desc {
+  font-weight: var(--font-weight-light);
+}
+
 /* Headings: Zodiak Light, capitalized */
 .heading-display,
 .heading-h1,

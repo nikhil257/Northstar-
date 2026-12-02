@@ -1,0 +1,26 @@
+---
+import Container from '../ui/Container.astro';
+import CompanyCard from '../ui/CompanyCard.astro';
+import ButtonA from '../ui/ButtonA.astro';
+import type { PortfolioSection } from './types';
+
+/**
+ * Home portfolio grid (Figma "home page" > Frame 244, 1440 x 865).
+ * Props mirror the future Sanity fields: companies[{ logo, logoWidth, name, description }], button.
+ */
+interface Props {
+  section: PortfolioSection;
+}
+
+const { section } = Astro.props;
+const { companies = [], button } = section;
+---
+
+<section id="portfolio" class="bg-background py-20">
+  <Container size="xlarge">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {companies.map((c) => <CompanyCard logo={c.logo} logoWidth={c.logoWidth} logoHeight={c.logoHeight} name={c.name} description={c.description} href={c.href} />)}
+    </div>
+    {button?.text && <div class="mt-6"><ButtonA text={button.text} href={button.href} /></div>}
+  </Container>
+</section>

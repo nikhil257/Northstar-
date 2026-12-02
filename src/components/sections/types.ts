@@ -44,6 +44,23 @@ export type AboutSection = {
   stats?: AboutStat[];
 };
 
+export type PortfolioCompany = {
+  _key?: string;
+  logo: any;
+  logoWidth?: number;
+  logoHeight?: number;
+  name: string;
+  description?: string;
+  href?: string;
+};
+
+export type PortfolioSection = {
+  _key?: string;
+  _type: 'portfolioSection';
+  companies?: PortfolioCompany[];
+  button?: { text?: string; href?: string };
+};
+
 export type CtaSection = {
   _key?: string;
   _type: 'cta';
@@ -65,5 +82,5 @@ export type FeaturesSection = {
   featureCards?: FeatureCard[];
 };
 
-export type Section = HeroSection | AboutSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | AboutSection | PortfolioSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

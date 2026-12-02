@@ -128,6 +128,8 @@ Geist Medium 16, `12px` vertical padding, 1px bottom border: `#0438bc` (and text
 
 ### Cards
 
+`<CompanyCard logo name description />`: white, `#cfcfcf` border, 16px padding, 307px min height, logo top and text bottom. Hover / focus: `#b4cdf5` fill with the border blending in and the name going semibold (Figma's blue Dots card). Text: Geist 16 / 24, name Regular, description Light, tracking -0.08em. The hover is the project's reading of the blue card, not a separate Figma state.
+
 Company cards are square-cornered, `16px` padding, 307px tall: white with a `#cfcfcf` border, `#f2e6d3`, or `#b4cdf5` fill. Feature cards are `593px` tall in a three-column grid with `16px` gap.
 
 ---
