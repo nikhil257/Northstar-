@@ -1,13 +1,13 @@
 ---
 /**
- * Section tag: the star + label above a section heading ("About us", "Why us", "Our people").
+ * Section tag: the sparkle icon + label above a section heading ("About us", "Why us", "Our people").
  *
  * Usage:  <SectionTag text="About us" />
  *         <SectionTag text="Legacy" variant="outline" />
  *
  * Props:
  * - `text` (required): the label (rendered uppercase by CSS)
- * - `variant`: 'solid' (default; black pill, 23px star) | 'outline' (1px border, 18px star; unused since the Figma update)
+ * - `variant`: 'solid' (default; black pill, 23px sparkle icon) | 'outline' (1px border, 18px icon; unused since the Figma update)
  * - `class`: extra classes (e.g. margins)
  */
 interface Props {
@@ -18,14 +18,16 @@ interface Props {
 
 const { text, variant = 'solid', class: className = '' } = Astro.props;
 const size = variant === 'solid' ? 23 : 18;
+const width = +((size * 23.1345) / 23).toFixed(3); // keeps the icon's 23.1345 x 23 ratio
 const classes = ['section-tag', variant === 'solid' ? 'section-tag-solid' : 'section-tag-outline', className]
   .filter(Boolean)
   .join(' ');
 ---
 
 <p class={classes}>
-  <svg width={size} height={size} viewBox="0 0 17.119 16.2812" fill="currentColor" aria-hidden="true">
-    <path d="M8.55951 0L10.5801 6.21885H17.119L11.8289 10.0623L13.8496 16.2812L8.55951 12.4377L3.26944 16.2812L5.29007 10.0623L0 6.21885H6.53888L8.55951 0Z"></path>
+  <svg width={width} height={size} viewBox="0 0 23.1345 23" fill="currentColor" aria-hidden="true">
+    <path d="M11.8363 0H11.4327V3.90058C11.3879 5.02144 10.8947 7.66667 9.2807 9.2807C7.66667 10.8947 5.20078 11.2982 4.16959 11.2982H0V11.7018H11.8363V0Z"></path>
+    <path d="M11.2982 23H11.7018V19.0994C11.7466 17.9786 12.2398 15.3333 13.8538 13.7193C15.4678 12.1053 17.9337 11.7018 18.9649 11.7018H23.1345V11.2982H11.2982V23Z"></path>
   </svg>
   {text}
 </p>

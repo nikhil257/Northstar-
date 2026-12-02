@@ -64,8 +64,8 @@ Sizes are fluid below 1440 (see `--text-*` tokens). `h1`-`h3` elements default t
 ### Eyebrow and tags
 
 - `.eyebrow` / `<Eyebrow>`: Zodiak Regular 16 / 1 / +0.1em, uppercase ("Pioneers in", "Your First Cheque").
-- `<SectionTag text="About us" />` (solid, the default): Geist 16 uppercase, black pill (50px radius), `8px 16px` padding, 23px star. Used by every section ("About us", "Why us", "Our people", "Testimony").
-- `<SectionTag text="..." variant="outline" />`: Geist 14 uppercase, 1px black border, `6px 12px` padding, 18px star. Unused since the Figma update (all tags became the black pill); kept as an option.
+- `<SectionTag text="About us" />` (solid, the default): Geist 16 uppercase, black pill (50px radius), `8px 16px` padding, 23px sparkle icon (from Figma). Used by every section ("About us", "Why us", "Our people", "Testimony").
+- `<SectionTag text="..." variant="outline" />`: Geist 14 uppercase, 1px black border, `6px 12px` padding, 18px sparkle icon. Unused since the Figma update (all tags became the black pill); kept as an option.
 
 ---
 

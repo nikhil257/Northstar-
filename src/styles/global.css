@@ -583,7 +583,7 @@
   }
 }
 
-/* Section tag (<SectionTag>): label with a star; black pill (solid) everywhere since the Figma update, outline kept as an option */
+/* Section tag (<SectionTag>): label with a sparkle icon; black pill (solid) everywhere since the Figma update, outline kept as an option */
 .section-tag {
   display: inline-flex;
   align-items: center;
