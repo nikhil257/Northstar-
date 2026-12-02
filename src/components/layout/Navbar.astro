@@ -7,7 +7,8 @@ import ButtonA from '../ui/ButtonA.astro';
  *
  * Every prop is optional; the defaults are the Northstar content. They mirror the future Sanity
  * "site settings" fields: navItems[{ href, label }], cta { text, href }.
- * The logo links to the home page.
+ * The logo links to the home page. After the page has scrolled 30% of the viewport height the translucent
+ * pill turns solid deep brand blue (`data-scrolled`), so content scrolling behind it no longer shows through.
  */
 interface Props {
   navItems?: { href: string; label: string }[];
@@ -26,7 +27,8 @@ const {
 
 <header class="fixed left-0 top-5 z-50 w-full px-4 md:px-6">
   <div
-    class="relative z-50 mx-auto flex max-w-[1161px] items-center justify-between rounded-nav bg-nav-surface py-4 pl-8 pr-4 text-white"
+    data-nav-pill
+    class="relative z-50 mx-auto flex max-w-[1161px] items-center justify-between rounded-nav bg-nav-surface py-4 pl-8 pr-4 text-white transition-colors duration-300 data-[scrolled=true]:bg-secondary"
   >
     <a href="/" aria-label="Northstar home" class="flex w-[161px] items-center">
       <img src="/images/brand/northstar-logo.svg" alt="Northstar" width="160" height="30" class="h-[30px] w-auto" />
@@ -170,5 +172,14 @@ const {
     menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
       link.addEventListener('click', () => setOpen(false));
     });
+  }
+
+  // Solid background once the page has scrolled 30vh (a translucent pill lets the content behind show through)
+  const pill = document.querySelector<HTMLElement>('[data-nav-pill]');
+  if (pill) {
+    const update = () => pill.setAttribute('data-scrolled', String(window.scrollY > window.innerHeight * 0.3));
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 </script>

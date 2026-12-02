@@ -114,7 +114,7 @@ Pill label + notch + circular arrow icon (one shape in the design). Props: `text
 
 ### Navbar
 
-Pill, `max-width 1161px`, `top: 20px`, `rgba(238,238,238,.2)` fill, 110px radius, `16px 16px 16px 32px` padding. Logo 161px wide, links Geist 14 white with 24px gap, white `ButtonA`. `<Navbar navItems cta />`: both props optional (defaults are the Northstar content); the logo links to `/`.
+Pill, `max-width 1161px`, `top: 20px`, `rgba(238,238,238,.2)` fill, 110px radius, `16px 16px 16px 32px` padding. Logo 161px wide, links Geist 14 white with 24px gap, white `ButtonA`. `<Navbar navItems cta />`: both props optional (defaults are the Northstar content); the logo links to `/`. After the page scrolls 30% of the viewport height the pill turns solid `#0438bc` (`secondary`, 0.3s fade) so content behind it no longer shows through; it returns to the translucent fill at the top. This is a project spec, not in Figma.
 
 ### Footer
 
