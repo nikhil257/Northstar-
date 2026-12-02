@@ -23,6 +23,8 @@ The Northstar design system. Everything is defined once in `src/styles/global.cs
 | **Zodiak** (`--font-heading`) | Variable, 100-900 (design uses 300 and 400) | Self-hosted `public/fonts/Zodiak-Variable.woff2` (Fontshare, ITF FFL) | Display headings, eyebrow, stat units |
 | **Geist** (`--font-body`) | Variable, 100-900 (design uses 300-700) | Self-hosted `public/fonts/Geist-Variable-*.woff2` (Google Fonts build, OFL) | Body, UI, h4-h6, stats |
 
+CSS variables (in `@theme`): `--font-zodiak`, `--font-geist` (raw families), `--font-heading` and `--font-body` (aliases used by the classes), and `--font-weight-light` 300, `--font-weight-regular` 400, `--font-weight-medium` 500, `--font-weight-semibold` 600, `--font-weight-bold` 700. Use these in CSS (`font-family: var(--font-heading)`, `font-weight: var(--font-weight-light)`); never hardcode a family name or weight number.
+
 Body default: Geist 16 / 1.5 / +0.02em.
 
 ### Headings (Zodiak Light, capitalize)

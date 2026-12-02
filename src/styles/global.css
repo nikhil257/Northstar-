@@ -92,8 +92,17 @@
     Zodiak: display headings, eyebrow, stat units.
     Both are self-hosted variable fonts (@font-face at the top, files in public/fonts/).
   */
-  --font-heading: "Zodiak", Georgia, "Times New Roman", serif;
-  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-zodiak: "Zodiak", Georgia, "Times New Roman", serif;
+  --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-zodiak);
+  --font-body: var(--font-geist);
+
+  /* Font weights (both families are variable: any value from 100 to 900 works) */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
   /* Border radius (Figma) */
   --radius-none: 0; /* cards, inputs, tabs are square in the design */
@@ -163,13 +172,13 @@
   h2,
   h3 {
     font-family: var(--font-heading);
-    font-weight: 300;
+    font-weight: var(--font-weight-light);
   }
   h4,
   h5,
   h6 {
     font-family: var(--font-body);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
   }
 
   body {
@@ -251,7 +260,7 @@
 .display-xl,
 .display-lg {
   font-family: var(--font-heading);
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   letter-spacing: -0.11em;
 }
 .display-xl {
@@ -266,7 +275,7 @@
 /* Testimonial stat: "92%", "3x" (Geist Regular) */
 .text-stat {
   font-family: var(--font-body);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   font-size: var(--text-stat);
   line-height: 1;
   letter-spacing: -0.07em;
@@ -276,7 +285,7 @@
 .stat-unit,
 .stat-unit-lg {
   font-family: var(--font-heading);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: 1.5;
 }
 .stat-unit {
@@ -295,7 +304,7 @@
 .heading-h2,
 .heading-h3 {
   font-family: var(--font-heading);
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   text-transform: capitalize;
 }
 .heading-display {
@@ -325,21 +334,21 @@
 .heading-h4 {
   font-family: var(--font-body);
   font-size: var(--text-h4);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
 .heading-h5 {
   font-family: var(--font-body);
   font-size: var(--text-lead);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
 .heading-h6 {
   font-family: var(--font-body);
   font-size: var(--text-body);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
@@ -362,7 +371,7 @@
 }
 .text-meta {
   font-size: var(--text-meta);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.5;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -373,7 +382,7 @@
   display: inline-block;
   font-family: var(--font-heading);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: 1;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -385,7 +394,7 @@
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-body);
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   line-height: 1.5;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -433,7 +442,7 @@
   background-color: var(--button-bg);
   color: var(--button-fg);
   font-size: var(--text-body);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 29.7px;
   letter-spacing: -0.03em;
   white-space: nowrap;
