@@ -20,8 +20,8 @@ The Northstar design system. Everything is defined once in `src/styles/global.cs
 
 | Family | Weights | Source | Use |
 | --- | --- | --- | --- |
-| **Zodiak** (`--font-heading`) | Light 300, Regular 400 | Self-hosted, `public/fonts/` (files supplied by the project) | Display headings, eyebrow, stat units |
-| **Geist** (`--font-body`) | 300, 400, 500, 600, 700 | Google Fonts, linked in `Layout.astro` | Body, UI, h4-h6, stats |
+| **Zodiak** (`--font-heading`) | Variable, 100-900 (design uses 300 and 400) | Self-hosted `public/fonts/Zodiak-Variable.woff2` (Fontshare, ITF FFL) | Display headings, eyebrow, stat units |
+| **Geist** (`--font-body`) | Variable, 100-900 (design uses 300-700) | Self-hosted `public/fonts/Geist-Variable-*.woff2` (Google Fonts build, OFL) | Body, UI, h4-h6, stats |
 
 Body default: Geist 16 / 1.5 / +0.02em.
 
