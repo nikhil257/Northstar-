@@ -375,11 +375,6 @@
 }
 .company-card-name {
   font-weight: var(--font-weight-regular);
-  transition: font-weight 0.3s ease;
-}
-.company-card:hover .company-card-name,
-.company-card:focus-visible .company-card-name {
-  font-weight: var(--font-weight-semibold);
 }
 .company-card-desc {
   font-weight: var(--font-weight-light);
