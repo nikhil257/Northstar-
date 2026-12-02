@@ -22,9 +22,9 @@ export type ButtonType = {
 export type HeroSection = {
   _key?: string;
   _type: 'hero';
+  eyebrow?: string;
   title?: string;
-  subtitle?: string;
-  techStack?: string[];
+  description?: string;
   image?: any;
   buttons?: ButtonType[];
 };

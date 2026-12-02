@@ -1,57 +1,43 @@
 ---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import heroBg from '../../assets/home/hero-bg.png';
 import type { HeroSection } from './types';
 
+/**
+ * Home hero (Figma "home page" > Frame 230, 1440 x 825).
+ * Props mirror the future Sanity fields: eyebrow, title, description.
+ */
 interface Props {
   section: HeroSection;
 }
 
 const { section } = Astro.props;
-const DEFAULT_TECH_STACK = ['Astro', 'Sanity', 'Tailwind CSS', 'GSAP', 'Lenis'];
-
-const { title = 'New Flowdojo Clonable', subtitle, techStack } = section;
-const stack = techStack?.length ? techStack : DEFAULT_TECH_STACK;
+const { eyebrow, title, description } = section;
 ---
 
-<section class="hero-gradient relative flex min-h-screen items-center justify-center overflow-hidden px-6 text-center">
-  <div class="relative z-10 flex flex-col items-center gap-6">
-    <img src="/images/flowdojo-logo.png" alt="Flowdojo" fd-animate="fade-up" class="h-8 w-auto md:h-9" />
+<section class="relative isolate overflow-hidden bg-primary text-white lg:h-[825px]">
+  <!-- Background grid image: 1771 x 1273 at (-197, -286) in the 1440 frame, multiply @ 40% -->
+  <Image
+    src={heroBg}
+    alt=""
+    width={1771}
+    height={1273}
+    loading="eager"
+    class="pointer-events-none absolute -z-10 h-[1273px] w-[1771px] max-w-none object-cover opacity-40 mix-blend-multiply left-[calc(50%-917px)] top-[-286px]"
+  />
 
-    <h1 fd-animate="fade-up" class="heading-h2 max-w-3xl text-white">
-      {title}
-    </h1>
+  <Container size="xlarge">
+    <div class="mx-auto max-w-[936px] pb-20 pt-40 lg:pb-0 lg:pt-[317px]">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
 
-    {subtitle && (
-      <p fd-animate="fade-up" class="text-sm font-bold tracking-wide text-white/90">
-        {subtitle}
-      </p>
-    )}
+      <h1 class="heading-hero -mt-1">{title}</h1>
 
-    <ul
-      aria-label="Tech stack"
-      fd-animate="child-fade-up"
-      class="mt-2 flex max-w-xl flex-wrap items-center justify-center gap-2"
-    >
       {
-        stack.map((tech) => (
-          <li class="rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-            {tech}
-          </li>
-        ))
+        description && (
+          <p class="text-body mt-6 max-w-[395px] lg:ml-[531px] lg:mt-[-62px]">{description}</p>
+        )
       }
-    </ul>
-  </div>
+    </div>
+  </Container>
 </section>
-
-<style>
-  .hero-gradient {
-    background: linear-gradient(
-      180deg,
-      #000000 0%,
-      #050505 28%,
-      #1a0f57 45%,
-      #4b2fd6 58%,
-      #8f7ae8 72%,
-      #ffffff 100%
-    );
-  }
-</style>

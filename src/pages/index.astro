@@ -7,21 +7,19 @@ import { formatMetaData } from '../lib/sanity/seo';
 
 const homePage = await getHomePage();
 
-const lastUpdated = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric' }).format(
-  new Date(),
-);
-
 const fallbackSections = [
   {
     _type: 'hero' as const,
     _key: 'fallback-hero',
-    title: 'New Flowdojo Clonable',
-    subtitle: `Last updated: ${lastUpdated}`,
+    eyebrow: 'Pioneers in',
+    title: 'early-stage AI, infrastructure, and deep-tech.',
+    description:
+      'Northstar is a venture firm accompanying a select group of early-stage founders, now in our second decade. Insiders who adopt an outside perspective, we help exceptional teams succeed.',
   },
 ];
 
 const sections = homePage?.pageSections?.length ? homePage.pageSections : fallbackSections;
-const meta = formatMetaData({ seo: homePage?.seo, defaultTitle: 'Flowdojo', pageUrl: '/' });
+const meta = formatMetaData({ seo: homePage?.seo, defaultTitle: 'Northstar', pageUrl: '/' });
 ---
 
 <Layout meta={meta}>
