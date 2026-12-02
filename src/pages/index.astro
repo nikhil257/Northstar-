@@ -149,6 +149,25 @@ const fallbackSections = [
       },
     ],
   },
+  {
+    _type: 'connectSection' as const,
+    _key: 'fallback-connect',
+    title: 'Connect with us.',
+    contacts: [
+      { label: 'General Enquiries', email: 'hello@northstar.vc' },
+      { label: 'Investment Opportunities', email: 'invest@northstar.vc' },
+      { label: 'Partnerships', email: 'partners@northstar.vc' },
+    ],
+    fields: [
+      { name: 'name', label: 'Full name', type: 'text' as const, placeholder: 'Your full name', required: true, autocomplete: 'name' },
+      { name: 'email', label: 'Email', type: 'email' as const, placeholder: 'Your email', required: true, autocomplete: 'email' },
+      { name: 'phone', label: 'Phone Number', type: 'tel' as const, placeholder: 'Your Phone Number', required: true, autocomplete: 'tel' },
+      { name: 'country', label: 'Country', type: 'text' as const, placeholder: 'Your Country', required: true, autocomplete: 'country-name' },
+      { name: 'message', label: 'Message', type: 'textarea' as const, placeholder: 'Tell us what are you building.', required: true },
+    ],
+    consentText: "I'm happy to receive occasional updates from the Northstar.",
+    buttonText: 'Reach out to us',
+  },
 ];
 
 const sections = homePage?.pageSections?.length ? homePage.pageSections : fallbackSections;

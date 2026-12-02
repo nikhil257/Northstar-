@@ -91,6 +91,7 @@
   /* Neutrals */
   --color-gray-900: #363636; /* secondary text, checkbox border */
   --color-gray-700: #595959; /* team list divider */
+  --color-gray-600: #5b5b5b; /* input placeholder */
   --color-gray-500: #909090; /* meta text (date, read more) */
   --color-gray-300: #c3c3c3; /* placeholder, card border */
   --color-gray-250: #cfcfcf; /* company card border */
@@ -103,6 +104,7 @@
 
   /* Translucent surfaces and text (rgba values from Figma) */
   --color-nav-surface: rgba(238, 238, 238, 0.2);
+  --color-input-surface: rgba(255, 255, 255, 0.5); /* form fields on the blue panel */
   --color-on-dark-muted: rgba(255, 255, 255, 0.5); /* footer column labels */
   --color-on-dark-legal: rgba(227, 227, 227, 0.6); /* footer legal row */
   --color-footer-divider: #8a9ed3; /* footer rule */
@@ -706,7 +708,8 @@
   width: 100%;
   border: 0;
   border-radius: var(--radius-none);
-  background-color: var(--color-brand-white);
+  background-color: var(--color-input-surface);
+  box-shadow: 4px 4px 34px 0 rgba(0, 0, 0, 0.05);
   padding: 0.75rem 1rem;
   font-family: var(--font-body);
   font-size: var(--text-small);
@@ -714,7 +717,12 @@
   color: var(--color-foreground);
 }
 .input-field::placeholder {
-  color: var(--color-gray-300);
+  color: var(--color-gray-600);
+}
+.input-field-textarea {
+  display: block;
+  height: 10.5rem; /* 168px */
+  resize: vertical;
 }
 .input-field:focus-visible {
   outline: 2px solid var(--color-secondary);

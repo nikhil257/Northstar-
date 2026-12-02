@@ -90,6 +90,7 @@ Defined in `@theme`. Use the **semantic** names in components; brand tokens are 
 | --- | --- | --- |
 | `--color-gray-900` | `#363636` | Secondary text (`foreground-muted`), checkbox border |
 | `--color-gray-700` | `#595959` | Team list divider |
+| `--color-gray-600` | `#5b5b5b` | Input placeholder |
 | `--color-gray-500` | `#909090` | Meta text |
 | `--color-gray-300` | `#c3c3c3` | Placeholder, card border |
 | `--color-gray-250` | `#cfcfcf` | Company card border |
@@ -98,6 +99,7 @@ Defined in `@theme`. Use the **semantic** names in components; brand tokens are 
 | `--color-gray-100` | `#eaeaea` | Description text on blue |
 | `--color-danger` | `#e80e2f` | Required asterisk |
 | `--color-nav-surface` | `rgba(238,238,238,.2)` | Navbar pill |
+| `--color-input-surface` | `rgba(255,255,255,.5)` | Form fields on the blue panel |
 | `--color-on-dark-muted` | `rgba(255,255,255,.5)` | Footer column labels |
 | `--color-on-dark-legal` | `rgba(227,227,227,.6)` | Footer legal row |
 | `--color-footer-divider` | `#8a9ed3` | Footer rule |
@@ -124,7 +126,7 @@ Rows: Geist 24 uppercase (+0.02em), name Medium and designation Light, `#595959`
 
 ### Forms
 
-`.input-field`: white fill, `12px 16px` padding, Geist 14, `#c3c3c3` placeholder, no border, no radius. `.form-label` 16px, 8px above the control; `.form-required` for the red asterisk. `.checkbox-field`: 20px square, 1px `#363636` border. Fields sit in a `#b4cdf5` panel (`24px 32px` padding) with 24px gaps. Textarea height 168px.
+`.input-field`: `rgba(255,255,255,.5)` fill, soft shadow `4px 4px 34px rgba(0,0,0,.05)`, `12px 16px` padding, Geist 14 (45px tall), `#5b5b5b` placeholder, no border, no radius. `.form-label` 16px, 8px above the control; `.form-required` for the red asterisk. `.checkbox-field`: 20px square, 1px `#363636` border. Fields sit in a `#b4cdf5` panel (`24px 32px` padding) with 24px gaps. Textarea (`.input-field-textarea`) height 168px. The Home "Connect with us" section (`<ConnectSection>`) is built from these: heading + emails on the left, the blue panel (716px wide) on the right; the form posts to `PUBLIC_CONTACT_FORM_ACTION` and is blocked with a message when it is unset.
 
 ### Tabs
 
@@ -172,7 +174,7 @@ Breakpoints: `xsmall` 480, `small` 768, `medium` 992, `large` 1200, `xlarge` 144
 
 ## Effects
 
-Scroll animations (`fd-animate`) and Lenis smooth scroll are kept from the starter (see `GUIDE.md`). The design has no shadows or blurs; do not add any.
+Scroll animations (`fd-animate`) and Lenis smooth scroll are kept from the starter (see `GUIDE.md`). The only shadow in the design is the soft one on form fields (`.input-field`); do not add others.
 
 ---
 

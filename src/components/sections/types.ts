@@ -115,6 +115,25 @@ export type TestimonialsSection = {
   testimonials?: Testimonial[];
 };
 
+export type ConnectField = {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea';
+  placeholder?: string;
+  required?: boolean;
+  autocomplete?: string;
+};
+
+export type ConnectSection = {
+  _key?: string;
+  _type: 'connectSection';
+  title?: string;
+  contacts?: { label: string; email: string }[];
+  fields?: ConnectField[];
+  consentText?: string;
+  buttonText?: string;
+};
+
 export type CtaSection = {
   _key?: string;
   _type: 'cta';
@@ -136,5 +155,5 @@ export type FeaturesSection = {
   featureCards?: FeatureCard[];
 };
 
-export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

@@ -1,0 +1,115 @@
+---
+import Container from '../ui/Container.astro';
+import ButtonA from '../ui/ButtonA.astro';
+import type { ConnectSection } from './types';
+
+/**
+ * Home "Connect with us" (Figma "home page" > Frame 2147294980, 1440 x 718).
+ * Props mirror the future Sanity fields:
+ * title, contacts[{ label, email }], fields[{ name, label, type, placeholder, required }], consentText, buttonText.
+ *
+ * Left: heading at the top, contact emails at the bottom (the column is as tall as the form).
+ * Right: the blue form panel. Below 1024px the two stack. The form posts to PUBLIC_CONTACT_FORM_ACTION
+ * (Formspree, Netlify Forms, your own endpoint); without it, submitting is blocked with a message.
+ */
+interface Props {
+  section: ConnectSection;
+}
+
+const { section } = Astro.props;
+const { title, contacts = [], fields = [], consentText, buttonText = 'Reach out to us' } = section;
+
+const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
+---
+
+<section id="contact" class="bg-background py-16 lg:py-[70px]">
+  <Container size="xlarge">
+    <div class="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-8">
+      <div class="flex flex-col justify-between gap-12 lg:w-[411px] lg:shrink-0">
+        {title && <h2 class="heading-display lg:max-w-[311px]">{title}</h2>}
+
+        {
+          contacts.length > 0 && (
+            <ul class="flex flex-col gap-6">
+              {contacts.map((c) => (
+                <li class="flex flex-col gap-1">
+                  <p class="text-small text-foreground-muted">{c.label}</p>
+                  <a class="heading-h5 w-fit text-foreground" href={`mailto:${c.email}`}>
+                    {c.email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div class="bg-accent p-5 md:p-8 lg:w-[716px] lg:shrink-0">
+        <form id="connect-form" class="flex flex-col gap-6" method="post" action={formAction}>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {
+              fields.map((f) => (
+                <div class={f.type === 'textarea' ? 'md:col-span-2' : ''}>
+                  <label class="form-label" for={`connect-${f.name}`}>
+                    {f.label}
+                    {f.required && <span class="form-required"> *</span>}
+                  </label>
+                  {f.type === 'textarea' ? (
+                    <textarea
+                      id={`connect-${f.name}`}
+                      class="input-field input-field-textarea"
+                      name={f.name}
+                      placeholder={f.placeholder}
+                      required={f.required}
+                      maxlength="5000"
+                    />
+                  ) : (
+                    <input
+                      id={`connect-${f.name}`}
+                      class="input-field"
+                      type={f.type ?? 'text'}
+                      name={f.name}
+                      placeholder={f.placeholder}
+                      required={f.required}
+                      maxlength="200"
+                      autocomplete={f.autocomplete}
+                    />
+                  )}
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Honeypot: hidden from people, bots fill it in -->
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+          <div class="flex flex-col gap-6">
+            {
+              consentText && (
+                <label class="flex items-center gap-2 text-small text-foreground">
+                  <input class="checkbox-field" type="checkbox" name="consent" />
+                  {consentText}
+                </label>
+              )
+            }
+            <ButtonA text={buttonText} type="submit" class="self-start" />
+            <p id="connect-form-status" class="text-small text-foreground empty:hidden" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  // Without PUBLIC_CONTACT_FORM_ACTION the form has nowhere to go: block the submit so nothing is
+  // sent in the URL or lost silently.
+  const form = document.getElementById('connect-form') as HTMLFormElement | null;
+  const status = document.getElementById('connect-form-status');
+  form?.addEventListener('submit', (event) => {
+    if (!form.getAttribute('action')) {
+      event.preventDefault();
+      if (status) status.textContent = 'The contact form is not configured yet. Please email us instead.';
+    }
+  });
+</script>
