@@ -57,7 +57,6 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
                   class="person flex items-center justify-between border-b border-gray-700 py-3 text-2xl uppercase"
                   data-person
                   data-image={imageUrl(p.image)}
-                  tabindex="0"
                 >
                   <span class="font-medium">{p.name}</span>
                   <span class="font-light">{p.designation}</span>
@@ -66,9 +65,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
             </ul>
 
             <div class="people-window" data-people-window aria-hidden="true">
-              <img alt="" class="people-layer" draggable="false" />
-              <img alt="" class="people-layer" draggable="false" />
-              <img alt="" class="people-layer" draggable="false" />
+              <img alt="" class="people-photo" draggable="false" src={imageUrl(people[0].image)} />
             </div>
           </div>
         </>
@@ -83,17 +80,14 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     line-height: 1.5;
     opacity: 0.2;
     transition: opacity 0.3s ease;
-    outline-offset: 2px;
   }
-  .person:hover,
-  .person:focus-visible,
-  .person.is-active {
+  .person:hover {
     opacity: 1;
   }
-  /* Figma: 333 x 429 window, 15px above the first row, 12.5px left of centre */
+  /* Figma: 333 x 429 window, 12.5px left of centre. It follows the pointer vertically (JS sets translateY). */
   .people-window {
     position: absolute;
-    top: -15px;
+    top: 0;
     left: calc(50% - 178.85px);
     z-index: 10;
     width: 332.694px;
@@ -101,19 +95,17 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     overflow: hidden;
     opacity: 0;
     pointer-events: none;
+    will-change: transform;
     transition: opacity 0.25s ease;
   }
   .people-window.is-visible {
     opacity: 1;
   }
-  .people-layer {
-    position: absolute;
-    inset: 0;
+  .people-photo {
     width: 100%;
     height: 100%;
     max-width: none;
     object-fit: cover;
-    transform: translateY(100%);
   }
   .people-slider {
     scrollbar-width: none;
@@ -124,110 +116,44 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
 </style>
 
 <script>
-  const root = document.querySelector<HTMLElement>('[data-people]');
-  if (root) {
-    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-person]'));
-    const win = root.querySelector<HTMLElement>('[data-people-window]')!;
-    const layers = Array.from(win.querySelectorAll<HTMLImageElement>('.people-layer'));
+  // Step 1: the image window follows the pointer vertically while it is inside the list.
+  // The mousemove listener is on the list container, not on the rows.
+  const list = document.querySelector<HTMLElement>('[data-people]');
+  if (list) {
+    const win = list.querySelector<HTMLElement>('[data-people-window]')!;
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const DURATION = 500;
-    const EASING = 'cubic-bezier(.65, 0, .35, 1)';
+    const SMOOTHING = 0.18; // 0..1, how fast the window catches up with the pointer
 
-    let current = -1; // index of the row whose photo is showing
-    let frontLayer = layers[0]; // the layer holding the current photo
-    let preloaded = false;
-    let hideTimer: number | undefined;
-    let hoverTimer: number | undefined;
-    const HOVER_DELAY = 50; // ms: ignore rows the pointer only sweeps across
+    let target = 0; // where the window should be (px from the top of the list)
+    let y = 0; // where it is now
+    let frame = 0;
 
-    const preload = () => {
-      if (preloaded) return;
-      preloaded = true;
-      rows.forEach((row) => {
-        const img = new Image();
-        img.src = row.dataset.image ?? '';
-      });
+    // keep the window inside the list
+    const clamp = (value: number) => Math.min(Math.max(value, 0), list.offsetHeight - win.offsetHeight);
+    // centre the window on the pointer
+    const targetFor = (clientY: number) => clamp(clientY - list.getBoundingClientRect().top - win.offsetHeight / 2);
+
+    const render = () => {
+      y += (target - y) * (reduceMotion.matches ? 1 : SMOOTHING);
+      if (Math.abs(target - y) < 0.1) y = target;
+      win.style.transform = `translateY(${y}px)`;
+      frame = y === target ? 0 : requestAnimationFrame(render);
+    };
+    const follow = () => {
+      if (!frame) frame = requestAnimationFrame(render);
     };
 
-    // vertical position (px) a layer is currently drawn at, including any running animation
-    const currentY = (layer: HTMLElement) => new DOMMatrix(getComputedStyle(layer).transform).m42;
-
-    const show = (index: number) => {
-      preload();
-      if (index === current) return;
-      window.clearTimeout(hideTimer);
-
-      rows.forEach((row, i) => row.classList.toggle('is-active', i === index));
-
-      const height = win.offsetHeight;
-      const duration = reduceMotion.matches ? 0 : DURATION;
-
-      // Freeze every layer where it is right now (no jump), then stop its animation.
-      const ys = new Map<HTMLImageElement, number>();
-      layers.forEach((layer) => {
-        const y = currentY(layer);
-        ys.set(layer, y);
-        layer.getAnimations().forEach((a) => a.cancel());
-        layer.style.transform = `translateY(${y}px)`;
-      });
-
-      // pointer moving down the list: new photo enters from the top; moving up: from the bottom
-      const fromY = current === -1 || index < current ? height : -height;
-
-      // a layer that is completely outside the window can take the new photo unseen
-      const incoming =
-        layers.find((l) => l !== frontLayer && Math.abs(ys.get(l)!) >= height - 0.5) ?? layers.find((l) => l !== frontLayer)!;
-      incoming.src = rows[index].dataset.image ?? '';
-      ys.set(incoming, fromY);
-      incoming.style.transform = `translateY(${fromY}px)`;
-
+    list.addEventListener('mouseenter', (e) => {
+      target = y = targetFor(e.clientY); // start under the pointer, no sweep from the old position
+      win.style.transform = `translateY(${y}px)`;
       win.classList.add('is-visible');
-
-      layers.forEach((layer) => {
-        const y = ys.get(layer)!;
-        const target = layer === incoming ? 0 : -fromY;
-        if (layer !== incoming && Math.abs(y) >= height - 0.5) return; // already hidden
-        layer.style.transform = `translateY(${target}px)`;
-        layer.animate(
-          [{ transform: `translateY(${y}px)` }, { transform: `translateY(${target}px)` }],
-          { duration, easing: EASING },
-        );
-      });
-
-      frontLayer = incoming;
-      current = index;
-    };
-
-    const hide = () => {
-      rows.forEach((row) => row.classList.remove('is-active'));
+    });
+    list.addEventListener('mousemove', (e) => {
+      target = targetFor(e.clientY);
+      follow();
+    });
+    list.addEventListener('mouseleave', () => {
       win.classList.remove('is-visible');
-      // once faded out, park both layers below the window so the next entry slides up again
-      hideTimer = window.setTimeout(() => {
-        layers.forEach((layer) => {
-          layer.getAnimations().forEach((a) => a.cancel());
-          layer.style.transform = 'translateY(100%)';
-        });
-        frontLayer = layers[0];
-        current = -1;
-      }, 260);
-    };
-
-    rows.forEach((row, i) => {
-      row.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        window.clearTimeout(hoverTimer);
-        hoverTimer = window.setTimeout(() => show(i), HOVER_DELAY);
-      });
-      row.addEventListener('pointerleave', () => window.clearTimeout(hoverTimer));
-      row.addEventListener('focus', () => show(i));
-    });
-    root.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      window.clearTimeout(hoverTimer);
-      hide();
-    });
-    root.addEventListener('focusout', (e) => {
-      if (!root.contains(e.relatedTarget as Node | null)) hide();
     });
   }
 </script>
