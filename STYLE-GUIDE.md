@@ -174,7 +174,9 @@ Breakpoints: `xsmall` 480, `small` 768, `medium` 992, `large` 1200, `xlarge` 144
 
 ## Effects
 
-Scroll animations (`fd-animate`) and Lenis smooth scroll are kept from the starter (see `GUIDE.md`). The only shadow in the design is the soft one on form fields (`.input-field`); do not add others.
+Scroll animations (`fd-animate`) and Lenis smooth scroll are kept from the starter (see `GUIDE.md`).
+
+**Number odometer:** add `data-odometer` to any element whose text is a number (`<p class="text-stat" data-odometer>92%</p>`) and each digit rolls to its value when the element scrolls into view (`src/scripts/odometer.js`, loaded once in `Layout.astro`; optional `data-odometer-duration="3"` in seconds, default 2.5). Non-digits (`%`, `×`, `,`, `$`) stay static, screen readers get the real text, and reduced-motion users see the final number. The element's size and position are unchanged by the animation. Used on the About stats (80, 56) and the testimonial stats (92%, 3×). The motion is a project spec, not taken from Figma. The only shadow in the design is the soft one on form fields (`.input-field`); do not add others.
 
 ---
 

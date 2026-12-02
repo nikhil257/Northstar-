@@ -61,7 +61,7 @@ const imageUrl: string = typeof image === 'string' ? image : (image?.src ?? '');
       <>
         <div class="testimonial-divider" aria-hidden="true" />
         <div class="testimonial-stat">
-          <p class="text-stat testimonial-stat-value">{stat.value}</p>
+          <p class="text-stat testimonial-stat-value" data-odometer>{stat.value}</p>
           {stat.label && <p class="text-body mt-4">{stat.label}</p>}
         </div>
       </>

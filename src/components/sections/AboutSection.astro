@@ -34,7 +34,7 @@ const { tag, title, stats = [] } = section;
                         return (
               <div class={`flex flex-col md:grid md:grid-cols-[1fr_248px] md:items-end md:gap-8 lg:grid-cols-[516px_248px] lg:gap-0`}>
                 <div class="flex items-baseline lg:items-end">
-                  <p class={`display-lg whitespace-nowrap ${i > 0 ? 'display-lg-tight' : ''}`}>{stat.value}</p>
+                  <p class={`display-lg whitespace-nowrap ${i > 0 ? 'display-lg-tight' : ''}`} data-odometer>{stat.value}</p>
                   {stat.unit && (
                     <p class={`stat-unit whitespace-pre ml-3 md:ml-5 lg:ml-[29px]`}>{stat.unit}</p>
                   )}
