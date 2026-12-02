@@ -136,6 +136,8 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     let front = 0; // index of the layer that is visible
     let preloaded = false;
     let hideTimer: number | undefined;
+    let hoverTimer: number | undefined;
+    const HOVER_DELAY = 50; // ms: ignore rows the pointer only sweeps across, so fast moves don't glitch
 
     const preload = () => {
       if (preloaded) return;
@@ -198,12 +200,17 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
 
     rows.forEach((row, i) => {
       row.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse') show(i);
+        if (e.pointerType !== 'mouse') return;
+        window.clearTimeout(hoverTimer);
+        hoverTimer = window.setTimeout(() => show(i), HOVER_DELAY);
       });
+      row.addEventListener('pointerleave', () => window.clearTimeout(hoverTimer));
       row.addEventListener('focus', () => show(i));
     });
     root.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') hide();
+      if (e.pointerType !== 'mouse') return;
+      window.clearTimeout(hoverTimer);
+      hide();
     });
     root.addEventListener('focusout', (e) => {
       if (!root.contains(e.relatedTarget as Node | null)) hide();
