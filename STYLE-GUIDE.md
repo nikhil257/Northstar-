@@ -106,7 +106,7 @@ Defined in `@theme`. Use the **semantic** names in components; brand tokens are 
 
 ### Button (`<ButtonA>`)
 
-Pill label + notch + circular arrow icon (one shape in the design). Props: `text`, `variant` (`black` default, `white` on blue), `href`, `type`. Label: Geist Medium 16 / 29.7 / -0.03em, 43px tall, `6px 17px 7px 19px` padding. Colors come from `--button-bg` / `--button-fg` set by `.button` and `.button-white`. Hover is not specified in the design (see open questions).
+Pill label + notch + circular arrow icon (one shape in the design). Props: `text`, `variant` (`primary` default, black; `white` on blue), `href`, `type`. Label: Geist Medium 16 / 29.7 / -0.03em, 43px tall, `6px 17px 7px 19px` padding. Colors come from `--button-bg` / `--button-fg` set by `.button` and `.button-white`. Hover: the arrow exits up while a second arrow rises in from below (clipped to the circle with `clip-path`), reversing on hover out. This motion was specified by the project, not taken from Figma.
 
 ### Navbar
 
@@ -168,7 +168,7 @@ Scroll animations (`fd-animate`) and Lenis smooth scroll are kept from the start
 
 Items the design does not settle, to confirm with the designer:
 
-1. **Hover and focus states**: none in the file. Buttons currently use `opacity: .85` on hover and inputs a 2px `#0438bc` focus outline (both assumed).
+1. **Hover and focus states**: none in the file besides the button arrow motion. Inputs use a 2px `#0438bc` focus outline (assumed).
 2. **Font on one heading**: "Recent investments" (node `72:1559`) uses PP Kyoto Thin; every other heading uses Zodiak Light. Treated as a design inconsistency; built as Zodiak Light unless told otherwise.
 3. **Letter-spacing on company card copy** varies between -0.03em and -0.08em across cards in the same grid; built as -0.03em.
 4. **Footer "Website by"** credit text uses Helvetica Neue in the file; built in Geist.

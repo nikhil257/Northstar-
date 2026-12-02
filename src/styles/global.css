@@ -386,10 +386,6 @@
   font-family: var(--font-body);
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.3s ease;
-}
-.button:hover {
-  opacity: 0.85; /* hover is not specified in the design: assumed, confirm */
 }
 .button-white {
   --button-bg: var(--color-brand-white);
@@ -419,15 +415,43 @@
   fill: var(--button-bg);
 }
 .button-icon {
+  position: relative;
   flex: none;
   width: 42.724px;
   height: 42.724px;
+  background-color: var(--button-bg);
+  /* clip-path (not overflow) so the arrows are cut to the circle that joins the notch */
+  clip-path: circle(50% at 50% 50%);
 }
-.button-icon rect {
-  fill: var(--button-bg);
+.button-arrow {
+  position: absolute;
+  top: 16px;
+  left: 15px;
+  width: 12px;
+  height: 12px;
+  overflow: visible;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.button-icon path {
+.button-arrow path {
   stroke: var(--button-fg);
+}
+/* resting: the second arrow waits below the circle */
+.button-arrow-in {
+  transform: translateY(30px);
+}
+/* hover / keyboard focus: first arrow exits up, second rises in; reverses on leave */
+.button:hover .button-arrow-out,
+.button:focus-visible .button-arrow-out {
+  transform: translateY(-30px);
+}
+.button:hover .button-arrow-in,
+.button:focus-visible .button-arrow-in {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-arrow {
+    transition: none;
+  }
 }
 
 /* =========================
