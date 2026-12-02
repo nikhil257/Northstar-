@@ -1,0 +1,31 @@
+---
+/**
+ * Section tag: the star + label above a section heading ("About us", "Why us", "Our people").
+ *
+ * Usage:  <SectionTag text="About us" />
+ *         <SectionTag text="Our people" variant="solid" />
+ *
+ * Props:
+ * - `text` (required): the label (rendered uppercase by CSS)
+ * - `variant`: 'outline' (default; 1px border, 18px star) | 'solid' (black pill, 23px star)
+ * - `class`: extra classes (e.g. margins)
+ */
+interface Props {
+  text: string;
+  variant?: 'outline' | 'solid';
+  class?: string;
+}
+
+const { text, variant = 'outline', class: className = '' } = Astro.props;
+const size = variant === 'solid' ? 23 : 18;
+const classes = ['section-tag', variant === 'solid' ? 'section-tag-solid' : 'section-tag-outline', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<p class={classes}>
+  <svg width={size} height={size} viewBox="0 0 17.119 16.2812" fill="currentColor" aria-hidden="true">
+    <path d="M8.55951 0L10.5801 6.21885H17.119L11.8289 10.0623L13.8496 16.2812L8.55951 12.4377L3.26944 16.2812L5.29007 10.0623L0 6.21885H6.53888L8.55951 0Z"></path>
+  </svg>
+  {text}
+</p>

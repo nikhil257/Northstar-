@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/layout/Navbar.astro';
 import Container from '../components/ui/Container.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
-import Tag from '../components/ui/Tag.astro';
+import SectionTag from '../components/ui/SectionTag.astro';
 import ButtonA from '../components/ui/ButtonA.astro';
 
 const meta = { title: 'Style guide | Northstar', noIndex: true, canonical: '' };
@@ -80,7 +80,7 @@ const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
     <!-- Colors -->
     <section class="section-padding">
       <Container>
-        <Tag class="mb-4">Colors</Tag>
+        <SectionTag text="Colors" class="mb-4" />
         <h2 class="heading-h2 mb-10">Brand and neutrals</h2>
 
         <h3 class="heading-h4 mb-4">Brand</h3>
@@ -122,7 +122,7 @@ const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
     <!-- Typography -->
     <section class="section-padding bg-background-secondary">
       <Container>
-        <Tag class="mb-4">Typography</Tag>
+        <SectionTag text="Typography" class="mb-4" />
         <h2 class="heading-h2 mb-4">Zodiak and Geist</h2>
         <p class="text-body mb-12 max-w-[640px] text-foreground-muted">
           Zodiak (Light 300, Regular 400) carries display headings, the eyebrow and stat units. Geist (300-700) carries everything else.
@@ -189,7 +189,7 @@ const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
     <!-- Buttons and tags -->
     <section class="section-padding">
       <Container>
-        <Tag class="mb-4">UI elements</Tag>
+        <SectionTag text="UI elements" class="mb-4" />
         <h2 class="heading-h2 mb-10">Buttons, tags, tabs</h2>
 
         <div class="grid gap-6 lg:grid-cols-2">
@@ -204,14 +204,14 @@ const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
             <ButtonA text="Contact us" href="#" variant="white" />
           </div>
           <div class="border border-border p-8">
-            <p class="heading-h6 mb-1">Tag · outline</p>
+            <p class="heading-h6 mb-1">SectionTag · outline</p>
             <p class="text-small mb-6 text-foreground-muted">Geist Regular 14, uppercase, 1px black border, 18px star.</p>
-            <Tag>About us</Tag>
+            <SectionTag text="About us" />
           </div>
           <div class="border border-border p-8">
-            <p class="heading-h6 mb-1">Tag · solid</p>
+            <p class="heading-h6 mb-1">SectionTag · solid</p>
             <p class="text-small mb-6 text-foreground-muted">Geist Regular 16, uppercase, black pill, 23px star.</p>
-            <Tag variant="solid">Our people</Tag>
+            <SectionTag text="Our people" variant="solid" />
           </div>
         </div>
 
@@ -228,7 +228,7 @@ const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
     <!-- Forms -->
     <section class="section-padding bg-background-secondary">
       <Container>
-        <Tag class="mb-4">Forms</Tag>
+        <SectionTag text="Forms" class="mb-4" />
         <h2 class="heading-h2 mb-10">Contact form</h2>
 
         <form class="bg-accent px-6 py-8 lg:max-w-[716px]" onsubmit="return false">
@@ -263,7 +263,7 @@ const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
     <!-- Radius, spacing, containers -->
     <section class="section-padding">
       <Container>
-        <Tag class="mb-4">Structure</Tag>
+        <SectionTag text="Structure" class="mb-4" />
         <h2 class="heading-h2 mb-10">Radius, spacing, layout</h2>
 
         <h3 class="heading-h4 mb-4">Radius</h3>

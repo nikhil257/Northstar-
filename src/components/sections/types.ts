@@ -29,6 +29,21 @@ export type HeroSection = {
   buttons?: ButtonType[];
 };
 
+export type AboutStat = {
+  _key?: string;
+  value?: string;
+  unit?: string;
+  description?: string;
+};
+
+export type AboutSection = {
+  _key?: string;
+  _type: 'aboutSection';
+  tag?: string;
+  title?: string;
+  stats?: AboutStat[];
+};
+
 export type CtaSection = {
   _key?: string;
   _type: 'cta';
@@ -50,5 +65,5 @@ export type FeaturesSection = {
   featureCards?: FeatureCard[];
 };
 
-export type Section = HeroSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | AboutSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

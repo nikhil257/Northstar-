@@ -16,6 +16,20 @@ const fallbackSections = [
     description:
       'Northstar is a venture firm accompanying a select group of early-stage founders, now in our second decade. Insiders who adopt an outside perspective, we help exceptional teams succeed.',
   },
+  {
+    _type: 'aboutSection' as const,
+    _key: 'fallback-about',
+    tag: 'About us',
+    title: 'We back the companies shaping the future of technology.',
+    stats: [
+      { value: '80', unit: 'million', description: 'Backing founders with the capital to turn bold ideas into reality.' },
+      {
+        value: '56',
+        unit: 'start  up',
+        description: 'Partnering with teams building solutions across AI, infrastructure and deep tech.',
+      },
+    ],
+  },
 ];
 
 const sections = homePage?.pageSections?.length ? homePage.pageSections : fallbackSections;

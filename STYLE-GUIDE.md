@@ -55,7 +55,7 @@ Sizes are fluid below 1440 (see `--text-*` tokens). `h1`-`h3` elements default t
 
 | Class | Spec |
 | --- | --- |
-| `.display-lg` | Zodiak Light 267.741 / 1.16 / -0.11em ("80", "56" on Home) |
+| `.display-lg` | Zodiak Light 267.741 / 1.16 / -0.11em ("80", "56" on Home); fixed size from 992px, fluid below |
 | `.display-xl` | Zodiak Light 343.483 / 0.7 / -0.11em ("56" on the News CTA) |
 | `.stat-unit` | Zodiak Regular 32 / 1.5 / -0.03em ("million", "start up") |
 | `.stat-unit-lg` | Zodiak Regular 40 / 1.5 / -0.02em ("Start ups") |
@@ -64,8 +64,8 @@ Sizes are fluid below 1440 (see `--text-*` tokens). `h1`-`h3` elements default t
 ### Eyebrow and tags
 
 - `.eyebrow` / `<Eyebrow>`: Zodiak Regular 16 / 1 / +0.1em, uppercase ("Pioneers in", "Your First Cheque").
-- `<Tag>` outline: Geist 14 uppercase, 1px black border, `6px 12px` padding, 18px star ("About us", "Why us").
-- `<Tag variant="solid">`: Geist 16 uppercase, black pill (50px radius), `8px 16px` padding, 23px star ("Our people").
+- `<SectionTag text="About us" />` (outline): Geist 14 uppercase, 1px black border, `6px 12px` padding, 18px star ("About us", "Why us").
+- `<SectionTag text="Our people" variant="solid" />`: Geist 16 uppercase, black pill (50px radius), `8px 16px` padding, 23px star ("Our people").
 
 ---
 
