@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import SectionTag from '../ui/SectionTag.astro';
+import type { TeamSection } from './types';
+
+/**
+ * First Cheque team grid (Figma "Your First Cheque" > Frame 2147294963).
+ * Props mirror the future Sanity fields: tag, title, members[{ name, role, image, position, column }].
+ *
+ * Desktop (>= 1024px): 4 columns (40px column gap, 74px row gap). Each member sits in the column the design gives
+ * it (`column` 1-4), so the rows have the same gaps as Figma. Below that it is a plain 2-column / 1-column grid.
+ * Photos have no fixed width/height: they fill a 298 x 311 box (aspect ratio only) with `object-fit: cover`;
+ * `position` sets the crop anchor (CSS object-position, default centre). Photos are shown greyscale (a CSS
+ * filter, so upload the normal colour photo) and turn to colour while the card is hovered.
+ * `fit: 'fill'` squeezes the whole photo into the box instead of cropping it (only for a source photo that is
+ * itself stretched, like Ryan Tan's, which Figma squeezes back to normal).
+ */
+interface Props {
+  section: TeamSection;
+}
+
+const { section } = Astro.props;
+const { tag, title, members = [] } = section;
+
+const columnClass: Record<number, string> = {
+  1: 'lg:col-start-1',
+  2: 'lg:col-start-2',
+  3: 'lg:col-start-3',
+  4: 'lg:col-start-4',
+};
+const BOX = { w: 298, h: 311 };
+---
+
+<section class="bg-background section-padding">
+  <Container size="xlarge">
+    <div class="flex flex-col items-start gap-4">
+      {tag && <SectionTag text={tag} />}
+      {title && <h2 class="heading-h2 max-w-[887px] whitespace-pre-line">{title}</h2>}
+    </div>
+
+    <ul class="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 min-[560px]:grid-cols-2 lg:mt-[100px] lg:grid-cols-4 lg:gap-y-[74px]">
+      {
+        members.map((m) => {
+          return (
+            <li class={`group flex flex-col gap-4 ${m.column ? (columnClass[m.column] ?? '') : ''}`}>
+              <div class="relative w-full overflow-hidden bg-gray-150" style={`aspect-ratio:${BOX.w}/${BOX.h}`}>
+                {m.image && (
+                  <Image
+                    src={m.image}
+                    alt={m.name}
+                    width={656}
+                    height={685}
+                    fit={m.fit === 'fill' ? 'fill' : 'cover'}
+                    position={m.position ?? 'center'}
+                    class={`pointer-events-none absolute inset-0 h-full w-full ${m.fit === 'fill' ? 'object-fill' : 'object-cover'} grayscale transition-[filter] duration-500 group-hover:grayscale-0`}
+                    style={m.position ? `object-position:${m.position}` : undefined}
+                    loading="lazy"
+                  />
+                )}
+              </div>
+              <div class="flex flex-col gap-1">
+                <p class="heading-h4 uppercase">{m.name}</p>
+                {m.role && <p class="text-body font-light">{m.role}</p>}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Container>
+</section>

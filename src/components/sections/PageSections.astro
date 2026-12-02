@@ -3,6 +3,11 @@
 // component. To add a new section, add its component to SECTION_COMPONENTS
 // below and follow the rest of the recipe in GUIDE.md.
 import Hero from './Hero.astro';
+import ChequeHero from './ChequeHero.astro';
+import ApproachSection from './ApproachSection.astro';
+import StatBandSection from './StatBandSection.astro';
+import TeamSection from './TeamSection.astro';
+import CompaniesSection from './CompaniesSection.astro';
 import AboutSection from './AboutSection.astro';
 import PortfolioSection from './PortfolioSection.astro';
 import WhyUsSection from './WhyUsSection.astro';
@@ -21,6 +26,11 @@ const { sections = [] } = Astro.props;
 
 const SECTION_COMPONENTS: Record<string, any> = {
   hero: Hero,
+  chequeHero: ChequeHero,
+  approachSection: ApproachSection,
+  statBandSection: StatBandSection,
+  teamSection: TeamSection,
+  companiesSection: CompaniesSection,
   aboutSection: AboutSection,
   portfolioSection: PortfolioSection,
   whyUsSection: WhyUsSection,

@@ -83,6 +83,7 @@
   */
   --color-brand-blue: #0963f3; /* hero background */
   --color-brand-blue-deep: #0438bc; /* footer background, active tab */
+  --color-brand-royal: #0646d1; /* First Cheque hero field */
   --color-brand-blue-light: #b4cdf5; /* cards, contact panel, CTA block */
   --color-brand-beige: #f2e6d3; /* tinted cards and panels */
   --color-brand-black: #000000;
@@ -97,6 +98,7 @@
   --color-gray-250: #cfcfcf; /* company card border */
   --color-gray-200: #d7d7d7; /* dividers, inactive tab underline */
   --color-gray-150: #d9d9d9; /* image placeholder */
+  --color-gray-50: #f5f5f5; /* "Our companies" section background */
   --color-gray-100: #eaeaea; /* description text on blue */
 
   /* Status */
@@ -113,6 +115,7 @@
   --color-primary: var(--color-brand-blue);
   --color-secondary: var(--color-brand-blue-deep);
   --color-accent: var(--color-brand-blue-light);
+  --color-royal: var(--color-brand-royal);
   --color-background: var(--color-brand-white);
   --color-background-secondary: var(--color-brand-beige);
   --color-background-tertiary: var(--color-brand-blue-deep);
@@ -329,6 +332,13 @@
   }
 }
 
+/* From 1024px the Figma "56" band uses line-height 0.76 (the base .display-xl is 0.7) */
+@media (min-width: 1024px) {
+  .display-xl-tight {
+    line-height: 0.76;
+  }
+}
+
 /* Testimonial stat: "92%", "3x" (Geist Regular) */
 .text-stat {
   font-family: var(--font-body);
@@ -354,6 +364,58 @@
 .stat-unit-lg {
   font-size: var(--text-unit-lg);
   letter-spacing: -0.02em;
+}
+
+/* Stat band (<StatBandSection>): light-blue ticket, content padding 51 / 31 / 51 / 42 from 1200px,
+   notches cut like the testimonial ticket (359px from the right edge, 35.8px wide, 31px deep) */
+.stat-band {
+  --notch-x: 359px;
+  --notch-w: 17.9px;
+  --notch-d: 31px;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 2rem 1.25rem;
+  background-color: var(--color-accent);
+}
+@media (min-width: 1200px) {
+  .stat-band {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 362px;
+    padding: 51px 31px 51px 42px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--notch-x) - var(--notch-w)) 0,
+      calc(100% - var(--notch-x)) var(--notch-d),
+      calc(100% - var(--notch-x) + var(--notch-w)) 0,
+      100% 0,
+      100% 100%,
+      calc(100% - var(--notch-x) + var(--notch-w)) 100%,
+      calc(100% - var(--notch-x)) calc(100% - var(--notch-d)),
+      calc(100% - var(--notch-x) - var(--notch-w)) 100%,
+      0 100%
+    );
+  }
+}
+
+/* Company showcase card (<CompaniesSection>): logo lockup (symbol + Geist Bold wordmark) and a short description */
+.company-wordmark {
+  font-family: var(--font-body);
+  font-size: 1.375rem; /* 22px */
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+}
+.company-blurb {
+  font-weight: var(--font-weight-light);
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+.company-blurb strong {
+  font-weight: 600;
 }
 
 /* Company card (<CompanyCard>): white + border, light blue on hover/focus */

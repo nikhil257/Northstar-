@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar.astro';
 import PageSections from '../components/sections/PageSections.astro';
 import { getHomePage } from '../lib/sanity/queries';
 import { formatMetaData } from '../lib/sanity/seo';
+import { connectSectionContent } from '../lib/connectContent';
 
 import fastrack from '../assets/home/portfolio/fastrack.png';
 import mountainClimber from '../assets/home/portfolio/mountain-climber.png';
@@ -149,26 +150,8 @@ const fallbackSections = [
       },
     ],
   },
-  {
-    _type: 'connectSection' as const,
-    _key: 'fallback-connect',
-    title: 'Connect with us.',
-    contacts: [
-      { label: 'General Enquiries', email: 'hello@northstar.vc' },
-      { label: 'Investment Opportunities', email: 'invest@northstar.vc' },
-      { label: 'Partnerships', email: 'partners@northstar.vc' },
-    ],
-    fields: [
-      { name: 'name', label: 'Full name', type: 'text' as const, placeholder: 'Your full name', required: true, autocomplete: 'name' },
-      { name: 'email', label: 'Email', type: 'email' as const, placeholder: 'Your email', required: true, autocomplete: 'email' },
-      { name: 'phone', label: 'Phone Number', type: 'tel' as const, placeholder: 'Your Phone Number', required: true, autocomplete: 'tel' },
-      { name: 'country', label: 'Country', type: 'text' as const, placeholder: 'Your Country', required: true, autocomplete: 'country-name' },
-      { name: 'message', label: 'Message', type: 'textarea' as const, placeholder: 'Tell us what are you building.', required: true },
-    ],
-    consentText: "I'm happy to receive occasional updates from the Northstar.",
-    buttonText: 'Reach out to us',
-    successMessage: 'Thank you. We have received your submission our team will reach out to you.',
-  },
+  connectSectionContent,
+
 ];
 
 const sections = homePage?.pageSections?.length ? homePage.pageSections : fallbackSections;

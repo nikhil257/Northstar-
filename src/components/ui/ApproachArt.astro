@@ -1,0 +1,38 @@
+---
+/**
+ * Image for one "investment approach" tab: the item's own image, or (when it has none) the line-art
+ * illustration from the design (document, clock, two buildings) on the beige panel.
+ * Fills its parent, which should be `position: relative` with a 744 / 438 aspect ratio.
+ */
+interface Props {
+  image?: any;
+}
+const { image } = Astro.props;
+
+// [file, left, top, width, height, mirrored] inside the 744 x 438 panel
+const PANEL = { w: 744, h: 438 };
+const art: [string, number, number, number, number, boolean][] = [
+  ['clock', 115, 77, 108, 108, false],
+  ['document', 222, 69, 309, 270, false],
+  ['building-a', 566, 163.5, 64.29, 77, false],
+  ['building-b', 536.7, 163.5, 47.29, 77, true],
+  ['building-a', 160, 290.5, 64.29, 77, false],
+  ['building-b', 130.7, 290.5, 47.29, 77, true],
+];
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+---
+
+{
+  image ? (
+    <img src={image.src ?? image} alt={image.alt ?? ''} class="h-full w-full object-cover" loading="lazy" />
+  ) : (
+    art.map(([file, l, t, w, h, mirrored]) => (
+      <img
+        src={`/images/first-cheque/approach/${file}.svg`}
+        alt=""
+        class="absolute max-w-none"
+        style={`left:${pct(l, PANEL.w)};top:${pct(t, PANEL.h)};width:${pct(w, PANEL.w)};height:${pct(h, PANEL.h)};${mirrored ? 'transform:scaleX(-1)' : ''}`}
+      />
+    ))
+  )
+}

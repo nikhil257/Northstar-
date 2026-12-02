@@ -1,0 +1,41 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="108" height="108" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 115">
+<g id="Ellipse 34">
+<circle cx="54" cy="54" r="49.0058" fill="url(#paint0_linear_73_10283)"/>
+<circle cx="54" cy="54" r="49.0058" fill="white"/>
+</g>
+<circle id="Ellipse 36" cx="54" cy="54" r="53.6879" stroke-width="0.624277" stroke="white"/>
+<g id="Group 113">
+<path id="Vector 59" d="M54.3103 4.9943V103.63" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 63" d="M41.5467 6.67448L67.0756 101.949" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 64" d="M29.6513 11.6016L78.9692 97.0228" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 65" d="M67.0738 6.67448L41.545 101.949" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 66" d="M78.9692 11.6016L29.6513 97.0228" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 61" d="M19.4385 19.4393L89.1846 89.1853" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 62" d="M89.182 19.4393L19.4359 89.1853" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 60" d="M4.99235 54.3122L103.628 54.3122" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 67" d="M11.5985 29.6533L97.0196 78.9712" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 68" d="M6.67253 41.5475L101.947 67.0763" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 69" d="M97.0196 29.6533L11.5985 78.9712" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 70" d="M101.946 41.5475L6.67065 67.0763" stroke-width="0.624277" stroke="black"/>
+</g>
+<g id="Ellipse 35">
+<circle cx="54" cy="54" r="44.0116" fill="url(#paint1_linear_73_10283)"/>
+<circle cx="54" cy="54" r="44.0116" fill="white"/>
+</g>
+<g id="Group 114">
+<path id="Vector 71" d="M54.3116 44.3232V63.6758" stroke-width="0.624277" stroke="black"/>
+<path id="Vector 72" d="M63.6758 54.3116H44.3232" stroke-width="0.624277" stroke="black"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_73_10283" x1="4.99422" y1="54" x2="103.006" y2="54" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_73_10283" x1="9.98844" y1="54" x2="98.0116" y2="54" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,42 @@
+---
+import Container from '../ui/Container.astro';
+import ButtonA from '../ui/ButtonA.astro';
+import type { StatBandSection } from './types';
+
+/**
+ * First Cheque stat band (Figma "Your First Cheque" > Frame 2147294979, 1440 x 522).
+ * Props mirror the future Sanity fields: value, unit, description, ctaTitle, ctaText, button { text, href }.
+ *
+ * A light-blue "ticket" (same notches as the home testimonial cards, 359px from the right edge): the big
+ * number (rolls up with the odometer) + unit + description on the left, a call to action on the right.
+ * Below 1200px the notches are dropped and the two halves stack.
+ */
+interface Props {
+  section: StatBandSection;
+}
+
+const { section } = Astro.props;
+const { value, unit, description, ctaTitle, ctaText, button } = section;
+---
+
+<section class="bg-background section-padding">
+  <Container size="xlarge">
+    <div class="stat-band">
+      <div class="flex flex-col items-start gap-2 min-[560px]:flex-row min-[560px]:items-end">
+        {value && <p class="display-xl display-xl-tight mr-[0.11em] whitespace-nowrap" data-odometer>{value}</p>}
+        <div class="flex flex-col gap-2 min-[560px]:w-[322px]">
+          {unit && <p class="stat-unit-lg">{unit}</p>}
+          {description && <p class="text-body">{description}</p>}
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-10 xl:w-[280px] xl:shrink-0">
+        <div class="flex flex-col gap-3">
+          {ctaTitle && <h2 class="heading-h4 m-0 capitalize" style="line-height:1.3">{ctaTitle}</h2>}
+          {ctaText && <p class="text-body text-foreground-muted">{ctaText}</p>}
+        </div>
+        {button?.text && <ButtonA text={button.text} href={button.href} />}
+      </div>
+    </div>
+  </Container>
+</section>

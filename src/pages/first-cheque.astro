@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import PageSections from '../components/sections/PageSections.astro';
+import { formatMetaData } from '../lib/sanity/seo';
+import { connectSectionContent } from '../lib/connectContent';
+import tessiqPhoto from '../assets/first-cheque/companies/tessiq.jpg';
+import daniel_park from '../assets/first-cheque/team/daniel-park.png';
+import arjun_mehta from '../assets/first-cheque/team/arjun-mehta.png';
+import rohan_shah from '../assets/first-cheque/team/rohan-shah.png';
+import marcus_chen from '../assets/first-cheque/team/marcus-chen.png';
+import adrian_lim from '../assets/first-cheque/team/adrian-lim.png';
+import ryan_tan from '../assets/first-cheque/team/ryan-tan.png';
+import clara_wong from '../assets/first-cheque/team/clara-wong.png';
+import oliver_reed from '../assets/first-cheque/team/oliver-reed.png';
+import james_bennett from '../assets/first-cheque/team/james-bennett.png';
+
+// Fallback content until the page is published in Sanity (props mirror the future Sanity fields)
+const sections = [
+  {
+    _type: 'chequeHero' as const,
+    eyebrow: 'Your First Cheque',
+    title: 'The first “Yes” to Your Build to Last journey',
+    description:
+      'First Cheque@northstar is our bespoke platform for partnering with second time-founders and seasoned operators at the idea, pre-seed, and seed stages. By focusing exclusively on your journey, we create a partnership that is personalised and impactful.',
+  },
+  {
+    _type: 'approachSection' as const,
+    tag: 'First Cheque',
+    title: 'Our unconventional investment approach',
+    items: [
+      { title: '50% equity & 50% no-cap note', description: 'We lead and invest $2-5M, split as equity and note' },
+      // Copy for the next two tabs is a placeholder: not in the design yet
+      { title: 'Committed capital partnership', description: 'Placeholder: we commit our capital up front, so you can plan the next stage with confidence.' },
+      { title: 'One-to-one, deal-by-deal', description: 'Placeholder: every deal is structured around the founder and the company, not a template.' },
+    ],
+  },
+  {
+    _type: 'statBandSection' as const,
+    value: '56',
+    unit: 'Start ups',
+    description: 'Partnering with teams building solutions across AI, infrastructure and deep tech.',
+    ctaTitle: 'Building something new?',
+    ctaText: 'Our team is ready to review opportunities on a rolling basis.',
+    button: { text: 'Contact us', href: '/contact' },
+  },
+  {
+    _type: 'teamSection' as const,
+    tag: 'Team',
+    title: 'Our team is OBSESSED\nwith serious Business',
+    members: [
+      { name: 'Daniel Park', role: 'Founder & Managing Partner', image: daniel_park, column: 1 },
+      { name: 'Arjun Mehta', role: 'General Partner', image: arjun_mehta, column: 2 },
+      { name: 'Rohan Shah', role: 'Investment Partner', image: rohan_shah, column: 4, position: 'bottom' },
+      { name: 'Marcus Chen', role: 'Principal', image: marcus_chen, column: 2, position: 'bottom' },
+      { name: 'Adrian Lim', role: 'Investment Director', image: adrian_lim, column: 3, position: 'bottom' },
+      { name: 'Ryan Tan', role: 'Senior Associate', image: ryan_tan, column: 4, fit: 'fill' },
+      { name: 'Clara Wong', role: 'Head of Platform', image: clara_wong, column: 1 },
+      { name: 'Oliver Reed', role: 'Operating Partner', image: oliver_reed, column: 3 },
+      { name: 'James Bennett', role: 'Venture Partner', image: james_bennett, column: 4, position: 'bottom' },
+    ],
+  },
+  {
+    _type: 'companiesSection' as const,
+    tag: 'Our Companies',
+    title: 'Building for\ntomorrow.',
+    companies: [
+      {
+        name: 'Aveniq',
+        description: 'turns complex enterprise workflows into intelligent, automated operations.',
+        symbol: { src: '/images/first-cheque/companies/aveniq.svg', width: 32, height: 32, gap: 0 },
+      },
+      {
+        name: 'Tessiq',
+        description: 'helps enterprises map workforce skills and build stronger teams with AI.',
+        symbol: { src: '/images/first-cheque/companies/tessiq.svg', width: 26.333, height: 26.333 },
+        image: tessiqPhoto,
+      },
+      { name: 'Rivelo', description: 'builds financial infrastructure for businesses moving money across borders.' },
+      {
+        name: 'Solvra',
+        description: 'helps energy teams manage distributed assets and accelerate clean power.',
+        symbol: { src: '/images/first-cheque/companies/solvra.svg', width: 30, height: 24 },
+      },
+      {
+        name: 'Kyndra',
+        description: 'connects care teams and patients through secure digital health infrastructure.',
+        symbol: { src: '/images/first-cheque/companies/kyndra.svg', width: 20, height: 20 },
+      },
+    ],
+  },
+  connectSectionContent,
+];
+
+const meta = formatMetaData({ defaultTitle: 'Your First Cheque | Northstar', pageUrl: '/first-cheque' });
+---
+
+<Layout meta={meta}>
+  <Navbar />
+  <PageSections sections={sections} />
+</Layout>

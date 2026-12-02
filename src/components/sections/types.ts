@@ -156,5 +156,70 @@ export type FeaturesSection = {
   featureCards?: FeatureCard[];
 };
 
-export type Section = HeroSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
+export type ChequeHeroSection = {
+  _key?: string;
+  _type: 'chequeHero';
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+};
+
+export type ApproachItem = {
+  title: string;
+  description?: string;
+  image?: any; // optional; without it the line-art illustration is shown
+};
+
+export type ApproachSection = {
+  _key?: string;
+  _type: 'approachSection';
+  tag?: string;
+  title?: string;
+  items?: ApproachItem[];
+};
+
+export type StatBandSection = {
+  _key?: string;
+  _type: 'statBandSection';
+  value?: string;
+  unit?: string;
+  description?: string;
+  ctaTitle?: string;
+  ctaText?: string;
+  button?: ButtonType;
+};
+
+export type TeamMember = {
+  name: string;
+  role?: string;
+  image?: any; // colour photo; shown greyscale until hovered
+  column?: 1 | 2 | 3 | 4; // desktop column (the design staggers the members)
+  position?: string; // object-position of the crop
+  fit?: 'cover' | 'fill'; // default cover; fill squeezes the whole photo into the box
+};
+
+export type TeamSection = {
+  _key?: string;
+  _type: 'teamSection';
+  tag?: string;
+  title?: string;
+  members?: TeamMember[];
+};
+
+export type Company = {
+  name: string;
+  description: string; // the sentence after the (bold) name
+  symbol?: { src: string; width: number; height: number; gap?: number };
+  image?: any; // makes it the tall photo card
+};
+
+export type CompaniesSection = {
+  _key?: string;
+  _type: 'companiesSection';
+  tag?: string;
+  title?: string;
+  companies?: Company[];
+};
+
+export type Section = HeroSection | ChequeHeroSection | CompaniesSection | TeamSection | StatBandSection | ApproachSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

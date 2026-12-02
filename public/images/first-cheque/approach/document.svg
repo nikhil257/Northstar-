@@ -1,0 +1,45 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="309" height="270" viewBox="0 0 309 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 117">
+<g id="Vector 77">
+<path d="M76 1H232L264 32.5V244H76V1Z" fill="#B4CDF5"/>
+<path d="M264 32.5L232 1H76V244H264V32.5ZM232 1V32.5H264" stroke-width="2" stroke="white"/>
+</g>
+<g id="Vector 73">
+<path d="M45.5 18.5H201.5L233.5 50V261.5H45.5V18.5Z" fill="#B4CDF5"/>
+<path d="M233.5 50L201.5 18.5H45.5V261.5H233.5V50ZM201.5 18.5V50H233.5" stroke-width="2" stroke="white"/>
+</g>
+<path id="Vector 74" opacity="0.4" d="M63.5 70.5H197.5M63.5 77.5H197.5M63.5 85H204M63.5 93.5H204M63.5 102H193M63.5 110.5H193M63.5 118.5H183M63.5 127H183" stroke-width="2" stroke-linecap="round" stroke="white"/>
+<path id="Vector 76" opacity="0.4" d="M151 241H203M151 235.242H188.985M151 230H188.985" stroke-width="2" stroke-linecap="round" stroke="white"/>
+<path id="Vector 75" d="M64 48.5H167.5M65 40.5H147" stroke-width="3" stroke="white"/>
+<g id="Group 118">
+<rect id="Rectangle 54" x="69.5" y="196.5" width="15" height="9" stroke="white"/>
+<rect id="Rectangle 63" x="89.5" y="196.5" width="15" height="9" stroke="white"/>
+<rect id="Rectangle 55" x="69.5" y="210.5" width="15" height="9" stroke="white"/>
+<rect id="Rectangle 64" x="89.5" y="210.5" width="15" height="9" stroke="white"/>
+<rect id="Rectangle 56" x="69.5" y="224.5" width="13" height="19" stroke="white"/>
+<rect id="Rectangle 61" x="109.5" y="227.5" width="15" height="16" stroke="white"/>
+<rect id="Rectangle 59" x="64.5" y="189.5" width="45" height="54" stroke="white"/>
+<mask id="stroke0_73_10242" fill="white">
+<path d="M64 190H110L87 169H64V190Z"/>
+</mask>
+<path id="Rectangle 60" d="M110 190H64V169H87L110 190Z" stroke-width="2" stroke="white" mask="url(#stroke0_73_10242)"/>
+<mask id="stroke1_73_10242" fill="white">
+<path d="M109 228H132L120.5 215H109V228Z"/>
+</mask>
+<path id="Rectangle 62" d="M132 228H109V215H120.5L132 228Z" stroke-width="2" stroke="white" mask="url(#stroke1_73_10242)"/>
+</g>
+<g id="Ellipse 37">
+<circle cx="206.5" cy="210.5" r="10" stroke="#B4CDF5"/>
+<circle cx="206.5" cy="210.5" r="10" stroke="#B4CDF5"/>
+<circle cx="206.5" cy="210.5" r="10" stroke="#B4CDF5"/>
+</g>
+<g id="Ellipse 38">
+<circle cx="206.5" cy="210.5" r="17" stroke="#B4CDF5"/>
+<circle cx="206.5" cy="210.5" r="17" stroke="#B4CDF5"/>
+<circle cx="206.5" cy="210.5" r="17" stroke="#B4CDF5"/>
+</g>
+<path id="Vector 78" d="M58 232.5L21.5 269H1" stroke-width="2" stroke-linecap="round" stroke="white"/>
+<path id="Vector 79" d="M58 98.5L21.5 62H1" stroke-width="2" stroke-linecap="round" stroke="white"/>
+<path id="Vector 80" d="M165.5 211.5L247.5 131H308" stroke-width="2" stroke-linecap="round" stroke="white"/>
+</g>
+</svg>

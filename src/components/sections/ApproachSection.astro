@@ -1,0 +1,120 @@
+---
+import Container from '../ui/Container.astro';
+import SectionTag from '../ui/SectionTag.astro';
+import ApproachArt from '../ui/ApproachArt.astro';
+import type { ApproachSection } from './types';
+
+/**
+ * First Cheque "Our unconventional investment approach" (Figma "Your First Cheque" > Frame 2147294910).
+ * Props mirror the future Sanity fields: tag, title, items[{ title, description, image }].
+ *
+ * Tabs: a list on the right, an image on the left (up to 768px the image opens inside the tab, below its
+ * content, instead). Clicking a title opens its description and swaps the image;
+ * exactly one item is open at a time (the first on load). An item without an `image` shows the line-art
+ * illustration from the design (document, clock, two buildings) on the beige panel.
+ */
+interface Props {
+  section: ApproachSection;
+}
+
+const { section } = Astro.props;
+const { tag, title, items = [] } = section;
+const PANEL = { w: 744, h: 438 };
+---
+
+<section class="bg-background section-padding-lg" data-approach>
+  <Container size="xlarge">
+    <div class="flex flex-col items-start gap-4">
+      {tag && <SectionTag text={tag} />}
+      {title && <h2 class="heading-h2 max-w-[732px]">{title}</h2>}
+    </div>
+
+    <div class="mt-10 flex flex-col gap-10 lg:mt-[60px] lg:flex-row lg:items-end lg:gap-[60px]">
+      <!-- Images: stacked, the active one fades in -->
+      <div class="relative w-full bg-background-secondary max-[768px]:hidden lg:w-[744px] lg:shrink-0" style={`aspect-ratio:${PANEL.w}/${PANEL.h}`}>
+        {
+          items.map((item, i) => (
+            <div
+              data-approach-image
+              class={`absolute inset-0 transition-opacity duration-500 ${i === 0 ? 'opacity-100' : 'opacity-0'}`}
+              aria-hidden={i === 0 ? undefined : 'true'}
+            >
+              <ApproachArt image={item.image} />
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-col lg:w-[508px] lg:shrink-0">
+        {
+          items.map((item, i) => (
+            <div class="border-b border-border">
+              <h3 class="m-0">
+                <button
+                  type="button"
+                  data-approach-tab
+                  id={`approach-tab-${i}`}
+                  aria-expanded={i === 0 ? 'true' : 'false'}
+                  aria-controls={`approach-panel-${i}`}
+                  class="heading-h4 w-full cursor-pointer py-6 text-left aria-expanded:pb-3 capitalize text-foreground transition-colors duration-200 hover:text-primary focus-visible:text-primary"
+                >
+                  {item.title}
+                </button>
+              </h3>
+              <div
+                id={`approach-panel-${i}`}
+                role="region"
+                aria-labelledby={`approach-tab-${i}`}
+                data-approach-panel
+                class={`grid transition-[grid-template-rows] duration-300 ease-out ${i === 0 ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+              >
+                <div class="overflow-hidden">
+                  <div class="flex flex-col items-start gap-6 pb-6">
+                    <p class="text-body text-foreground-muted">{item.description}</p>
+                    <span class="flex size-[42.7px] items-center justify-center rounded-full border border-foreground" aria-hidden="true">
+                      <svg width="42.7" height="42.7" viewBox="0 0 42.7235 42.7235" fill="none" class="rotate-90">
+                        <path d="M21.4853 29.9706V13M13 21.4853L21.4853 13L29.9706 21.4853" stroke="currentColor" stroke-width="1.5" />
+                      </svg>
+                    </span>
+                    <!-- Up to 768px the image opens inside the tab, below its content -->
+                    <div class="relative hidden w-full bg-background-secondary max-[768px]:block" style={`aspect-ratio:${PANEL.w}/${PANEL.h}`}>
+                      <ApproachArt image={item.image} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-approach]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-approach-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-approach-panel]'));
+    const images = Array.from(root.querySelectorAll<HTMLElement>('[data-approach-image]'));
+
+    const open = (index: number) => {
+      tabs.forEach((tab, i) => tab.setAttribute('aria-expanded', String(i === index)));
+      panels.forEach((panel, i) => {
+        panel.classList.toggle('grid-rows-[1fr]', i === index);
+        panel.classList.toggle('grid-rows-[0fr]', i !== index);
+        // keep collapsed content out of the tab order
+        panel.toggleAttribute('inert', i !== index);
+      });
+      images.forEach((img, i) => {
+        img.classList.toggle('opacity-100', i === index);
+        img.classList.toggle('opacity-0', i !== index);
+        if (i === index) img.removeAttribute('aria-hidden');
+        else img.setAttribute('aria-hidden', 'true');
+      });
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => open(i)));
+    panels.forEach((panel, i) => panel.toggleAttribute('inert', i !== 0));
+  });
+</script>

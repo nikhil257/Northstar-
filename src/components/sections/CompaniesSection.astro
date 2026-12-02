@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import SectionTag from '../ui/SectionTag.astro';
+import type { CompaniesSection } from './types';
+
+/**
+ * First Cheque "Building for tomorrow" (Figma "Your First Cheque" > Frame 2147294972, grey background).
+ * Props mirror the future Sanity fields: tag, title, companies[{ name, description, symbol, image }].
+ *
+ * Desktop: 3 columns (22px column gap, 24px row gap). A company with an `image` is the tall photo card: it
+ * spans both rows, and its photo fades to white at the bottom behind the description. List the photo card
+ * second so it lands in the middle column; the other cards fill the left and right columns. Below 1024px
+ * it is 2 columns, then 1 column (not in the design).
+ * `symbol` is the logo mark ({ src, width, height, gap? }; gap to the name defaults to 4px) shown before the name; leave it out for a text-only logo.
+ */
+interface Props {
+  section: CompaniesSection;
+}
+
+const { section } = Astro.props;
+const { tag, title, companies = [] } = section;
+---
+
+<section class="bg-gray-50 section-padding">
+  <Container size="xlarge">
+    <div class="flex flex-col items-start gap-4">
+      {tag && <SectionTag text={tag} />}
+      {title && <h2 class="heading-h2 max-w-[732px] whitespace-pre-line">{title}</h2>}
+    </div>
+
+    <ul class="mt-10 grid grid-cols-1 gap-x-[22px] gap-y-6 min-[700px]:grid-cols-2 lg:mt-[60px] lg:grid-cols-3 lg:grid-rows-2">
+      {
+        companies.map((c) => (
+          <li
+            class={`relative isolate flex min-h-[307px] flex-col justify-between overflow-hidden p-4 ${c.image ? 'bg-accent min-h-[420px] min-[700px]:row-span-2' : 'bg-background-secondary'}`}
+          >
+            {c.image && (
+              <>
+                <Image
+                  src={c.image}
+                  alt=""
+                  width={900}
+                  height={1360}
+                  fit="cover"
+                  class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover"
+                  style="object-position:top"
+                  loading="lazy"
+                />
+                <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white/0 from-[58%] to-white to-[93.4%]" />
+              </>
+            )}
+
+            <div class="flex h-12 items-center" style={`gap:${c.symbol?.gap ?? 4}px`}>
+              {c.symbol && <img
+                  src={c.symbol.src}
+                  width={c.symbol.width}
+                  height={c.symbol.height}
+                  style={`width:${c.symbol.width}px;height:${c.symbol.height}px;max-width:none`}
+                  alt=""
+                  class="shrink-0"
+                />}
+              <p class="company-wordmark text-foreground">{c.name}</p>
+            </div>
+
+            <p class="company-blurb text-foreground">
+              <strong>{c.name}</strong> {c.description}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
