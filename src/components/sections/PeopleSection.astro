@@ -111,7 +111,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     max-width: none;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s ease; /* keep in sync with FADE_MS in the script */
   }
   .people-photo.is-active {
     opacity: 1;
@@ -163,9 +163,41 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
     });
     const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-person]'));
     const photos = Array.from(win.querySelectorAll<HTMLElement>('.people-photo'));
+    // Crossfade: the new photo fades in ON TOP of the old one, which stays fully opaque underneath
+    // until the fade is done (so the window never dips through to the background).
+    const FADE_MS = 400;
+    let current = -1;
+    let layer = 1;
+    let cleanup: number | undefined;
+
+    const instant = (photo: HTMLElement, fn: () => void) => {
+      photo.style.transition = 'none';
+      fn();
+      void photo.offsetWidth; // apply without animating
+      photo.style.transition = '';
+    };
+
     rows.forEach((row, i) => {
       row.addEventListener('mouseenter', () => {
-        photos.forEach((photo, k) => photo.classList.toggle('is-active', k === i));
+        if (i === current) return;
+        const photo = photos[i];
+        window.clearTimeout(cleanup);
+
+        // if this photo is still lying under the newest one, restart it from 0 so it can fade in
+        if (photo.classList.contains('is-active')) instant(photo, () => photo.classList.remove('is-active'));
+
+        photo.style.zIndex = String(++layer);
+        photo.classList.add('is-active');
+        current = i;
+
+        // after the fade, switch off every photo that is now fully covered
+        cleanup = window.setTimeout(() => {
+          photos.forEach((other, k) => {
+            if (k !== current && other.classList.contains('is-active')) {
+              instant(other, () => other.classList.remove('is-active'));
+            }
+          });
+        }, FADE_MS + 30);
       });
     });
 
