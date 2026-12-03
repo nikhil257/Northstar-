@@ -1,0 +1,193 @@
+---
+import ButtonA from '../ui/ButtonA.astro';
+import type { ConnectField } from '../sections/types';
+
+/**
+ * The light-blue contact form panel used on every page (Connect section, Contact hero).
+ * Props mirror the Sanity fields: fields[{ name, label, type, placeholder, required }], consentText, buttonText,
+ * successMessage. One per page (the script finds it by id).
+ *
+ * Submitted with fetch to PUBLIC_CONTACT_FORM_ACTION (Formspree, Netlify Forms, your own endpoint). Required fields
+ * are checked on submit; each error shows in red below its field. On success the form is replaced by
+ * `successMessage`. Without PUBLIC_CONTACT_FORM_ACTION nothing is sent and a notice is shown.
+ */
+interface Props {
+  fields?: ConnectField[];
+  consentText?: string;
+  buttonText?: string;
+  successMessage?: string;
+  class?: string;
+}
+
+const {
+  fields = [],
+  consentText,
+  buttonText = 'Reach out to us',
+  successMessage = 'Thank you. We have received your submission our team will reach out to you.',
+  class: className = '',
+} = Astro.props;
+
+const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
+---
+
+<div class:list={['bg-accent p-5 md:p-8', className]}>
+  <form id="connect-form" class="flex flex-col gap-6" method="post" action={formAction} novalidate>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        fields.map((f) => (
+          <div class={f.type === 'textarea' ? 'md:col-span-2' : ''}>
+            <label class="form-label" for={`connect-${f.name}`}>
+              {f.label}
+              {f.required && <span class="form-required"> *</span>}
+            </label>
+            {f.type === 'textarea' ? (
+              <textarea
+                id={`connect-${f.name}`}
+                class="input-field input-field-textarea"
+                name={f.name}
+                placeholder={f.placeholder}
+                required={f.required}
+                aria-required={f.required ? 'true' : undefined}
+                maxlength="5000"
+              />
+            ) : (
+              <input
+                id={`connect-${f.name}`}
+                class="input-field"
+                type={f.type ?? 'text'}
+                name={f.name}
+                placeholder={f.placeholder}
+                required={f.required}
+                aria-required={f.required ? 'true' : undefined}
+                maxlength="200"
+                autocomplete={f.autocomplete}
+              />
+            )}
+            <p class="form-error" id={`connect-${f.name}-error`} data-label={f.label} hidden />
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Honeypot: hidden from people, bots fill it in -->
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+    <div class="flex flex-col gap-6">
+      {
+        consentText && (
+          <label class="flex items-center gap-2 text-small text-foreground">
+            <input class="checkbox-field" type="checkbox" name="consent" />
+            {consentText}
+          </label>
+        )
+      }
+      <ButtonA text={buttonText} type="submit" class="self-start" />
+      <p id="connect-form-status" class="form-error empty:hidden" role="alert"></p>
+    </div>
+  </form>
+
+  <!-- Shown instead of the form after a successful submission -->
+  <div id="connect-success" class="hidden min-h-[200px] items-center outline-none lg:min-h-[514px]" role="status" tabindex="-1">
+    <p class="heading-h5 max-w-[520px]">{successMessage}</p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('connect-form') as HTMLFormElement | null;
+  const successBox = document.getElementById('connect-success');
+  const formStatus = document.getElementById('connect-form-status');
+
+  if (form) {
+    const controls = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input.input-field, textarea.input-field'),
+    );
+    const errorOf = (el: HTMLElement) => document.getElementById(`${el.id}-error`) as HTMLElement | null;
+
+    const setError = (el: HTMLInputElement | HTMLTextAreaElement, message: string) => {
+      const error = errorOf(el);
+      if (!error) return;
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', error.id);
+      } else {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    };
+
+    // Returns an error message, or '' when the field is fine
+    const check = (el: HTMLInputElement | HTMLTextAreaElement): string => {
+      const label = errorOf(el)?.dataset.label ?? 'This field';
+      const value = el.value.trim();
+      if (el.required && !value) return `${label} is required.`;
+      if (value && el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        return 'Please enter a valid email address.';
+      }
+      if (value && el.type === 'tel' && value.replace(/\D/g, '').length < 7) {
+        return 'Please enter a valid phone number.';
+      }
+      return '';
+    };
+
+    // Clear a field's error as soon as the person fixes it
+    controls.forEach((el) => {
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') setError(el, check(el));
+        if (formStatus) formStatus.textContent = '';
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (formStatus) formStatus.textContent = '';
+
+      let firstInvalid: HTMLElement | null = null;
+      controls.forEach((el) => {
+        const message = check(el);
+        setError(el, message);
+        if (message && !firstInvalid) firstInvalid = el;
+      });
+      if (firstInvalid) {
+        (firstInvalid as HTMLElement).focus();
+        return;
+      }
+
+      const showSuccess = () => {
+        form.classList.add('hidden');
+        successBox?.classList.remove('hidden');
+        successBox?.classList.add('flex');
+        successBox?.focus();
+      };
+
+      // Bots fill the hidden field: pretend it worked, send nothing
+      const honeypot = form.elements.namedItem('website') as HTMLInputElement | null;
+      if (honeypot?.value) return showSuccess();
+
+      // Without PUBLIC_CONTACT_FORM_ACTION there is nowhere to send the message
+      const action = form.getAttribute('action');
+      if (!action) {
+        if (formStatus) formStatus.textContent = 'The contact form is not configured yet. Please email us instead.';
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (button) button.disabled = true;
+      try {
+        const response = await fetch(action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        showSuccess();
+      } catch {
+        if (formStatus) formStatus.textContent = 'Something went wrong. Please try again or email us.';
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+</script>

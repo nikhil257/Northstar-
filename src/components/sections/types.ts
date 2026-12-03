@@ -135,6 +135,14 @@ export type ConnectSection = {
   successMessage?: string;
 };
 
+export type ContactHeroSection = {
+  _key?: string;
+  _type: 'contactHero';
+  title?: string;
+  description?: string;
+  form?: Pick<ConnectSection, 'fields' | 'consentText' | 'buttonText' | 'successMessage'>;
+};
+
 export type CtaSection = {
   _key?: string;
   _type: 'cta';
@@ -263,5 +271,5 @@ export type NewsListingSection = {
   loadMoreText?: string;
 };
 
-export type Section = HeroSection | NewsHeroSection | NewsListingSection | ChequeHeroSection | CompaniesSection | TeamSection | StatBandSection | ApproachSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | ContactHeroSection | NewsHeroSection | NewsListingSection | ChequeHeroSection | CompaniesSection | TeamSection | StatBandSection | ApproachSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

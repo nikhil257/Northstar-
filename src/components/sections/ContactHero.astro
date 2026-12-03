@@ -1,0 +1,37 @@
+---
+import Container from '../ui/Container.astro';
+import ConnectForm from '../ui/ConnectForm.astro';
+import type { ContactHeroSection } from './types';
+
+/**
+ * Contact page hero (not in the Figma design; built from the brief: heading + short description on the left,
+ * the site-wide contact form on the right). Royal-blue band like the other page heroes, so the navbar reads the
+ * same. Props mirror the future Sanity fields: title, description, form (same fields as the Connect section).
+ * Below 1024px the form stacks under the text.
+ */
+interface Props {
+  section: ContactHeroSection;
+}
+
+const { section } = Astro.props;
+const { title, description, form } = section;
+---
+
+<section id="contact" class="bg-royal pb-16 pt-36 text-white lg:pb-20 lg:pt-[201px]">
+  <Container size="xlarge">
+    <div class="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-8">
+      <div class="flex flex-col gap-6 lg:w-[504px] lg:shrink-0">
+        {title && <h1 class="heading-h1">{title}</h1>}
+        {description && <p class="text-body text-gray-100">{description}</p>}
+      </div>
+
+      <ConnectForm
+        fields={form?.fields}
+        consentText={form?.consentText}
+        buttonText={form?.buttonText}
+        successMessage={form?.successMessage}
+        class="text-foreground lg:w-[716px] lg:shrink-0"
+      />
+    </div>
+  </Container>
+</section>

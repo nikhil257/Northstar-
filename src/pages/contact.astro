@@ -1,119 +1,31 @@
 ---
-import Container from '../components/ui/Container.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/layout/Navbar.astro';
-import Eyebrow from '../components/ui/Eyebrow.astro';
-import FaqSection from '../components/ui/FaqSection.astro';
-import TestimonialCard from '../components/ui/TestimonialCard.astro';
+import PageSections from '../components/sections/PageSections.astro';
+import { formatMetaData } from '../lib/sanity/seo';
+import { connectSectionContent } from '../lib/connectContent';
+import { statBandSectionContent } from '../lib/statBandContent';
+import { testimonialsSectionContent } from '../lib/testimonialsContent';
 
-const faqItems = [
+// Fallback content until the page is published in Sanity (props mirror the future Sanity fields).
+// Not in the Figma design: hero (heading + description, contact form), stat band CTA, testimonials, footer.
+const sections = [
   {
-    question: 'How soon will I hear back after I send a message?',
-    answer: 'We respond to every message within 24 hours, usually much sooner.',
+    _type: 'contactHero' as const,
+    title: 'Let’s build what comes next.',
+    description:
+      'Whether you are raising your first round, exploring a partnership or simply want to tell us what you are building, share a few details and our team will be in touch.',
+    form: connectSectionContent,
   },
-  {
-    question: 'Can I book a call instead of filling the form?',
-    answer: 'Yes — mention it in the message and we will share available times over email.',
-  },
-  {
-    question: 'Do you work with people outside India?',
-    answer: 'Yes, most of our conversations and sessions happen over video call.',
-  },
+  // The band's "Contact us" button scrolls back up to the form on this page
+  { ...statBandSectionContent, button: { text: 'Contact us', href: '#contact' } },
+  testimonialsSectionContent,
 ];
-const contactAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
+
+const meta = formatMetaData({ defaultTitle: 'Contact | Northstar', pageUrl: '/contact' });
 ---
 
-<Layout title="Contact - Astro Starter" description="Get in touch with Astro Starter.">
+<Layout meta={meta}>
   <Navbar />
-  <main>
-    <section class="bg-brand-bg-beige pt-28 pb-16 md:pt-36 md:pb-18 lg:pt-40">
-      <Container>
-          <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-14">
-            <div class="flex h-full w-full flex-col justify-between gap-6">
-              <div class="max-w-102 space-y-4">
-                <Eyebrow class="mb-1.5">Reach Out</Eyebrow>
-                <h1 class="heading-h3">We Are Listening</h1>
-                <p class="text-body text-black/60">
-                  We respond to every message within 24 hours. No bots, no templates — a real conversation with
-                  someone who has walked this path.
-                </p>
-                <a href="#faq" class="inline-flex text-sm font-semibold text-black underline underline-offset-4">
-                  Jump to FAQs
-                </a>
-              </div>
-
-              <div class="mt-2 md:mt-6">
-                <TestimonialCard
-                  quote="We built this because we needed it ourselves. The practices here are not ideas we read about; they are the ones that changed our lives."
-                  author="Massimo Vignelli"
-                  role="Founders, Astro Starter"
-                  image="/images/contact-hero-testimonial-author.png"
-                  theme="base"
-                />
-              </div>
-            </div>
-            <div class="contact-form-wrap w-full rounded-2xl bg-white p-5 shadow-sm md:p-6">
-              <div class="flex flex-col gap-3">
-                <h1 class="heading-h5 max-w-60 leading-[0.95]">What Brings You Here Today?</h1>
-                <p class="text-body text-black/60">Choose what feels closest — we'll make the rest simple.</p>
-              </div>
-              <div class="h-px w-full bg-black/20"></div>
-              <form class="grid gap-4" id="contact-form" method="post" action={contactAction}>
-                <div class="grid grid-cols-2 gap-4">
-                  <label class="grid gap-1.5 text-sm">
-                    <div class="text-base">Name</div>
-                    <input class="input-field" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Your Full Name" />
-                  </label>
-                  <label class="grid gap-1.5 text-sm">
-                    <div class="text-base">Email</div>
-                    <input class="input-field" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="Your Email Address" />
-                  </label>
-                </div>
-
-                <label class="grid gap-1.5 text-sm">
-                  <div class="text-base">I am looking for</div>
-                  <input class="input-field" name="lookingFor" type="text" maxlength="200" placeholder="A daily Sadhana practice" />
-                </label>
-
-                <label class="grid gap-1.5 text-sm">
-                  <div class="text-base">Preferred Language</div>
-                  <input class="input-field" name="language" type="text" maxlength="200" placeholder="Hindi" />
-                </label>
-
-                <label class="grid gap-2 text-sm">
-                  Write to us
-                  <textarea class="input-field" name="message" maxlength="5000" placeholder="You"></textarea>
-                </label>
-                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-                <p id="contact-form-status" class="text-sm text-black/60" role="status"></p>
-                <button class="button-primary justify-self-start" type="submit">Request My Call</button>
-              </form>
-            </div>
-          </div>
-        </Container>
-    </section>
-
-    <FaqSection
-      id="faq"
-      eyebrow="FAQ"
-      title="Helpful answers before you reach out"
-      description="Everything you need to know about the process, timing, and what comes next after your message."
-      items={faqItems}
-      defaultOpenIndex={0}
-    />
-  </main>
+  <PageSections sections={sections} />
 </Layout>
-
-<script>
-  // The form posts to PUBLIC_CONTACT_FORM_ACTION (Formspree, Netlify Forms, your
-  // own endpoint, ...). Without it, block submission so name/email are never
-  // sent in the URL or lost silently.
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const status = document.getElementById('contact-form-status');
-  form?.addEventListener('submit', (event) => {
-    if (!form.getAttribute('action')) {
-      event.preventDefault();
-      if (status) status.textContent = 'The contact form is not configured yet. Please email us instead.';
-    }
-  });
-</script>
