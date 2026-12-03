@@ -585,6 +585,27 @@
   color: var(--color-gray-500);
 }
 
+/* Text link whose underline draws in from the left on hover and leaves to the right on hover out */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  text-decoration: none;
+  transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-position: 0% 100%;
+  background-size: 100% 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-underline {
+    transition: none;
+  }
+}
+
 /* Body text (Geist) */
 .text-lead {
   font-size: var(--text-lead);
