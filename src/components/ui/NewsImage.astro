@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { urlForImage } from '../../lib/sanity/image';
+
+/**
+ * Cover image for News and Insights: a Sanity image (cropped on the CDN around its hotspot) or a local
+ * fallback import (resized by Astro, framed with CSS object-position). Always fills its box with object-fit: cover; size the box, not the image.
+ * `width`/`height` are the requested pixel size (use 2x the display size).
+ */
+interface Props {
+  image: any;
+  alt?: string;
+  width: number;
+  height: number;
+  position?: string; // object-position, local images only
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { image, alt = '', width, height, position, loading = 'lazy', class: className = '' } = Astro.props;
+const isSanity = Boolean(image?.asset);
+const sanityUrl = isSanity ? urlForImage(image)?.width(width).height(height).fit('crop').auto('format').quality(80).url() : null;
+const classes = `h-full w-full object-cover ${className}`.trim();
+---
+
+{
+  isSanity ? (
+    sanityUrl && (
+      <img src={sanityUrl} alt={alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={loading === 'eager' ? 'high' : undefined} class={classes} />
+    )
+  ) : (
+    image && (
+      <Image
+        src={image}
+        alt={alt}
+        width={width}
+        loading={loading}
+        fetchpriority={loading === 'eager' ? 'high' : undefined}
+        class={classes}
+        style={position ? `object-position:${position}` : undefined}
+      />
+    )
+  )
+}

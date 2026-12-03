@@ -4,6 +4,8 @@
 // below and follow the rest of the recipe in GUIDE.md.
 import Hero from './Hero.astro';
 import ChequeHero from './ChequeHero.astro';
+import NewsHero from './NewsHero.astro';
+import NewsListing from './NewsListing.astro';
 import ApproachSection from './ApproachSection.astro';
 import StatBandSection from './StatBandSection.astro';
 import TeamSection from './TeamSection.astro';
@@ -27,6 +29,8 @@ const { sections = [] } = Astro.props;
 const SECTION_COMPONENTS: Record<string, any> = {
   hero: Hero,
   chequeHero: ChequeHero,
+  newsHero: NewsHero,
+  newsListing: NewsListing,
   approachSection: ApproachSection,
   statBandSection: StatBandSection,
   teamSection: TeamSection,

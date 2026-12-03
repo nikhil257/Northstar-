@@ -1,0 +1,184 @@
+---
+import { toHTML, escapeHTML } from '@portabletext/to-html';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import Container from '../../components/ui/Container.astro';
+import NewsImage from '../../components/ui/NewsImage.astro';
+import PageSections from '../../components/sections/PageSections.astro';
+import { formatMetaData } from '../../lib/sanity/seo';
+import { urlForImage } from '../../lib/sanity/image';
+import { getNewsArticle, getNewsArticles } from '../../lib/sanity/queries';
+import { formatNewsDate, newsPosts } from '../../lib/newsPosts';
+import { statBandSectionContent } from '../../lib/statBandContent';
+import { connectSectionContent } from '../../lib/connectContent';
+import type { NewsPost } from '../../components/sections/types';
+
+/**
+ * Article page for a "News and Insight" document: /news-and-insights/<slug>.
+ * NOT in the Figma design: the layout reuses the News and Insights hero styling (royal-blue header, cover photo,
+ * site typography) and ends with the shared stat band and Connect sections.
+ */
+export async function getStaticPaths() {
+  const sanityArticles: NewsPost[] = await getNewsArticles();
+  const articles = sanityArticles.length ? sanityArticles : newsPosts;
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { fallback: sanityArticles.length ? null : a } }));
+}
+
+const { slug } = Astro.params;
+const article: NewsPost = (await getNewsArticle(slug as string)) ?? Astro.props.fallback;
+
+// Table of contents: every Heading 2 in the body, each with a unique id for its anchor
+const slugify = (text: string) =>
+  text.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+const blockText = (block: any) => block?.children?.map((c: any) => c.text).join('') ?? '';
+const usedIds = new Set<string>();
+const headingIds = new Map<string, string>(); // block _key -> id
+const toc: { id: string; title: string }[] = [];
+for (const [i, block] of (article.body ?? []).entries()) {
+  if (block?._type !== 'block' || block.style !== 'h2') continue;
+  const title = blockText(block).trim();
+  if (!title) continue;
+  let id = slugify(title) || `section-${i + 1}`;
+  while (usedIds.has(id)) id = `${id}-${i + 1}`;
+  usedIds.add(id);
+  headingIds.set(block._key, id);
+  toc.push({ id, title });
+}
+
+// Article body (Sanity Portable Text) to HTML; images go through the Sanity CDN
+const bodyHtml = article.body?.length
+  ? toHTML(article.body, {
+      components: {
+        types: {
+          image: ({ value }) => {
+            const url = urlForImage(value)?.width(1600).fit('max').auto('format').quality(80).url();
+            if (!url) return '';
+            const caption = value.caption ? `<figcaption>${escapeHTML(value.caption)}</figcaption>` : '';
+            return `<figure><img src="${url}" alt="${escapeHTML(value.alt ?? '')}" loading="lazy" decoding="async" />${caption}</figure>`;
+          },
+        },
+        block: {
+          h2: ({ children, value }) => {
+            const id = headingIds.get(value._key);
+            return id ? `<h2 id="${id}">${children}</h2>` : `<h2>${children}</h2>`;
+          },
+        },
+        marks: {
+          link: ({ children, value }) => {
+            const href = escapeHTML(value?.href ?? '#');
+            const external = /^https?:\/\//.test(value?.href ?? '');
+            return `<a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${children}</a>`;
+          },
+        },
+      },
+    })
+  : '';
+
+const meta = formatMetaData({
+  seo: { ...article.seo, metaTitle: article.seo?.metaTitle ?? `${article.title} | Northstar`, metaDescription: article.seo?.metaDescription ?? article.excerpt },
+  defaultTitle: `${article.title} | Northstar`,
+  pageUrl: `/news-and-insights/${article.slug}`,
+  type: 'article',
+});
+---
+
+<Layout meta={meta}>
+  <Navbar />
+  <main>
+    <article>
+      <header class="bg-royal pb-12 pt-36 text-white lg:pb-[60px] lg:pt-[201px]">
+        <Container size="xlarge">
+          <a href="/news-and-insights" class="text-small font-medium uppercase text-gray-100 hover:underline focus-visible:underline">← All news and insights</a>
+          <p class="mt-8 text-meta">
+            <time datetime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
+            {article.category?.title && <> | {article.category.title}</>}
+          </p>
+          <h1 class="heading-h2 mt-4 max-w-[960px]" style="text-transform:none">{article.title}</h1>
+          {article.excerpt && <p class="mt-6 max-w-[760px] text-body text-gray-100">{article.excerpt}</p>}
+        </Container>
+      </header>
+
+      {
+        article.coverImage && (
+          <Container size="xlarge">
+            <div class="mt-10 aspect-[1312/640] w-full overflow-hidden bg-gray-100 lg:mt-16">
+              <NewsImage image={article.coverImage} alt={article.coverImageAlt} width={2624} height={1280} position={article.coverPosition} loading="eager" />
+            </div>
+          </Container>
+        )
+      }
+
+      <Container size="xlarge">
+        {
+          bodyHtml ? (
+            <div class="flex flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between lg:gap-20 lg:py-20">
+              {toc.length > 0 && (
+                <nav class="lg:sticky lg:top-[140px] lg:w-[400px] lg:shrink-0" aria-labelledby="toc-title" data-toc>
+                  <p id="toc-title" class="border-l-2 border-brand-blue-deep pl-3 text-small font-medium text-gray-500">Table of Contents</p>
+                  <ol class="mt-6 flex flex-col gap-1">
+                    {toc.map((item) => (
+                      <li>
+                        <a
+                          href={`#${item.id}`}
+                          data-toc-link={item.id}
+                          class="block py-2 pl-3 text-body text-gray-500 transition-colors duration-300 hover:text-brand-blue-deep focus-visible:text-brand-blue-deep aria-[current=true]:text-brand-blue-deep"
+                        >
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+              <div class:list={['article-body min-w-0 lg:max-w-[800px] lg:flex-1', toc.length === 0 && 'mx-auto']} set:html={bodyHtml} />
+            </div>
+          ) : (
+            <div class="py-6 lg:py-10" />
+          )
+        }
+      </Container>
+    </article>
+
+    <PageSections sections={[statBandSectionContent, connectSectionContent]} />
+  </main>
+</Layout>
+
+<script>
+  // Table of contents: smooth-scroll to a heading on click and highlight the section being read
+  const toc = document.querySelector<HTMLElement>('[data-toc]');
+  if (toc) {
+    const OFFSET = 140; // fixed navbar + breathing room (matches the headings' scroll-margin-top)
+    const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+    const headings = links
+      .map((link) => document.getElementById(link.dataset.tocLink ?? ''))
+      .filter((h): h is HTMLElement => Boolean(h));
+
+    const setActive = (id: string | null) =>
+      links.forEach((link) => link.setAttribute('aria-current', String(link.dataset.tocLink === id)));
+
+    // Active = the last heading that has scrolled past the top third of the screen (the first one before that)
+    const update = () => {
+      const line = window.innerHeight / 3;
+      let current = headings[0]?.id ?? null;
+      for (const h of headings) if (h.getBoundingClientRect().top <= line) current = h.id;
+      setActive(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+
+    links.forEach((link) =>
+      link.addEventListener('click', (event) => {
+        const target = document.getElementById(link.dataset.tocLink ?? '');
+        if (!target) return;
+        event.preventDefault();
+        const lenis = (window as any).lenis;
+        if (lenis) lenis.scrollTo(target, { offset: -OFFSET });
+        else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - OFFSET, behavior: 'smooth' });
+        history.replaceState(null, '', `#${target.id}`);
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true }); // keyboard and screen-reader users continue from the heading
+      }),
+    );
+  }
+</script>

@@ -221,5 +221,47 @@ export type CompaniesSection = {
   companies?: Company[];
 };
 
-export type Section = HeroSection | ChequeHeroSection | CompaniesSection | TeamSection | StatBandSection | ApproachSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
+// News and Insights (Sanity `newsCategory`, `newsArticle`, `newsPage`)
+export type NewsCategory = {
+  title: string; // singular, on cards ("Spotlight")
+  slug: string;
+  tabLabel?: string; // plural, on the filter tab ("Spotlights")
+  showInFilters?: boolean;
+  order?: number;
+};
+
+export type NewsPost = {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  publishedAt: string;
+  isFeaturedHero?: boolean; // shown in the News and Insights hero
+  category?: NewsCategory | null;
+  coverImage?: any; // local import (fallback) or Sanity image (with hotspot)
+  coverImageAlt?: string;
+  coverPosition?: string; // fallback only: CSS object-position (Sanity images use the hotspot)
+  body?: any[];
+  seo?: any;
+};
+
+export type NewsHeroSection = {
+  _key?: string;
+  _type: 'newsHero';
+  title?: string;
+  description?: string;
+  featuredPost?: NewsPost | null;
+  buttonText?: string;
+};
+
+export type NewsListingSection = {
+  _key?: string;
+  _type: 'newsListing';
+  allTabLabel?: string;
+  categories?: NewsCategory[];
+  articles?: NewsPost[];
+  perPage?: number;
+  loadMoreText?: string;
+};
+
+export type Section = HeroSection | NewsHeroSection | NewsListingSection | ChequeHeroSection | CompaniesSection | TeamSection | StatBandSection | ApproachSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
 export type Sections = Section[];

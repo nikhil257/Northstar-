@@ -1,5 +1,8 @@
 import { blogPost } from './documents/blogPost';
 import { homePage } from './singletons/homePage';
+import { newsPage } from './singletons/newsPage';
+import { newsArticle } from './documents/newsArticle';
+import { newsCategory } from './documents/newsCategory';
 import page from './documents/page';
 import cta from './pageSections/cta';
 import { author } from './objects/author';
@@ -15,6 +18,7 @@ import featureCard from './objects/featureCard';
 export const schemaTypes = [
   // Singletons
   homePage,
+  newsPage,
 
   // Page-builder sections
   hero,
@@ -23,6 +27,8 @@ export const schemaTypes = [
 
   // Documents
   page,
+  newsArticle,
+  newsCategory,
   blogPost,
   imageAsset,
   video,

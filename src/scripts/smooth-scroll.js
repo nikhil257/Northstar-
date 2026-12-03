@@ -28,6 +28,7 @@ function setup() {
     window.addEventListener('load', startLenis);
   }
 
+  window.lenis = lenis; // e.g. lenis.scrollTo(element, { offset: -140 }) for in-page links
   window.lenisCustomStart = startLenis;
 
   window.lenisCustomStop = function () {

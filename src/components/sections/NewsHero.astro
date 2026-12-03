@@ -1,0 +1,60 @@
+---
+import Container from '../ui/Container.astro';
+import ButtonA from '../ui/ButtonA.astro';
+import NewsImage from '../ui/NewsImage.astro';
+import { formatNewsDate, newsPostUrl } from '../../lib/newsPosts';
+import type { NewsHeroSection } from './types';
+
+/**
+ * News and Insights hero (Figma "News and insight" > Frame 2147295031, 1440 x 915 incl. navbar).
+ * Sanity: newsPage.title, description, featuredButtonText; the article is the newest `newsArticle` with isFeaturedHero on (else the newest).
+ *
+ * Royal-blue band. Row 1: title left, intro right. Row 2: the featured article: cover photo (681 x 536) on the
+ * left, date | category, title, excerpt and a "Read more" button bottom-aligned on the right.
+ * Below 1024px everything stacks (photo first).
+ */
+interface Props {
+  section: NewsHeroSection;
+}
+
+const { section } = Astro.props;
+const { title, description, featuredPost: post, buttonText = 'Read more' } = section;
+---
+
+<section class="bg-royal pb-16 pt-36 text-white lg:pb-[60px] lg:pt-[201px]">
+  <Container size="xlarge">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+      {title && <h1 class="heading-h1 lg:w-[680px]">{title}</h1>}
+      {description && <p class="text-body lg:w-[504px] lg:shrink-0">{description}</p>}
+    </div>
+
+    {
+      post && (
+        <article class="mt-10 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <a
+            href={newsPostUrl(post.slug)}
+            class="block aspect-[681/536] w-full overflow-hidden lg:w-[51.9%] lg:max-w-[681px] lg:shrink-0"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <NewsImage image={post.coverImage} width={1362} height={1072} position={post.coverPosition} loading="eager" />
+          </a>
+
+          <div class="flex flex-col items-start gap-8 lg:w-[590px]">
+            <p class="text-meta">
+              <time datetime={post.publishedAt}>{formatNewsDate(post.publishedAt)}</time>
+              {post.category?.title && <> | {post.category.title}</>}
+            </p>
+            <div class="flex flex-col gap-3">
+              <h2 class="heading-article">
+                <a href={newsPostUrl(post.slug)} class="hover:underline focus-visible:underline">{post.title}</a>
+              </h2>
+              {post.excerpt && <p class="text-body text-gray-100">{post.excerpt}</p>}
+            </div>
+            <ButtonA text={buttonText} href={newsPostUrl(post.slug)} variant="white" />
+          </div>
+        </article>
+      )
+    }
+  </Container>
+</section>

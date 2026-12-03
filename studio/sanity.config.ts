@@ -7,7 +7,7 @@ import { structure } from './structure';
 
 export default defineConfig({
   name: 'default',
-  title: 'astro-starter',
+  title: 'Northstar',
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'replace-me',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   plugins: [structureTool({ structure }), visionTool()],

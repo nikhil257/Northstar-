@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar.astro';
 import PageSections from '../components/sections/PageSections.astro';
 import { formatMetaData } from '../lib/sanity/seo';
 import { connectSectionContent } from '../lib/connectContent';
+import { statBandSectionContent } from '../lib/statBandContent';
 import tessiqPhoto from '../assets/first-cheque/companies/tessiq.jpg';
 import daniel_park from '../assets/first-cheque/team/daniel-park.png';
 import arjun_mehta from '../assets/first-cheque/team/arjun-mehta.png';
@@ -35,15 +36,7 @@ const sections = [
       { title: 'One-to-one, deal-by-deal', description: 'Placeholder: every deal is structured around the founder and the company, not a template.' },
     ],
   },
-  {
-    _type: 'statBandSection' as const,
-    value: '56',
-    unit: 'Start ups',
-    description: 'Partnering with teams building solutions across AI, infrastructure and deep tech.',
-    ctaTitle: 'Building something new?',
-    ctaText: 'Our team is ready to review opportunities on a rolling basis.',
-    button: { text: 'Contact us', href: '/contact' },
-  },
+  statBandSectionContent,
   {
     _type: 'teamSection' as const,
     tag: 'Team',

@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/layout/Navbar.astro';
+import PageSections from '../../components/sections/PageSections.astro';
+import { formatMetaData } from '../../lib/sanity/seo';
+import { getNewsArticles, getNewsCategories, getNewsPage } from '../../lib/sanity/queries';
+import { newsCategories, newsPosts } from '../../lib/newsPosts';
+import { statBandSectionContent } from '../../lib/statBandContent';
+import { connectSectionContent } from '../../lib/connectContent';
+import type { NewsCategory, NewsPost } from '../../components/sections/types';
+
+// Content comes from Sanity ("News and Insights" in the Studio); until articles are published there,
+// the fallback articles in src/lib/newsPosts.ts are shown.
+const [page, sanityArticles, sanityCategories] = await Promise.all([getNewsPage(), getNewsArticles(), getNewsCategories()]);
+const usingSanity = sanityArticles.length > 0;
+const articles: NewsPost[] = usingSanity ? sanityArticles : newsPosts;
+const categories: NewsCategory[] = usingSanity ? sanityCategories : newsCategories;
+
+// Hero article: the newest one with "Is Featured Hero" on, otherwise the newest; it is not repeated in the grid
+const featured: NewsPost | undefined = articles.find((a) => a.isFeaturedHero) ?? articles[0];
+const gridArticles = articles.filter((a) => a.slug !== featured?.slug);
+
+const sections = [
+  {
+    _type: 'newsHero' as const,
+    title: page?.title ?? 'Blogs',
+    description: page?.description ?? 'Explore perspectives, insights, and emerging trends across AI, deep-tech, and venture building.',
+    featuredPost: featured,
+    buttonText: page?.featuredButtonText ?? 'Read more',
+  },
+  {
+    _type: 'newsListing' as const,
+    allTabLabel: page?.allTabLabel ?? 'All',
+    categories,
+    articles: gridArticles,
+    perPage: page?.articlesPerPage ?? 9,
+    loadMoreText: page?.loadMoreText ?? 'Read all stories',
+  },
+  statBandSectionContent,
+  connectSectionContent,
+];
+
+const meta = formatMetaData({ seo: page?.seo, defaultTitle: 'News and Insights | Northstar', pageUrl: '/news-and-insights' });
+---
+
+<Layout meta={meta}>
+  <Navbar />
+  <PageSections sections={sections} />
+</Layout>

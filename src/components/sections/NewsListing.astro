@@ -1,0 +1,144 @@
+---
+import Container from '../ui/Container.astro';
+import ButtonA from '../ui/ButtonA.astro';
+import NewsImage from '../ui/NewsImage.astro';
+import { formatNewsDate, newsPostUrl } from '../../lib/newsPosts';
+import type { NewsListingSection } from './types';
+
+/**
+ * News and Insights article grid (Figma "News and insight" > Frame 2147295012, 1440 x 1717).
+ * Sanity: newsPage.allTabLabel, articlesPerPage, loadMoreText; the articles are `newsArticle` documents (newest
+ * first) and the tabs are the `newsCategory` documents with "Show as Filter Tab" on, in tab order.
+ *
+ * Tabs: "All" + one per category, equal width with a grey underline; the active one turns deep blue and its blue
+ * underline slides over from the previous tab (no slide with prefers-reduced-motion). Clicking a tab
+ * filters the grid (no reload). Grid: 3 columns, 24px apart, rows 64px apart; each card is a link (photo 421 x 284,
+ * date | category, title, "Read more →"). Only `perPage` cards show at first; "Read all stories" shows the next
+ * `perPage` and disappears when nothing is left. Below 1024px: 2 columns, below 640px: 1; the tabs scroll sideways.
+ */
+interface Props {
+  section: NewsListingSection;
+}
+
+const { section } = Astro.props;
+const { allTabLabel = 'All', categories = [], articles = [], perPage = 9, loadMoreText = 'Read all stories' } = section;
+
+// Only categories that are switched on and actually have articles get a tab
+const used = new Set(articles.map((a) => a.category?.slug).filter(Boolean));
+const tabs = [
+  { slug: 'all', label: allTabLabel },
+  ...categories
+    .filter((c) => c.showInFilters !== false && used.has(c.slug))
+    .map((c) => ({ slug: c.slug, label: c.tabLabel || c.title })),
+];
+---
+
+<section class="bg-background py-12 lg:py-[60px]" data-news-listing data-per-page={perPage}>
+  <Container size="xlarge">
+    <div class="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0 lg:py-5">
+      <div class="relative flex min-w-max lg:min-w-0" role="group" aria-label="Filter articles by category">
+        {
+          tabs.map((t, i) => (
+            <button
+              type="button"
+              data-news-tab={t.slug}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class="flex-1 cursor-pointer border-b border-gray-200 px-3 py-3 text-left heading-h6 capitalize text-foreground transition-colors duration-300 hover:text-brand-blue-deep focus-visible:text-brand-blue-deep aria-pressed:text-brand-blue-deep lg:min-w-0 min-w-[140px]"
+            >
+              {t.label}
+            </button>
+          ))
+        }
+        <!-- Active underline: sits under the first tab, then slides to the clicked tab (script below) -->
+        <span
+          data-news-indicator
+          aria-hidden="true"
+          class="pointer-events-none absolute bottom-0 left-0 h-px bg-brand-blue-deep transition-[transform,width] duration-400 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
+          style={`width:${100 / tabs.length}%`}
+        ></span>
+      </div>
+    </div>
+
+    <ul class="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-y-16" data-news-grid>
+      {
+        articles.map((a, i) => (
+          <li data-news-card data-category={a.category?.slug ?? ''} hidden={i >= perPage}>
+            <a href={newsPostUrl(a.slug)} class="group flex flex-col gap-5">
+              <div class="aspect-[421/284] w-full overflow-hidden bg-gray-100">
+                <NewsImage image={a.coverImage} alt={a.coverImageAlt} width={844} height={568} position={a.coverPosition} />
+              </div>
+              <div class="flex flex-col gap-3 px-3">
+                <p class="text-meta text-gray-500">
+                  <time datetime={a.publishedAt}>{formatNewsDate(a.publishedAt)}</time>
+                  {a.category?.title && <> | {a.category.title}</>}
+                </p>
+                <div class="flex flex-col gap-4">
+                  <h3 class="heading-h6 capitalize text-foreground transition-colors duration-200 group-hover:text-brand-blue-deep group-focus-visible:text-brand-blue-deep">
+                    {a.title}
+                  </h3>
+                  <p class="text-small font-medium uppercase text-gray-500" aria-hidden="true">Read More →</p>
+                </div>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-12 hidden text-body text-gray-500" data-news-empty>No articles in this category yet.</p>
+
+    <div class="mt-10 flex justify-center" data-news-more-wrap hidden={articles.length <= perPage}>
+      <ButtonA text={loadMoreText} icon={false} data-news-more />
+    </div>
+  </Container>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-news-listing]').forEach((root) => {
+    const perPage = Number(root.dataset.perPage) || 9;
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-news-tab]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-news-card]'));
+    const moreWrap = root.querySelector<HTMLElement>('[data-news-more-wrap]');
+    const more = root.querySelector<HTMLButtonElement>('[data-news-more]');
+    const empty = root.querySelector<HTMLElement>('[data-news-empty]');
+    const indicator = root.querySelector<HTMLElement>('[data-news-indicator]');
+    let category = 'all';
+    let limit = perPage;
+
+    // Move the blue underline under the active tab (measured, so it also fits the scrolling tabs on mobile)
+    const moveIndicator = () => {
+      const active = tabs.find((t) => t.getAttribute('aria-pressed') === 'true');
+      if (!indicator || !active) return;
+      indicator.style.width = `${active.offsetWidth}px`;
+      indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+    };
+    moveIndicator();
+    new ResizeObserver(moveIndicator).observe(root);
+
+    const render = () => {
+      const matching = cards.filter((c) => category === 'all' || c.dataset.category === category);
+      cards.forEach((c) => (c.hidden = true));
+      matching.forEach((c, i) => (c.hidden = i >= limit));
+      if (moreWrap) moreWrap.hidden = matching.length <= limit;
+      empty?.classList.toggle('hidden', matching.length > 0);
+    };
+
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        category = tab.dataset.newsTab ?? 'all';
+        limit = perPage;
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        moveIndicator();
+        tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); // mobile: keep the tab in view
+        render();
+      }),
+    );
+
+    more?.addEventListener('click', () => {
+      const firstNew = cards.filter((c) => category === 'all' || c.dataset.category === category)[limit];
+      limit += perPage;
+      render();
+      firstNew?.querySelector('a')?.focus(); // keyboard users continue at the first newly shown card
+    });
+  });
+</script>
