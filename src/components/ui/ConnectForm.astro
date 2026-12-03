@@ -17,6 +17,7 @@ interface Props {
   buttonText?: string;
   successMessage?: string;
   class?: string;
+  [key: string]: unknown; // extra attributes (e.g. fd-animate) go on the panel
 }
 
 const {
@@ -25,12 +26,13 @@ const {
   buttonText = 'Reach out to us',
   successMessage = 'Thank you. We have received your submission our team will reach out to you.',
   class: className = '',
+  ...rest
 } = Astro.props;
 
 const formAction = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
 ---
 
-<div class:list={['bg-accent p-5 md:p-8', className]}>
+<div class:list={['bg-accent p-5 md:p-8', className]} {...rest}>
   <form id="connect-form" class="flex flex-col gap-6" method="post" action={formAction} novalidate>
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
       {

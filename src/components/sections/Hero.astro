@@ -28,10 +28,10 @@ const { eyebrow, title, description } = section;
   />
 
   <Container size="xlarge">
-    <div class="mx-auto max-w-[936px] pb-20 pt-40 lg:pb-0 lg:pt-[310px]">
+    <div class="mx-auto max-w-[936px] pb-20 pt-40 lg:pb-0 lg:pt-[310px]" fd-animate="child-fade-in-bottom">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
 
-      <h1 class="heading-hero">{title}</h1>
+      <h1 class="heading-hero" fd-animate="heading-anime">{title}</h1>
 
       {
         description && (

@@ -27,6 +27,15 @@ const pageDescription = meta?.description || description;
     <meta name="generator" content={Astro.generator} />
     <link rel="preload" href="/fonts/Geist-Regular.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="/fonts/Zodiak-Light.woff" as="font" type="font/woff" crossorigin />
+    <!-- Scroll animations: hide animated items only when motion is allowed, and show them again if the script never starts -->
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('fd-anim');
+        setTimeout(function () {
+          if (!window.__fdAnimReady) document.documentElement.classList.remove('fd-anim');
+        }, 3000);
+      }
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {meta?.keywords?.length && <meta name="keywords" content={meta.keywords.join(', ')} />}

@@ -208,6 +208,21 @@
   html {
     scroll-behavior: smooth;
   }
+  /* No widows: the browser avoids leaving a single word on the last line of headings and text */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li,
+  blockquote,
+  figcaption,
+  label,
+  dd {
+    text-wrap: pretty;
+  }
   h1,
   h2,
   h3 {
@@ -945,59 +960,62 @@ html.lenis {
 
 /* =========================
    ANIMATION INITIAL STATES
+   Only under html.fd-anim, which Layout.astro sets when the visitor allows motion
+   (and removes again if the animation script never starts), so content is never
+   left hidden. Engine and attribute list: src/animations/initAnimations.js.
 ========================= */
-[fd-animate] {
-  will-change: transform, opacity, visibility;
-}
-
-[fd-animate="fade-up"] {
+html.fd-anim [fd-animate="fade-up"] {
   opacity: 0;
   visibility: hidden;
   transform: translate3d(0, 100px, 0);
 }
 
-[fd-animate="fade-in-up"],
-[fd-animate="fade-in-bottom"] {
+html.fd-anim [fd-animate="fade-in-up"],
+html.fd-anim [fd-animate="fade-in-bottom"],
+html.fd-anim [fd-animate="child-fade-up"] > :not([fd-animate]),
+html.fd-anim [fd-animate="child-fade-in-up"] > :not([fd-animate]),
+html.fd-anim [fd-animate="child-fade-in-bottom"] > :not([fd-animate]) {
   opacity: 0;
   visibility: hidden;
-  transform: translate3d(0, 80px, 0);
+  transform: translate3d(0, 60px, 0);
 }
 
-[fd-animate="fade-in-left"] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(-80px, 0, 0);
-}
-
-[fd-animate="fade-in-right"] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(80px, 0, 0);
-}
-
-[fd-animate="child-fade-up"] > *,
-[fd-animate="child-fade-in-up"] > *,
-[fd-animate="child-fade-in-bottom"] > * {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 80px, 0);
-}
-
-[fd-animate="child-fade-in-left"] > * {
+html.fd-anim [fd-animate="fade-in-left"],
+html.fd-anim [fd-animate="child-fade-in-left"] > :not([fd-animate]) {
   opacity: 0;
   visibility: hidden;
   transform: translate3d(-80px, 0, 0);
 }
 
-[fd-animate="child-fade-in-right"] > * {
+html.fd-anim [fd-animate="fade-in-right"],
+html.fd-anim [fd-animate="child-fade-in-right"] > :not([fd-animate]) {
   opacity: 0;
   visibility: hidden;
   transform: translate3d(80px, 0, 0);
 }
 
-[fd-animate="heading-anime"] [data-fd-char] {
+/* Split-text headings: each word is a mask, its letters start below it */
+[data-fd-word] {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+  padding: 0 0.08em 0.16em;
+  margin: 0 -0.08em -0.16em;
+}
+
+[data-fd-char] {
+  display: inline-block;
+}
+
+html.fd-anim [fd-animate="heading-anime"] [data-fd-char] {
   opacity: 0;
   visibility: hidden;
   transform: translate3d(0, 110%, 0);
+}
+
+/* Until the split runs, keep the heading out of sight (no flash of the full text) */
+html.fd-anim [fd-animate="heading-anime"]:not([aria-label]) {
+  visibility: hidden;
 }
 

@@ -21,16 +21,16 @@ const { tag, title, button, testimonials = [] } = section;
 <section class="bg-background section-padding-sm">
   <Container size="xlarge">
     <div class="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-20">
-      <div class="flex flex-col items-start gap-4">
+      <div class="flex flex-col items-start gap-4" fd-animate="child-fade-in-bottom">
         {tag && <SectionTag text={tag} />}
-        {title && <h2 class="heading-h2 max-w-[759px]">{title}</h2>}
+        {title && <h2 class="heading-h2 max-w-[759px]" fd-animate="heading-anime">{title}</h2>}
       </div>
-      {button?.text && <ButtonA text={button.text} href={button.href} />}
+      {button?.text && <ButtonA text={button.text} href={button.href} fd-animate="fade-in-bottom" />}
     </div>
 
     {
       testimonials.length > 0 && (
-        <div class="mt-10 flex flex-col gap-8 lg:mt-20">
+        <div class="mt-10 flex flex-col gap-8 lg:mt-20" fd-animate="child-fade-in-bottom">
           {testimonials.map((t) => (
             <TestimonialTicket quote={t.quote} name={t.name} role={t.role} image={t.image} stat={t.stat} />
           ))}

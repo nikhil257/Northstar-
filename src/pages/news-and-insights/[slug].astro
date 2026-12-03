@@ -60,7 +60,7 @@ const bodyHtml = article.body?.length
         block: {
           h2: ({ children, value }) => {
             const id = headingIds.get(value._key);
-            return id ? `<h2 id="${id}">${children}</h2>` : `<h2>${children}</h2>`;
+            return id ? `<h2 id="${id}" fd-animate="heading-anime">${children}</h2>` : `<h2 fd-animate="heading-anime">${children}</h2>`;
           },
         },
         marks: {
@@ -99,20 +99,22 @@ const meta = formatMetaData({
     <article>
       <header class="bg-royal pb-12 pt-36 text-white lg:pb-[60px] lg:pt-[201px]">
         <Container size="xlarge">
+          <div fd-animate="child-fade-in-bottom">
           <a href="/news-and-insights" class="text-small font-medium uppercase text-gray-100 hover:underline focus-visible:underline">← All news and insights</a>
           <p class="mt-8 text-meta">
             <time datetime={article.publishedAt}>{formatNewsDate(article.publishedAt)}</time>
             {article.category?.title && <> | {article.category.title}</>}
           </p>
-          <h1 class="heading-h2 mt-4 max-w-[960px]" style="text-transform:none">{article.title}</h1>
+          <h1 class="heading-h2 mt-4 max-w-[960px]" style="text-transform:none" fd-animate="heading-anime">{article.title}</h1>
           {article.excerpt && <p class="mt-6 max-w-[760px] text-body text-gray-100">{article.excerpt}</p>}
+          </div>
         </Container>
       </header>
 
       {
         article.coverImage && (
           <Container size="xlarge">
-            <div class="mt-10 aspect-[1312/640] w-full overflow-hidden bg-gray-100 lg:mt-16">
+            <div class="mt-10 aspect-[1312/640] w-full overflow-hidden bg-gray-100 lg:mt-16" fd-animate="fade-in-bottom">
               <NewsImage image={article.coverImage} alt={article.coverImageAlt} width={2624} height={1280} position={article.coverPosition} loading="eager" />
             </div>
           </Container>
@@ -124,7 +126,7 @@ const meta = formatMetaData({
           bodyHtml ? (
             <div class="flex flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between lg:gap-20 lg:py-20">
               {toc.length > 0 && (
-                <nav class="lg:sticky lg:top-[140px] lg:w-[400px] lg:shrink-0" aria-labelledby="toc-title" data-toc>
+                <nav class="lg:sticky lg:top-[140px] lg:w-[400px] lg:shrink-0" aria-labelledby="toc-title" data-toc fd-animate="fade-in-bottom">
                   <p id="toc-title" class="border-l-2 border-brand-blue-deep pl-3 text-small font-medium text-gray-500">Table of Contents</p>
                   <ol class="mt-6 flex flex-col gap-1">
                     {toc.map((item) => (
@@ -141,7 +143,7 @@ const meta = formatMetaData({
                   </ol>
                 </nav>
               )}
-              <div class:list={['article-body min-w-0 lg:max-w-[800px] lg:flex-1', toc.length === 0 && 'mx-auto']} set:html={bodyHtml} />
+              <div class:list={['article-body min-w-0 lg:max-w-[800px] lg:flex-1', toc.length === 0 && 'mx-auto']} fd-animate="child-fade-in-bottom" set:html={bodyHtml} />
             </div>
           ) : (
             <div class="py-6 lg:py-10" />

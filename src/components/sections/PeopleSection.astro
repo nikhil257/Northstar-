@@ -24,9 +24,9 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
 
 <section class="bg-background section-padding">
   <Container size="xlarge">
-    <div class="flex flex-col items-start gap-4">
+    <div class="flex flex-col items-start gap-4" fd-animate="child-fade-in-bottom">
       {tag && <SectionTag text={tag} variant="solid" />}
-      {title && <h2 class="heading-h2 max-w-[857px]">{title}</h2>}
+      {title && <h2 class="heading-h2 max-w-[857px]" fd-animate="heading-anime">{title}</h2>}
       {description && <p class="text-body max-w-[741px] text-foreground-muted">{description}</p>}
     </div>
 
@@ -34,7 +34,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
       people.length > 0 && (
         <>
           {/* Touch / small screens: slider of cards */}
-          <ul class="people-slider -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 scroll-px-5 md:-mx-8 md:px-8 md:scroll-px-8 lg:hidden">
+          <ul class="people-slider -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 scroll-px-5 md:-mx-8 md:px-8 md:scroll-px-8 lg:hidden" fd-animate="child-fade-in-bottom">
             {people.map((p) => (
               <li class="w-[260px] shrink-0 snap-start md:w-[300px]">
                 <img
@@ -49,7 +49,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
             ))}
           </ul>
 
-          <div class="mt-6 flex gap-3 lg:hidden" data-people-controls>
+          <div class="mt-6 flex gap-3 lg:hidden" data-people-controls fd-animate="fade-in-bottom">
             <button type="button" class="people-arrow" data-people-prev aria-label="Previous person">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="M11 18l-6-6 6-6" /></svg>
             </button>
@@ -60,7 +60,7 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
 
           {/* Desktop: hover list + one sliding image window */}
           <div class="people relative mt-[120px] hidden lg:block" data-people>
-            <ul>
+            <ul fd-animate="child-fade-in-bottom">
               {people.map((p, i) => (
                 <li
                   class="person flex items-center justify-between border-b border-gray-700 py-3 text-2xl uppercase"

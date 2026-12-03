@@ -172,9 +172,21 @@ Breakpoints: `xsmall` 480, `small` 768, `medium` 992, `large` 1200, `xlarge` 144
 
 ---
 
+## Text wrapping
+
+Headings, paragraphs, list items, quotes, captions and labels use `text-wrap: pretty` (base layer in `global.css`), so the last line never holds a single word. Short two-line headings where `pretty` leaves a widow get `text-balance` (e.g. the stat band call-to-action title). Line breaks written into content (`\n` in pre-line headings such as "Building for / tomorrow.") are intentional and stay.
+
 ## Effects
 
-Scroll animations use `fd-animate` attributes (`fade-up`, `child-fade-up`, `heading-anime`, ...; values in `src/animations/initAnimations.js`); Lenis provides smooth scroll (`src/scripts/smooth-scroll.js`). Number roll-ups use `data-odometer` (`src/scripts/odometer.js`).
+Scroll animations use `fd-animate` attributes (engine and full list in `src/animations/initAnimations.js`):
+
+- Headings (`h1`/`h2`, including article body headings): `fd-animate="heading-anime"`, a split-text reveal where letters slide up inside each word.
+- Everything else: `fd-animate="fade-in-bottom"` on a single element, or `fd-animate="child-fade-in-bottom"` on a wrapper so each direct child fades in on its own. A child with its own `fd-animate` (e.g. the heading inside a tag + heading wrapper) keeps its own animation.
+- Items that scroll into view together play in page order (tag, heading, text, button, cards); a heading holds the next item back slightly. Everything on screen at load plays as the first sequence.
+- Card titles move with their card; they are not split.
+- Start states only apply under `html.fd-anim`, which is not set for visitors who prefer reduced motion (they see everything immediately).
+
+Lenis provides smooth scroll (`src/scripts/smooth-scroll.js`). Number roll-ups use `data-odometer` (`src/scripts/odometer.js`).
 
 **Number odometer:** add `data-odometer` to any element whose text is a number (`<p class="text-stat" data-odometer>92%</p>`) and each digit rolls to its value when the element scrolls into view (`src/scripts/odometer.js`, loaded once in `Layout.astro`; optional `data-odometer-duration="3"` in seconds, default 2.5). Non-digits (`%`, `×`, `,`, `$`) stay static, screen readers get the real text, and reduced-motion users see the final number. The element's size and position are unchanged by the animation. Used on the About stats (80, 56) and the testimonial stats (92%, 3×). The motion is a project spec, not taken from Figma. The only shadow in the design is the soft one on form fields (`.input-field`); do not add others.
 

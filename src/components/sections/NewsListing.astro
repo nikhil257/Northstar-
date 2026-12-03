@@ -35,7 +35,7 @@ const tabs = [
 
 <section class="bg-background py-12 lg:py-[60px]" data-news-listing data-per-page={perPage}>
   <Container size="xlarge">
-    <div class="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0 lg:py-5">
+    <div class="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0 lg:py-5" fd-animate="fade-in-bottom">
       <div class="relative flex min-w-max lg:min-w-0" role="group" aria-label="Filter articles by category">
         {
           tabs.map((t, i) => (
@@ -59,7 +59,7 @@ const tabs = [
       </div>
     </div>
 
-    <ul class="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-y-16" data-news-grid>
+    <ul class="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-y-16" data-news-grid fd-animate="child-fade-in-bottom">
       {
         articles.map((a, i) => (
           <li data-news-card data-category={a.category?.slug ?? ''} hidden={i >= perPage}>
@@ -87,7 +87,7 @@ const tabs = [
 
     <p class="mt-12 hidden text-body text-gray-500" data-news-empty>No articles in this category yet.</p>
 
-    <div class="mt-10 flex justify-center" data-news-more-wrap hidden={articles.length <= perPage}>
+    <div class="mt-10 flex justify-center" fd-animate="fade-in-bottom" data-news-more-wrap hidden={articles.length <= perPage}>
       <ButtonA text={loadMoreText} icon={false} data-news-more />
     </div>
   </Container>

@@ -43,7 +43,7 @@ const {
 
 <footer class="bg-secondary text-white">
   <Container size="xlarge" wrapperClass="section-padding-sm">
-    <div class="flex flex-col gap-12 md:flex-row md:justify-between">
+    <div class="flex flex-col gap-12 md:flex-row md:justify-between" fd-animate="child-fade-in-bottom">
       <a href="#top" class="link-underline self-start text-small uppercase text-white">Back to the top</a>
 
       <div class="flex flex-col gap-10 sm:flex-row sm:gap-20">
@@ -79,11 +79,11 @@ const {
       </div>
     </div>
 
-    <a href="/" aria-label="Northstar home" class="mt-[72px] block">
+    <a href="/" aria-label="Northstar home" class="mt-[72px] block" fd-animate="fade-in-bottom">
       <img src="/images/brand/footer-wordmark.svg" alt="Northstar" width="1313" height="250" class="h-auto w-full" />
     </a>
 
-    <div class="mt-10 flex flex-col gap-6 border-t border-footer-divider pt-6 text-small font-light text-on-dark-legal sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-10 flex flex-col gap-6 border-t border-footer-divider pt-6 text-small font-light text-on-dark-legal sm:flex-row sm:items-center sm:justify-between" fd-animate="child-fade-in-bottom">
       <p>© The NorthStar {new Date().getFullYear()}</p>
       <div class="flex flex-wrap items-center gap-6">
         {

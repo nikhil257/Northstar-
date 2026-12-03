@@ -34,12 +34,12 @@ const BOX = { w: 298, h: 311 };
 
 <section class="bg-background section-padding">
   <Container size="xlarge">
-    <div class="flex flex-col items-start gap-4">
+    <div class="flex flex-col items-start gap-4" fd-animate="child-fade-in-bottom">
       {tag && <SectionTag text={tag} />}
-      {title && <h2 class="heading-h2 max-w-[887px] whitespace-pre-line">{title}</h2>}
+      {title && <h2 class="heading-h2 max-w-[887px] whitespace-pre-line" fd-animate="heading-anime">{title}</h2>}
     </div>
 
-    <ul class="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 min-[560px]:grid-cols-2 lg:mt-[100px] lg:grid-cols-4 lg:gap-y-[74px]">
+    <ul class="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 min-[560px]:grid-cols-2 lg:mt-[100px] lg:grid-cols-4 lg:gap-y-[74px]" fd-animate="child-fade-in-bottom">
       {
         members.map((m) => {
           return (

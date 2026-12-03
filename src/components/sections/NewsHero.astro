@@ -23,8 +23,8 @@ const { title, description, featuredPost: post, buttonText = 'Read more' } = sec
 
 <section class="bg-royal pb-16 pt-36 text-white lg:pb-[60px] lg:pt-[201px]">
   <Container size="xlarge">
-    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-      {title && <h1 class="heading-h1 lg:w-[680px]">{title}</h1>}
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8" fd-animate="child-fade-in-bottom">
+      {title && <h1 class="heading-h1 lg:w-[680px]" fd-animate="heading-anime">{title}</h1>}
       {description && <p class="text-body lg:w-[504px] lg:shrink-0">{description}</p>}
     </div>
 
@@ -36,17 +36,18 @@ const { title, description, featuredPost: post, buttonText = 'Read more' } = sec
             class="block aspect-[681/536] w-full overflow-hidden lg:w-[51.9%] lg:max-w-[681px] lg:shrink-0"
             tabindex="-1"
             aria-hidden="true"
+            fd-animate="fade-in-bottom"
           >
             <NewsImage image={post.coverImage} width={1362} height={1072} position={post.coverPosition} loading="eager" />
           </a>
 
-          <div class="flex flex-col items-start gap-8 lg:w-[590px]">
+          <div class="flex flex-col items-start gap-8 lg:w-[590px]" fd-animate="child-fade-in-bottom">
             <p class="text-meta">
               <time datetime={post.publishedAt}>{formatNewsDate(post.publishedAt)}</time>
               {post.category?.title && <> | {post.category.title}</>}
             </p>
-            <div class="flex flex-col gap-3">
-              <h2 class="heading-article">
+            <div class="flex flex-col gap-3" fd-animate="child-fade-in-bottom">
+              <h2 class="heading-article" fd-animate="heading-anime">
                 <a href={newsPostUrl(post.slug)} class="hover:underline focus-visible:underline">{post.title}</a>
               </h2>
               {post.excerpt && <p class="text-body text-gray-100">{post.excerpt}</p>}
