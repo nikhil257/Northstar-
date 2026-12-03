@@ -40,7 +40,13 @@ const sections = [
   connectSectionContent,
 ];
 
-const meta = formatMetaData({ seo: page?.seo, defaultTitle: 'News and Insights | Northstar', pageUrl: '/news-and-insights' });
+const meta = formatMetaData({
+  seo: page?.seo,
+  defaultTitle: 'News and Insights | Northstar',
+  defaultDescription:
+    'News, spotlights and insights from Northstar on AI, deep tech and venture building, from our portfolio founders and team.',
+  pageUrl: '/news-and-insights',
+});
 ---
 
 <Layout meta={meta}>

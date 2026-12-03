@@ -74,9 +74,20 @@ const bodyHtml = article.body?.length
     })
   : '';
 
+// Meta description: SEO field, else the summary, else the opening of the body (trimmed to ~155 characters).
+const bodyIntro = (article.body ?? [])
+  .filter((block: any) => block._type === 'block' && (block.style ?? 'normal') === 'normal')
+  .map((block: any) => (block.children ?? []).map((child: any) => child.text ?? '').join(''))
+  .join(' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+const clip = (text: string, max = 155) =>
+  text.length <= max ? text : `${text.slice(0, max).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '')}…`;
+
 const meta = formatMetaData({
-  seo: { ...article.seo, metaTitle: article.seo?.metaTitle ?? `${article.title} | Northstar`, metaDescription: article.seo?.metaDescription ?? article.excerpt },
+  seo: article.seo,
   defaultTitle: `${article.title} | Northstar`,
+  defaultDescription: article.excerpt || (bodyIntro ? clip(bodyIntro) : undefined),
   pageUrl: `/news-and-insights/${article.slug}`,
   type: 'article',
 });

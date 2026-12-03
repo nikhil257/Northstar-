@@ -49,41 +49,43 @@ export type FormattedMeta = {
 export const formatMetaData = ({
   seo,
   defaultTitle,
+  defaultDescription,
   pageUrl,
   type = 'website',
 }: {
   seo?: SeoType | null;
   defaultTitle: string;
+  /** Used when the Sanity SEO description is empty (or the page has no Sanity document). */
+  defaultDescription?: string;
   pageUrl: string;
   type?: 'website' | 'article';
 }): FormattedMeta => {
   const metaImage = resolveOpenGraphImage(seo?.metaImage);
   const baseUrl = getBaseUrl();
+  const title = seo?.metaTitle || defaultTitle;
+  const description = seo?.metaDescription || defaultDescription;
 
   return {
-    title: seo?.metaTitle ?? defaultTitle,
-    description: seo?.metaDescription,
+    title,
+    description,
     keywords: seo?.seoKeywords,
     noIndex: Boolean(seo?.noIndex),
     canonical: new URL(pageUrl, baseUrl).toString(),
-    openGraph: seo?.openGraph
-      ? {
-          title: seo.openGraph.title || seo.metaTitle || undefined,
-          description: seo.openGraph.description || seo.metaDescription || undefined,
-          siteName: seo.openGraph.siteName || 'Northstar',
-          image: seo.openGraph.image ? resolveOpenGraphImage(seo.openGraph.image) : metaImage,
-          type,
-          url: new URL(pageUrl, baseUrl).toString(),
-        }
-      : undefined,
-    twitter: seo?.twitter
-      ? {
-          site: seo.twitter.site || undefined,
-          description: seo.openGraph?.description || seo.metaDescription || undefined,
-          title: seo.openGraph?.title || seo.metaTitle || undefined,
-          image: metaImage,
-        }
-      : undefined,
+    // Always emitted so shared links show the page title and description.
+    openGraph: {
+      title: seo?.openGraph?.title || title,
+      description: seo?.openGraph?.description || description,
+      siteName: seo?.openGraph?.siteName || 'Northstar',
+      image: seo?.openGraph?.image ? resolveOpenGraphImage(seo.openGraph.image) : metaImage,
+      type,
+      url: new URL(pageUrl, baseUrl).toString(),
+    },
+    twitter: {
+      site: seo?.twitter?.site || undefined,
+      title: seo?.openGraph?.title || title,
+      description: seo?.openGraph?.description || description,
+      image: metaImage,
+    },
     other: parseAdditionalMetaTags(seo?.additionalMetaTags),
   };
 };
