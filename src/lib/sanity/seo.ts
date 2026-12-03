@@ -70,7 +70,7 @@ export const formatMetaData = ({
       ? {
           title: seo.openGraph.title || seo.metaTitle || undefined,
           description: seo.openGraph.description || seo.metaDescription || undefined,
-          siteName: seo.openGraph.siteName || 'Astro Starter',
+          siteName: seo.openGraph.siteName || 'Northstar',
           image: seo.openGraph.image ? resolveOpenGraphImage(seo.openGraph.image) : metaImage,
           type,
           url: new URL(pageUrl, baseUrl).toString(),

@@ -244,8 +244,8 @@
 
 /* =========================
    LAYOUT UTILITIES
-   (documented in GUIDE.md as the shared vocabulary every
-   section/page should reach for before inventing a new class)
+   (the shared vocabulary every section/page should reach for
+   before inventing a new class)
 ========================= */
 .padding-global {
   padding-inline: var(--spacing-page-x-mobile);

@@ -1,7 +1,6 @@
 ---
-// The page-builder renderer: maps each Sanity `_type` to its section
-// component. To add a new section, add its component to SECTION_COMPONENTS
-// below and follow the rest of the recipe in GUIDE.md.
+// Section renderer: maps each section's `_type` to its component. To add a section, add its component to
+// SECTION_COMPONENTS below and its props type to types.ts.
 import Hero from './Hero.astro';
 import ChequeHero from './ChequeHero.astro';
 import NewsHero from './NewsHero.astro';
@@ -17,8 +16,6 @@ import WhyUsSection from './WhyUsSection.astro';
 import PeopleSection from './PeopleSection.astro';
 import TestimonialsSection from './TestimonialsSection.astro';
 import ConnectSection from './ConnectSection.astro';
-import Cta from './Cta.astro';
-import FeaturesSection from './FeaturesSection.astro';
 import type { Sections } from './types';
 
 interface Props {
@@ -43,8 +40,6 @@ const SECTION_COMPONENTS: Record<string, any> = {
   peopleSection: PeopleSection,
   testimonialsSection: TestimonialsSection,
   connectSection: ConnectSection,
-  cta: Cta,
-  featuresSection: FeaturesSection,
 };
 ---
 

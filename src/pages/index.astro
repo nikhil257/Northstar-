@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/layout/Navbar.astro';
 import PageSections from '../components/sections/PageSections.astro';
-import { getHomePage } from '../lib/sanity/queries';
 import { formatMetaData } from '../lib/sanity/seo';
 import { connectSectionContent } from '../lib/connectContent';
 import { testimonialsSectionContent } from '../lib/testimonialsContent';
@@ -23,7 +22,6 @@ import personPhotoB from '../assets/home/people/person-2.png';
 // Placeholder photos: alternate the two supplied images until real ones are added
 const personPhotos = [personPhotoA, personPhotoB];
 
-const homePage = await getHomePage();
 
 const fallbackSections = [
   {
@@ -129,8 +127,8 @@ const fallbackSections = [
 
 ];
 
-const sections = homePage?.pageSections?.length ? homePage.pageSections : fallbackSections;
-const meta = formatMetaData({ seo: homePage?.seo, defaultTitle: 'Northstar', pageUrl: '/' });
+const sections = fallbackSections;
+const meta = formatMetaData({ defaultTitle: 'Northstar', pageUrl: '/' });
 ---
 
 <Layout meta={meta}>

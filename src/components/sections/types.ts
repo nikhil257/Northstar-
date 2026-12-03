@@ -143,27 +143,6 @@ export type ContactHeroSection = {
   form?: Pick<ConnectSection, 'fields' | 'consentText' | 'buttonText' | 'successMessage'>;
 };
 
-export type CtaSection = {
-  _key?: string;
-  _type: 'cta';
-};
-
-export type FeatureCard = {
-  _key?: string;
-  title?: string;
-  description?: string;
-  image?: any;
-};
-
-export type FeaturesSection = {
-  _key?: string;
-  _type: 'featuresSection';
-  heading?: string;
-  description?: string;
-  buttons?: ButtonType[];
-  featureCards?: FeatureCard[];
-};
-
 export type ChequeHeroSection = {
   _key?: string;
   _type: 'chequeHero';
@@ -271,5 +250,5 @@ export type NewsListingSection = {
   loadMoreText?: string;
 };
 
-export type Section = HeroSection | ContactHeroSection | NewsHeroSection | NewsListingSection | ChequeHeroSection | CompaniesSection | TeamSection | StatBandSection | ApproachSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection | CtaSection | FeaturesSection;
+export type Section = HeroSection | ContactHeroSection | NewsHeroSection | NewsListingSection | ChequeHeroSection | CompaniesSection | TeamSection | StatBandSection | ApproachSection | AboutSection | PortfolioSection | WhyUsSection | PeopleSection | TestimonialsSection | ConnectSection;
 export type Sections = Section[];

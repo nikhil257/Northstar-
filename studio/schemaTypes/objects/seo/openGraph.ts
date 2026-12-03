@@ -27,7 +27,7 @@ export default defineField({
       name: 'siteName',
       title: 'Site Name',
       type: 'string',
-      description: 'Defaults to Astro Starter when left blank.',
+      description: 'Defaults to Northstar when left blank.',
     }),
     defineField({
       name: 'type',
