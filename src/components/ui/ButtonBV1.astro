@@ -1,0 +1,153 @@
+---
+/**
+ * VERSION 1 of the jelly button, kept for reference (preview on /style-guide, not used on any page).
+ * Superseded by the current ButtonA. Hover / keyboard focus: the neck between the label and the circle stretches
+ * 14px once and springs back like jelly (it does not stay stretched); the arrow slides out to the top right.
+ */
+interface Props {
+  text: string;
+  href?: string;
+  variant?: 'primary' | 'white';
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  [attr: string]: any;
+}
+
+const { text, href, variant = 'primary', type = 'button', class: className = '', ...rest } = Astro.props;
+
+const classes = ['jellyone-button', variant === 'white' ? 'jellyone-button-white' : '', className].filter(Boolean).join(' ');
+const Tag = href ? 'a' : 'button';
+const attrs = href ? { href } : { type };
+---
+
+<Tag class={classes} data-jellyone-button {...attrs} {...rest}>
+  <span class="jellyone-label">{text}</span>
+  <svg class="jellyone-notch" data-jellyone-notch viewBox="0 0 20.1846 25.6787" aria-hidden="true">
+    <path d="M0.282227 0C2.41771 3.24174 6.08854 5.38281 10.2607 5.38281C14.3973 5.38273 18.0414 3.27839 20.1846 0.0830078V25.1465C18.0414 21.9515 14.397 19.8477 10.2607 19.8477C5.8989 19.8477 2.08424 22.1871 0 25.6787V0H0.282227Z"></path>
+  </svg>
+  <span class="jellyone-icon" data-jellyone-icon aria-hidden="true">
+    <svg class="jellyone-arrow jellyone-arrow-out" viewBox="15 16 12 12" fill="none">
+      <path d="M15 28L27 16M15 16H27V28" stroke-width="1.5"></path>
+    </svg>
+    <svg class="jellyone-arrow jellyone-arrow-in" viewBox="15 16 12 12" fill="none">
+      <path d="M15 28L27 16M15 16H27V28" stroke-width="1.5"></path>
+    </svg>
+  </span>
+</Tag>
+
+<style is:global>
+  .jellyone-button {
+    --button-bg: var(--color-brand-black);
+    --button-fg: var(--color-brand-white);
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .jellyone-button-white {
+    --button-bg: var(--color-brand-white);
+    --button-fg: var(--color-brand-black);
+  }
+  .jellyone-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.6875rem;
+    margin-right: -5px;
+    padding: 6px 17px 7px 19px;
+    border-radius: var(--radius-button);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-medium);
+    line-height: 29.7px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .jellyone-notch {
+    flex: none;
+    width: 20.185px;
+    height: 25.679px;
+    margin-right: -5px;
+    fill: var(--button-bg);
+    transform-origin: 0 50%; /* stretches to the right, away from the label */
+  }
+  .jellyone-icon {
+    position: relative;
+    flex: none;
+    width: 42.724px;
+    height: 42.724px;
+    background-color: var(--button-bg);
+    clip-path: circle(50% at 50% 50%);
+  }
+  .jellyone-arrow {
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    overflow: visible;
+  }
+  .jellyone-arrow path {
+    stroke: var(--button-fg);
+  }
+  /* same as the primary button: the arrow leaves to the top right while a second one comes in from the bottom left */
+  .jellyone-arrow {
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .jellyone-arrow-in {
+    transform: translate(-30px, 30px);
+  }
+  .jellyone-button:hover .jellyone-arrow-out,
+  .jellyone-button:focus-visible .jellyone-arrow-out {
+    transform: translate(30px, -30px);
+  }
+  .jellyone-button:hover .jellyone-arrow-in,
+  .jellyone-button:focus-visible .jellyone-arrow-in {
+    transform: translate(0, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jellyone-arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const STRETCH = 14; // px the circle pulls away from the label (the button gets this much wider)
+
+  document.querySelectorAll<HTMLElement>('[data-jellyone-button]').forEach((button) => {
+    const notch = button.querySelector<HTMLElement>('[data-jellyone-notch]')!;
+    const icon = button.querySelector<HTMLElement>('[data-jellyone-icon]')!;
+
+    // Only the neck stretches: the circle (and its arrow) is pulled out to the right, the notch between it and
+    // the label is stretched to stay joined, then everything springs back with a wobble. The label does not move.
+    // One value (`pull`, px) drives both parts on every frame, so they can never come apart, even when the
+    // pointer goes in and out fast and a new jellyone starts in the middle of the last one.
+    const state = { pull: 0 };
+    const apply = () => {
+      icon.style.transform = `translate3d(${state.pull}px,0,0)`;
+      notch.style.transform = `scaleX(${1 + state.pull / notchWidth})`;
+    };
+    let notchWidth = 20.185;
+
+    const jellyone = () => {
+      if (reduceMotion.matches) return;
+      notchWidth = notch.offsetWidth || 20.185;
+      gsap.killTweensOf(state);
+      gsap
+        .timeline({ onUpdate: apply })
+        .to(state, { pull: STRETCH, duration: 0.2, ease: 'power2.out' })
+        .to(state, { pull: 0, duration: 1.2, ease: 'elastic.out(1.1, 0.3)' });
+    };
+
+    button.addEventListener('mouseenter', jellyone);
+    button.addEventListener('focus', () => button.matches(':focus-visible') && jellyone());
+  });
+</script>

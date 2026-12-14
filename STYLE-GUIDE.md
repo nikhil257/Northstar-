@@ -110,7 +110,7 @@ Defined in `@theme`. Use the **semantic** names in components; brand tokens are 
 
 ### Button (`<ButtonA>`)
 
-Pill label + notch + circular arrow icon (one shape in the design). Props: `text`, `variant` (`primary` default, black; `white` on blue), `href`, `type`. Label: Geist Medium 16 / 29.7 / -0.03em, 43px tall, `6px 17px 7px 19px` padding. Colors come from `--button-bg` / `--button-fg` set by `.button` and `.button-white`. Hover: the arrow exits to the top right while a second arrow slides in from the bottom left (clipped to the circle with `clip-path`, so one is visible at a time), reversing on hover out. This motion was specified by the project, not taken from Figma.
+Pill label + notch + circular arrow icon (one shape in the design). Props: `text`, `variant` (`primary` default, black; `white` on blue), `href`, `type`. Label: Geist Medium 16 / 29.7 / -0.03em, 43px tall, `6px 17px 7px 19px` padding. Colors come from `--button-bg` / `--button-fg` set by `.jelly-button` and `.jelly-button-white`. Hover (GSAP, project spec, not from Figma): the neck between the label and the circle stretches 14px (the circle is pulled right and the notch stretched to stay joined) and stays stretched while the pointer is on the button; on hover out it springs back with a jelly wobble (`elastic.out`). The arrow also exits to the top right while a second arrow slides in from the bottom left (clipped to the circle with `clip-path`). `icon={false}` renders the label pill only, with no motion. The first jelly version is kept as `ButtonBV1` on `/style-guide`. This motion was specified by the project, not taken from Figma.
 
 ### Navbar
 

@@ -5,6 +5,7 @@ import Container from '../components/ui/Container.astro';
 import Eyebrow from '../components/ui/Eyebrow.astro';
 import SectionTag from '../components/ui/SectionTag.astro';
 import ButtonA from '../components/ui/ButtonA.astro';
+import ButtonBV1 from '../components/ui/ButtonBV1.astro';
 
 const meta = {
   title: 'Style Guide | Northstar',
@@ -200,13 +201,23 @@ const spacing = [4, 8, 12, 16, 24, 32, 40, 60, 72, 80];
         <div class="grid gap-6 lg:grid-cols-2">
           <div class="border border-border p-8">
             <p class="heading-h6 mb-1">Button · primary</p>
-            <p class="text-small mb-6 text-foreground-muted">On light backgrounds. Geist Medium 16 / 29.7 / -0.03em, 43px tall.</p>
+            <p class="text-small mb-6 text-foreground-muted">On light backgrounds. Geist Medium 16 / 29.7 / -0.03em, 43px tall. Hover: the neck stretches and holds, springs back like jelly on hover out.</p>
             <ButtonA text="See all companies" href="#" />
           </div>
           <div class="bg-primary p-8 text-white">
             <p class="heading-h6 mb-1">Button · white</p>
             <p class="text-small mb-6 text-on-dark-legal">On blue backgrounds (navbar, hero).</p>
             <ButtonA text="Contact us" href="#" variant="white" />
+          </div>
+          <div class="border border-border p-8">
+            <p class="heading-h6 mb-1">Button · jelly v1 (saved)</p>
+            <p class="text-small mb-6 text-foreground-muted">Version 1: the neck stretches 14px and springs back like jelly on hover in.</p>
+            <ButtonBV1 text="See all companies" href="#" />
+          </div>
+          <div class="bg-primary p-8 text-white">
+            <p class="heading-h6 mb-1">Button · jelly v1 · white (saved)</p>
+            <p class="text-small mb-6 text-on-dark-legal">Same on blue backgrounds.</p>
+            <ButtonBV1 text="Contact us" href="#" variant="white" />
           </div>
           <div class="border border-border p-8">
             <p class="heading-h6 mb-1">SectionTag · outline (unused since the Figma update)</p>

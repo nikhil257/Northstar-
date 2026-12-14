@@ -1,20 +1,22 @@
 ---
 /**
- * Primary button: pill label + notch + circular arrow (one joined shape in Figma).
+ * Primary button: pill label + notch + circular arrow (one joined shape in Figma), with a jelly hover.
  *
  * Usage:  <ButtonA text="Contact us" href="/contact" />
  *
- * Hover / keyboard focus: the arrow slides diagonally out of the circle to the
- * top right while a second arrow slides in from the bottom left. On hover out
- * both return. The circle is clipped with `clip-path` (see `.button-icon` in
- * global.css), so only one arrow is visible at a time.
+ * Hover / keyboard focus (GSAP, see the script below):
+ * - the neck between the label and the circle stretches (the circle is pulled 14px to the right) and stays
+ *   stretched while the pointer is on the button; on hover out it springs back like jelly
+ * - the arrow exits to the top right while a second one slides in from the bottom left (clipped to the circle
+ *   with `clip-path`, so only one is visible at a time); both return on hover out
+ * The first jelly version is kept for reference in ButtonBV1.astro (shown on /style-guide).
  *
  * Props:
  * - `text` (required): label
  * - `href`: renders an <a>; without it a <button> is rendered
  * - `variant`: 'primary' (default, black) | 'white' (on blue backgrounds)
  * - `type`: button type when there is no `href`
- * - `icon`: false renders the pill label only (no notch or arrow), e.g. "Read all stories"
+ * - `icon`: false renders the pill label only (no notch or arrow, no jelly), e.g. "Read all stories"
  * - `class`: extra classes
  */
 interface Props {
@@ -24,29 +26,153 @@ interface Props {
   type?: 'button' | 'submit' | 'reset';
   icon?: boolean;
   class?: string;
-  [attr: string]: any; // extra attributes (data-*, aria-*) go on the element
+  [attr: string]: any;
 }
 
 const { text, href, variant = 'primary', type = 'button', icon = true, class: className = '', ...rest } = Astro.props;
 
-const classes = ['button', variant === 'white' ? 'button-white' : '', className].filter(Boolean).join(' ');
+const classes = ['jelly-button', variant === 'white' ? 'jelly-button-white' : '', className].filter(Boolean).join(' ');
 const Tag = href ? 'a' : 'button';
 const attrs = href ? { href } : { type };
 ---
 
-<Tag class={classes} {...attrs} {...rest}>
-  <span class="button-label">{text}</span>
+<Tag class={classes} data-jelly-button {...attrs} {...rest}>
+  <span class="jelly-label">{text}</span>
   {icon && (<>
-  <svg class="button-notch" viewBox="0 0 20.1846 25.6787" aria-hidden="true">
+  <svg class="jelly-notch" data-jelly-notch viewBox="0 0 20.1846 25.6787" aria-hidden="true">
     <path d="M0.282227 0C2.41771 3.24174 6.08854 5.38281 10.2607 5.38281C14.3973 5.38273 18.0414 3.27839 20.1846 0.0830078V25.1465C18.0414 21.9515 14.397 19.8477 10.2607 19.8477C5.8989 19.8477 2.08424 22.1871 0 25.6787V0H0.282227Z"></path>
   </svg>
-  <span class="button-icon" aria-hidden="true">
-    <svg class="button-arrow button-arrow-out" viewBox="15 16 12 12" fill="none">
+  <span class="jelly-icon" data-jelly-icon aria-hidden="true">
+    <svg class="jelly-arrow jelly-arrow-out" viewBox="15 16 12 12" fill="none">
       <path d="M15 28L27 16M15 16H27V28" stroke-width="1.5"></path>
     </svg>
-    <svg class="button-arrow button-arrow-in" viewBox="15 16 12 12" fill="none">
+    <svg class="jelly-arrow jelly-arrow-in" viewBox="15 16 12 12" fill="none">
       <path d="M15 28L27 16M15 16H27V28" stroke-width="1.5"></path>
     </svg>
   </span>
   </>)}
 </Tag>
+
+<style is:global>
+  .jelly-button {
+    --button-bg: var(--color-brand-black);
+    --button-fg: var(--color-brand-white);
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .jelly-label:only-child {
+    margin-right: 0;
+  }
+  .jelly-button-white {
+    --button-bg: var(--color-brand-white);
+    --button-fg: var(--color-brand-black);
+  }
+  .jelly-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.6875rem;
+    margin-right: -5px;
+    padding: 6px 17px 7px 19px;
+    border-radius: var(--radius-button);
+    background-color: var(--button-bg);
+    color: var(--button-fg);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-medium);
+    line-height: 29.7px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .jelly-notch {
+    flex: none;
+    width: 20.185px;
+    height: 25.679px;
+    margin-right: -5px;
+    fill: var(--button-bg);
+    transform-origin: 0 50%; /* stretches to the right, away from the label */
+  }
+  .jelly-icon {
+    position: relative;
+    flex: none;
+    width: 42.724px;
+    height: 42.724px;
+    background-color: var(--button-bg);
+    clip-path: circle(50% at 50% 50%);
+  }
+  .jelly-arrow {
+    position: absolute;
+    top: 16px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    overflow: visible;
+  }
+  .jelly-arrow path {
+    stroke: var(--button-fg);
+  }
+  /* same as the primary button: the arrow leaves to the top right while a second one comes in from the bottom left */
+  .jelly-arrow {
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .jelly-arrow-in {
+    transform: translate(-30px, 30px);
+  }
+  .jelly-button:hover .jelly-arrow-out,
+  .jelly-button:focus-visible .jelly-arrow-out {
+    transform: translate(30px, -30px);
+  }
+  .jelly-button:hover .jelly-arrow-in,
+  .jelly-button:focus-visible .jelly-arrow-in {
+    transform: translate(0, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jelly-arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const STRETCH = 14; // px the circle pulls away from the label (the button gets this much wider)
+
+  document.querySelectorAll<HTMLElement>('[data-jelly-button]').forEach((button) => {
+    const notch = button.querySelector<HTMLElement>('[data-jelly-notch]');
+    const icon = button.querySelector<HTMLElement>('[data-jelly-icon]');
+    if (!notch || !icon) return; // label-only button: no neck to stretch
+
+    // Only the neck stretches: the circle (and its arrow) is pulled out to the right, the notch between it and
+    // the label is stretched to stay joined, then everything springs back with a wobble. The label does not move.
+    // One value (`pull`, px) drives both parts on every frame, so they can never come apart, even when the
+    // pointer goes in and out fast and a new jelly starts in the middle of the last one.
+    const state = { pull: 0 };
+    const apply = () => {
+      icon.style.transform = `translate3d(${state.pull}px,0,0)`;
+      notch.style.transform = `scaleX(${1 + state.pull / notchWidth})`;
+    };
+    let notchWidth = 20.185;
+
+    // Hover in: stretch and hold. Hover out: spring back like jelly.
+    const stretchOut = () => {
+      notchWidth = notch.offsetWidth || 20.185;
+      gsap.killTweensOf(state);
+      gsap.to(state, { pull: reduceMotion.matches ? 0 : STRETCH, duration: 0.3, ease: 'power2.out', onUpdate: apply });
+    };
+    const release = () => {
+      gsap.killTweensOf(state);
+      gsap.to(state, { pull: 0, duration: reduceMotion.matches ? 0 : 1.2, ease: 'elastic.out(1.1, 0.3)', onUpdate: apply });
+    };
+
+    button.addEventListener('mouseenter', stretchOut);
+    button.addEventListener('mouseleave', release);
+    button.addEventListener('focus', () => button.matches(':focus-visible') && stretchOut());
+    button.addEventListener('blur', release);
+  });
+</script>
