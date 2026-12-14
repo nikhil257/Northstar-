@@ -13,8 +13,8 @@ import type { ChequeHeroSection } from './types';
  * Desktop (>= 1024px, motion allowed): "endless runner". The clock stays on its spot while the pills and
  * circles drift left toward it, and it slides up/down to dodge whatever is about to hit it, then settles
  * back to its home position. While the pointer is over the hero the visitor plays instead: the clock follows
- * the pointer's height, and the auto-dodging resumes when the pointer leaves. Touching a circle makes the clock
- * vibrate (the pills do not). Tablet and mobile keep the static composition.
+ * the pointer's height, and the auto-dodging resumes when the pointer leaves. The clock never passes through a
+ * shape, circle or pill: it stays in the clear stretch it is in. Pushing it against a circle makes it vibrate. Tablet and mobile keep the static composition.
  */
 interface Props {
   section: ChequeHeroSection;
@@ -67,7 +67,7 @@ const tickAngles = Array.from({ length: 12 }, (_, i) => i * 15);
     </div>
   </div>
 
-  <Container size="xlarge">
+  <Container size="xlarge" wrapperClass="w-full">
     <div class="flex flex-col gap-6 pb-16 pt-40 lg:-mx-[11.5px] lg:w-[1335px] lg:flex-row lg:items-end lg:gap-[75px] lg:p-0">
       <div class="flex flex-col gap-4 lg:w-[756px] lg:shrink-0" fd-animate="child-fade-in-bottom">
         {eyebrow && <p class="eyebrow">{eyebrow}</p>}
@@ -209,16 +209,28 @@ const tickAngles = Array.from({ length: 12 }, (_, i) => i * 15);
 
       // Hovering the hero hands the clock to the visitor (it follows the pointer); otherwise it dodges by itself
       const target = pointerY === null ? pickTarget() : Math.min(MAX_Y, Math.max(MIN_Y, pointerY));
-      clockY += (target - clockY) * (1 - Math.exp(-dt * (pointerY === null ? 5 : 12)));
-      // Contact: distance from the clock centre to the shape's capsule (pills and circles are both capsules)
-      const cx = CLOCK_X + CLOCK_SIZE / 2;
-      const touching = state.some((o) => {
-        if (o.w !== o.h) return false; // only the circles shake it; pills do not
-        const r = o.h / 2;
-        const nearestX = Math.min(Math.max(cx, o.x + r), o.x + o.w - r);
-        return Math.hypot(cx - nearestX, clockY - (o.y + r)) < r + CLOCK_SIZE / 2 - 4;
-      });
-      vibrate = touching ? 1 : Math.max(0, vibrate - dt * 4);
+      let next = clockY + (target - clockY) * (1 - Math.exp(-dt * (pointerY === null ? 5 : 12)));
+
+      // The clock never goes through a shape, circle or capsule alike: while a shape is level with the clock it
+      // may only move inside the clear stretch it is in. If a shape lands on it anyway, it slips out the nearest side.
+      const level = state.filter((s) => s.x < CLOCK_X + CLOCK_SIZE + GAP && s.x + s.w > CLOCK_X - GAP);
+      if (level.length) {
+        const clear = freeIntervals(blockedBy(level));
+        const here = clear.find(([lo, hi]) => clockY >= lo - 0.5 && clockY <= hi + 0.5);
+        if (here) next = Math.min(here[1], Math.max(here[0], next));
+        else if (clear.length) {
+          const exit = clear
+            .map(([lo, hi]) => Math.min(hi, Math.max(lo, clockY)))
+            .reduce((best, c) => (Math.abs(c - clockY) < Math.abs(best - clockY) ? c : best));
+          next = clockY + (exit - clockY) * Math.min(1, dt * 12);
+        }
+      }
+      clockY = next;
+
+      // The clock shakes when the visitor pushes it against a circle (it cannot get through)
+      const pushing =
+        pointerY !== null && level.some((o) => o.w === o.h && target > o.y - HALF - 2 && target < o.y + o.h + HALF + 2);
+      vibrate = pushing ? 1 : Math.max(0, vibrate - dt * 4);
       render();
       raf = requestAnimationFrame(tick);
     };
