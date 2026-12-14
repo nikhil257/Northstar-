@@ -1,5 +1,7 @@
 ---
 import Container from '../ui/Container.astro';
+// Inlined (not an <img>) so GSAP can draw its paths
+import wordmarkSvg from '../../../public/images/brand/footer-wordmark.svg?raw';
 
 /**
  * Site footer (Figma "home page" > Frame 2147294894, 1440 x 720). Included once from Layout.astro.
@@ -79,8 +81,8 @@ const {
       </div>
     </div>
 
-    <a href="/" aria-label="Northstar home" class="mt-[72px] block" fd-animate="fade-in-bottom">
-      <img src="/images/brand/footer-wordmark.svg" alt="Northstar" width="1313" height="250" class="h-auto w-full" />
+    <a href="/" aria-label="Northstar home" class="footer-wordmark mt-[72px] block [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" data-footer-wordmark>
+      <Fragment set:html={wordmarkSvg.replace('<svg ', '<svg aria-hidden="true" ')} />
     </a>
 
     <div class="mt-10 flex flex-col gap-6 border-t border-footer-divider pt-6 text-small font-light text-on-dark-legal sm:flex-row sm:items-center sm:justify-between" fd-animate="child-fade-in-bottom">
@@ -108,3 +110,61 @@ const {
     </div>
   </Container>
 </footer>
+
+<style is:global>
+  /* The wordmark is drawn in by footer-wordmark script; keep it hidden until that script has prepared the paths */
+  html.fd-anim [data-footer-wordmark] > svg {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /**
+   * Footer wordmark: when the top of the footer reaches the centre of the viewport the logo draws itself.
+   * Every stroke gets pathLength 100 and its dashoffset runs 100 -> 0, left to right. The anchor-point
+   * squares fade in as the lines pass, and the solid "Star" letters fill in once they are outlined.
+   */
+  const init = () => {
+    const link = document.querySelector<HTMLElement>('[data-footer-wordmark]');
+    const svg = link?.querySelector<SVGSVGElement>('svg');
+    const footer = document.querySelector('footer');
+    if (!link || !svg || !footer || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const byX = (a: SVGGraphicsElement, b: SVGGraphicsElement) => a.getBBox().x - b.getBBox().x;
+    const all = [...svg.querySelectorAll<SVGPathElement>('path')].filter((p) => !p.closest('mask'));
+    const strokes = all.filter((p) => p.getAttribute('stroke')).sort(byX);
+    const fills = all.filter((p) => p.getAttribute('fill') === 'white' && !p.getAttribute('stroke')).sort(byX);
+    const points = [...svg.querySelectorAll<SVGRectElement>('rect')].filter((r) => !r.closest('mask'));
+
+    // Solid letters without their own outline get one so they can be drawn too
+    fills.forEach((p) => {
+      p.setAttribute('stroke', 'white');
+      p.setAttribute('stroke-width', '1.92256');
+      strokes.push(p);
+    });
+
+    strokes.forEach((p) => p.setAttribute('pathLength', '100'));
+    gsap.set(strokes, { strokeDasharray: 100, strokeDashoffset: 100 });
+    gsap.set(fills, { fillOpacity: 0 });
+    gsap.set(points, { opacity: 0 });
+    svg.style.visibility = 'visible';
+
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' } });
+    const total = strokes.length;
+    strokes.forEach((p, i) => {
+      const major = p.getAttribute('stroke-width') === '1.92256';
+      tl.to(p, { strokeDashoffset: 0, duration: major ? 2.4 : 1.2, ease: major ? 'power1.inOut' : 'power2.out' }, (i / total) * 1.6);
+    });
+    tl.to(points, { opacity: 1, duration: 0.5, ease: 'none', stagger: { each: 0.01, from: 'start' } }, 0.6);
+    tl.to(fills, { fillOpacity: 1, duration: 0.9, ease: 'power1.out', stagger: 0.12 }, '-=0.9');
+
+    ScrollTrigger.create({ trigger: footer, start: 'top center', once: true, onEnter: () => tl.play() });
+  };
+
+  (document.fonts?.ready ?? Promise.resolve()).then(init);
+</script>
