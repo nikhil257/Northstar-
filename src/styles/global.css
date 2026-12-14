@@ -994,6 +994,13 @@ html.fd-anim [fd-animate="child-fade-in-right"] > :not([fd-animate]) {
   transform: translate3d(80px, 0, 0);
 }
 
+/* Home About numbers on desktop: invisible until odometer.js has built the reels (it sets opacity back to 1) */
+@media (min-width: 1024px) {
+  html.fd-anim [data-odometer='flow'] {
+    opacity: 0;
+  }
+}
+
 /* Split-text headings: each word is a mask, its letters start below it */
 [data-fd-word] {
   display: inline-block;
