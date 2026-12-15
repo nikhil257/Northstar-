@@ -146,12 +146,18 @@ function buildFlow(wrapper, rows) {
   const pad = parseFloat(first.cs.fontSize) * 0.15;
   const pitch = data.length > 1 ? data[1].top - first.top : first.lh * 1.1;
 
+  // Digits fade out toward the top and bottom edge of the reel (the fade sits inside the reel, so nothing spills over the heading
+  // above). It closes once the reels have landed, so the final numbers are never dimmed. The overlay only exists from 1024px,
+  // so tablet and mobile have no fade.
+  const fadeH = parseFloat(first.cs.fontSize) * 0.3;
+  const fade = 'linear-gradient(to bottom,transparent 0,#000 var(--f),#000 calc(100% - var(--f)),transparent 100%)';
   const overlay = document.createElement('span');
   overlay.dataset.odometerFlow = '';
   overlay.setAttribute('aria-hidden', 'true');
   overlay.style.cssText =
-    `position:absolute;left:0;width:${wWidth}px;top:${first.top - pad}px;height:${last.top + last.lh - first.top + pad * 2}px;` +
+    `--f:${fadeH}px;position:absolute;left:0;width:${wWidth}px;top:${first.top - pad}px;height:${last.top + last.lh - first.top + pad * 2}px;` +
     `overflow:hidden;pointer-events:none;display:block;visibility:visible;opacity:0;transform:none;white-space:pre;letter-spacing:0;` +
+    `-webkit-mask-image:${fade};mask-image:${fade};` +
     `font-family:${first.cs.fontFamily};font-size:${first.cs.fontSize};font-weight:${first.cs.fontWeight};color:${first.cs.color};`;
 
   // The group's fade-in CSS hides its direct children (visibility, opacity, 60px offset); the inline styles above
@@ -170,8 +176,7 @@ function buildFlow(wrapper, rows) {
   const strips = [];
   for (let d = 0; d < cols; d++) {
     const up = d % 2 === 0;
-    const turns = 1 + d; // right columns spin longer than left ones
-    const count = turns * 10 + 4;
+    const count = 8 + d * 4; // a few numbers pass by; the right column shows a few more than the left
     const strip = document.createElement('span');
     strip.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:0;will-change:transform';
     const anchor = data.find((r) => r.digits[d]);
@@ -191,8 +196,10 @@ function buildFlow(wrapper, rows) {
 
     const from = up ? 0 : -count * pitch;
     const to = up ? -count * pitch : 0;
-    tl.fromTo(strip, { y: from }, { y: to, duration: 3.4 + d, ease: 'power4.out' }, d * 0.15);
+    tl.fromTo(strip, { y: from }, { y: to, duration: 1.8 + d * 0.3, ease: 'power3.inOut' }, d * 0.15);
   }
+
+  tl.to(overlay, { '--f': '0px', duration: 0.5, ease: 'power1.out' }, '>');
 
   // Non-digit characters ("%", ",") stay put
   data.forEach((r) =>
