@@ -5,6 +5,8 @@ import PageSections from '../components/sections/PageSections.astro';
 import { formatMetaData } from '../lib/sanity/seo';
 import { connectSectionContent } from '../lib/connectContent';
 import { statBandSectionContent } from '../lib/statBandContent';
+import committedCapitalImage from '../assets/first-cheque/approach/committed-capital-partnership.png';
+import dealByDealImage from '../assets/first-cheque/approach/one-to-one-deal-by-deal.png';
 import tessiqPhoto from '../assets/first-cheque/companies/tessiq.jpg';
 import daniel_park from '../assets/first-cheque/team/daniel-park.png';
 import arjun_mehta from '../assets/first-cheque/team/arjun-mehta.png';
@@ -32,8 +34,8 @@ const sections = [
     items: [
       { title: '50% equity & 50% no-cap note', description: 'We lead and invest $2-5M, split as equity and note' },
       // Copy for the next two tabs is a placeholder: not in the design yet
-      { title: 'Committed capital partnership', description: 'Placeholder: we commit our capital up front, so you can plan the next stage with confidence.' },
-      { title: 'One-to-one, deal-by-deal', description: 'Placeholder: every deal is structured around the founder and the company, not a template.' },
+      { title: 'Committed capital partnership', description: 'Placeholder: we commit our capital up front, so you can plan the next stage with confidence.', image: committedCapitalImage },
+      { title: 'One-to-one, deal-by-deal', description: 'Placeholder: every deal is structured around the founder and the company, not a template.', image: dealByDealImage },
     ],
   },
   statBandSectionContent,
