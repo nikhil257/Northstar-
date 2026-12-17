@@ -88,12 +88,20 @@ const imageUrl = (image: any): string => (typeof image === 'string' ? image : (i
   .person {
     letter-spacing: 0.02em;
     line-height: 1.5;
+    transition: border-color 0.3s ease;
+  }
+  /* Rows rest dimmed; the hovered one comes to full strength. The text and rule are dimmed, not the row itself,
+     so the section's fade-in (which animates the row's opacity) still plays. Devices without hover stay at 100%. */
+  .person span {
     transition: opacity 0.3s ease;
   }
-  /* All rows are full strength; while the pointer is on the list, every row except the hovered one dims */
-  /* !important: the section's fade-in leaves an inline opacity: 1 on every row */
-  .people ul:hover .person:not(:hover) {
-    opacity: 0.2 !important;
+  @media (hover: hover) {
+    .person:not(:hover) {
+      border-color: color-mix(in srgb, var(--color-gray-700) 20%, transparent);
+    }
+    .person:not(:hover) span {
+      opacity: 0.2;
+    }
   }
   /* Figma: 333 x 429 window, 12.5px left of centre. It follows the pointer vertically (JS sets the translate). */
   .people-window {

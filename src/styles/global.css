@@ -455,7 +455,7 @@
 .company-card-text {
   font-size: 1rem;
   line-height: 1.5rem;
-  letter-spacing: -0.08em; /* tracking used by most cards in Figma (-1.28px) */
+  letter-spacing: normal;
 }
 .company-card-name,
 .company-card-desc {
@@ -668,7 +668,7 @@
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.25rem;
-  background-color: var(--color-background-secondary);
+  background-color: color-mix(in srgb, var(--color-background-secondary) 50%, var(--color-background)); /* beige at half strength */
 }
 .testimonial-main {
   display: flex;

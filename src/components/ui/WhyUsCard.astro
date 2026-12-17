@@ -8,10 +8,11 @@
  * Props:
  * - `icon` (required): 24px SVG shown in the bordered tile
  * - `title`, `description` (required)
- * - `tone`: 'beige' (default, #f2e6d3) | 'white'
+ * - `tone`: fill at rest, 'beige' (default, #f2e6d3) | 'white'. Every card turns white on hover
  * - `bordered`: draws the 1px #c3c3c3 border (default true)
  * - `decor`: decorative SVGs placed at the top of the card (x/y in px from the card's top left,
- *   `flip` mirrors vertically). Clipped by the card edges.
+ *   `flip` mirrors vertically). Clipped by the card edges. `tint` is for the see-through white shapes:
+ *   they are painted through a mask so they can turn beige when the card turns white on hover.
  * - `class`: extra classes
  */
 interface Decor {
@@ -21,6 +22,7 @@ interface Decor {
   width: number;
   height: number;
   flip?: boolean;
+  tint?: boolean;
 }
 interface Props {
   icon: string;
@@ -35,7 +37,7 @@ interface Props {
 const { icon, title, description, tone = 'beige', bordered = true, decor = [], class: className = '' } = Astro.props;
 
 const classes = [
-  'relative flex min-h-[420px] flex-col justify-end overflow-hidden border px-6 pb-9 lg:h-[593px] lg:pl-[25px] lg:pr-6',
+  'group relative flex min-h-[420px] flex-col justify-end overflow-hidden border px-6 pb-9 lg:h-[593px] lg:pl-[25px] lg:pr-6 transition-colors duration-500 hover:bg-background',
   tone === 'white' ? 'bg-background' : 'bg-background-secondary',
   bordered ? 'border-gray-300' : 'border-transparent',
   className,
@@ -46,15 +48,18 @@ const classes = [
 
 <article class={classes}>
   {
-    decor.map((d) => (
-      <img
-        src={d.src}
-        alt=""
-        aria-hidden="true"
-        class="pointer-events-none absolute max-w-none select-none"
-        style={`left:${d.x}px;top:${d.y}px;width:${d.width}px;height:${d.height}px;${d.flip ? 'transform:scaleY(-1);' : ''}`}
-      />
-    ))
+    decor.map((d) => {
+      const box = `left:${d.x}px;top:${d.y}px;width:${d.width}px;height:${d.height}px;${d.flip ? 'transform:scaleY(-1);' : ''}`;
+      return d.tint ? (
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute bg-background transition-colors duration-500 group-hover:bg-background-secondary"
+          style={`${box}-webkit-mask:url(${d.src}) 0 0 / 100% 100% no-repeat;mask:url(${d.src}) 0 0 / 100% 100% no-repeat;`}
+        />
+      ) : (
+        <img src={d.src} alt="" aria-hidden="true" class="pointer-events-none absolute max-w-none select-none" style={box} />
+      );
+    })
   }
 
   <div class="relative flex max-w-[366px] flex-col gap-4">
