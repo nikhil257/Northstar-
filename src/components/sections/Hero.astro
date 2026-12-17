@@ -15,37 +15,15 @@ interface Props {
 const { section } = Astro.props;
 const { eyebrow, title, description } = section;
 
-/**
- * The background is the Figma export as is, prepared here for its animation:
- * - the export draws the graph paper with two <pattern> fills, which can't be animated line by line,
- *   so they are swapped for real <line>s with the same spacing, colour and dash (data-hero-line)
- * - everything after the graph paper is the diagrams, wrapped in one group (data-hero-art)
- */
-const [, W, H] = (heroBgSvg.match(/^<svg width="(\d+)" height="(\d+)"/) ?? []).map(Number);
-const lines = (x0: number, y0: number, dx: number, dy: number, attrs: string) => {
-  let out = '';
-  for (let x = x0; x <= W; x += dx) if (x >= 0) out += `<line data-hero-line="y" x1="${x}" y1="0" x2="${x}" y2="${H}" ${attrs}/>`;
-  for (let y = y0; y <= H; y += dy) if (y >= 0) out += `<line data-hero-line="x" x1="0" y1="${y}" x2="${W}" y2="${y}" ${attrs}/>`;
-  return out;
-};
-const grid =
-  lines(-43, -7, 78, 51, 'stroke="#46A8EE" stroke-opacity="0.22" stroke-width="0.85" stroke-dasharray="4.16 3.12" stroke-dashoffset="2.08"') +
-  lines(-105, -58, 156, 102, 'stroke="#39A8F5" stroke-opacity="0.6" stroke-width="0.5"');
-
-// Where the graph paper starts and the diagrams start in the export. Stop the build if a re-export changes this.
-const gridStart = heroBgSvg.indexOf('<g id="Group">');
+// The graph paper is there from the start; only the diagrams drawn on it animate. They are everything after the
+// graph paper in the export, wrapped here in one group (data-hero-art). Stop the build if a re-export changes this.
 const artStart = heroBgSvg.indexOf('<g id="Group_5"');
 const defsStart = heroBgSvg.indexOf('<defs>');
-if (!W || gridStart < 0 || artStart < 0 || defsStart < 0) throw new Error('hero-bg.svg: layers not found, update Hero.astro');
+if (artStart < 0 || defsStart < 0) throw new Error('hero-bg.svg: diagram layers not found, update Hero.astro');
 const artEnd = heroBgSvg.lastIndexOf('</g>', defsStart); // closes the export's root group
 
 // `slice` is the SVG equivalent of object-fit: cover
-const heroBg = (
-  heroBgSvg.slice(0, gridStart) +
-  `<g data-hero-grid>${grid}</g>` +
-  `<g data-hero-art>${heroBgSvg.slice(artStart, artEnd)}</g>` +
-  heroBgSvg.slice(artEnd)
-).replace(
+const heroBg = `${heroBgSvg.slice(0, artStart)}<g data-hero-art>${heroBgSvg.slice(artStart, artEnd)}</g>${heroBgSvg.slice(artEnd)}`.replace(
   /^<svg width="\d+" height="\d+"/,
   '<svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"',
 );
@@ -73,8 +51,8 @@ const heroBg = (
 </section>
 
 <style is:global>
-  /* Only the blue is there at first; the script reveals the drawing (html.fd-anim = motion allowed) */
-  html.fd-anim [data-hero-bg]:not([data-hero-ready]) :is([data-hero-grid], [data-hero-art]) {
+  /* Only the blue graph paper is there at first; the script reveals the diagrams (html.fd-anim = motion allowed) */
+  html.fd-anim [data-hero-bg]:not([data-hero-ready]) [data-hero-art] {
     visibility: hidden;
   }
 </style>

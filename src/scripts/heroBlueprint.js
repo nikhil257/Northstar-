@@ -1,8 +1,7 @@
-// Home hero background: 1. only the blue, 2. the diagrams draw themselves, 3. the graph lines sweep in.
+// Home hero background: the blue graph paper is there from the start, then the diagrams on it draw themselves.
 import gsap from 'gsap';
 
-const DRAW_FROM = 0.4; // the blue is alone for this long
-const GRID_FROM = 2.6; // the graph paper starts as the diagrams finish
+const DRAW_FROM = 0.4; // the graph paper is alone for this long
 
 /**
  * The export keeps many lines in one <path>, dashes included (each dash is its own piece).
@@ -23,8 +22,7 @@ function splitPath(path) {
 
 function play(root) {
   const art = root.querySelector('[data-hero-art]');
-  const grid = root.querySelector('[data-hero-grid]');
-  if (!art || !grid) return;
+  if (!art) return;
 
   const tl = gsap.timeline();
   const strokes = [...art.querySelectorAll('path[stroke]')];
@@ -50,21 +48,7 @@ function play(root) {
   });
   tl.from(labels, { opacity: 0, duration: 0.5, ease: 'power1.out', stagger: { amount: 0.8 } }, DRAW_FROM + 0.9);
 
-  // Graph lines: vertical ones run down, horizontal ones run across (the end point moves, so dashes stay dashes)
-  ['x', 'y'].forEach((axis) => {
-    const lines = [...grid.querySelectorAll(`[data-hero-line="${axis}"]`)];
-    const end = axis === 'x' ? 'x2' : 'y2';
-    // read the full lengths before the start state (0) overwrites them
-    const full = lines.map((line) => +line.getAttribute(end));
-    tl.fromTo(
-      lines,
-      { attr: { [end]: 0 }, opacity: 0 },
-      { attr: { [end]: (i) => full[i] }, opacity: 1, duration: 1.2, ease: 'power2.inOut', stagger: { amount: 0.6 } },
-      GRID_FROM,
-    );
-  });
-
-  // Every start state is set by now, so the layers can be shown
+  // Every start state is set by now, so the diagrams can be shown
   root.setAttribute('data-hero-ready', '');
 }
 
