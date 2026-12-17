@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Container from '../ui/Container.astro';
-import heroBg from '../../assets/home/hero-bg.png';
+// Inlined (not an <img>) so the drawing's layers can be animated
+import heroBgSvg from '../../assets/home/hero-bg.svg?raw';
 import type { HeroSection } from './types';
 
 /**
@@ -14,18 +14,48 @@ interface Props {
 
 const { section } = Astro.props;
 const { eyebrow, title, description } = section;
+
+/**
+ * The background is the Figma export as is, prepared here for its animation:
+ * - the export draws the graph paper with two <pattern> fills, which can't be animated line by line,
+ *   so they are swapped for real <line>s with the same spacing, colour and dash (data-hero-line)
+ * - everything after the graph paper is the diagrams, wrapped in one group (data-hero-art)
+ */
+const [, W, H] = (heroBgSvg.match(/^<svg width="(\d+)" height="(\d+)"/) ?? []).map(Number);
+const lines = (x0: number, y0: number, dx: number, dy: number, attrs: string) => {
+  let out = '';
+  for (let x = x0; x <= W; x += dx) if (x >= 0) out += `<line data-hero-line="y" x1="${x}" y1="0" x2="${x}" y2="${H}" ${attrs}/>`;
+  for (let y = y0; y <= H; y += dy) if (y >= 0) out += `<line data-hero-line="x" x1="0" y1="${y}" x2="${W}" y2="${y}" ${attrs}/>`;
+  return out;
+};
+const grid =
+  lines(-43, -7, 78, 51, 'stroke="#46A8EE" stroke-opacity="0.22" stroke-width="0.85" stroke-dasharray="4.16 3.12" stroke-dashoffset="2.08"') +
+  lines(-105, -58, 156, 102, 'stroke="#39A8F5" stroke-opacity="0.6" stroke-width="0.5"');
+
+// Where the graph paper starts and the diagrams start in the export. Stop the build if a re-export changes this.
+const gridStart = heroBgSvg.indexOf('<g id="Group">');
+const artStart = heroBgSvg.indexOf('<g id="Group_5"');
+const defsStart = heroBgSvg.indexOf('<defs>');
+if (!W || gridStart < 0 || artStart < 0 || defsStart < 0) throw new Error('hero-bg.svg: layers not found, update Hero.astro');
+const artEnd = heroBgSvg.lastIndexOf('</g>', defsStart); // closes the export's root group
+
+// `slice` is the SVG equivalent of object-fit: cover
+const heroBg = (
+  heroBgSvg.slice(0, gridStart) +
+  `<g data-hero-grid>${grid}</g>` +
+  `<g data-hero-art>${heroBgSvg.slice(artStart, artEnd)}</g>` +
+  heroBgSvg.slice(artEnd)
+).replace(
+  /^<svg width="\d+" height="\d+"/,
+  '<svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" class="block h-full w-full"',
+);
 ---
 
 <section class="relative isolate overflow-hidden bg-primary text-white lg:h-[825px]">
-  <!-- Background grid image: always covers the whole hero (object-fit: cover), however wide the screen; multiply @ 40% -->
-  <Image
-    src={heroBg}
-    alt=""
-    width={1080}
-    height={705}
-    loading="eager"
-    class="pointer-events-none absolute inset-0 -z-10 h-full w-full max-w-none object-cover opacity-40 mix-blend-multiply"
-  />
+  <!-- Blueprint drawing (Figma "blueprint-background", the export's own size): covers the whole hero at any width -->
+  <div class="pointer-events-none absolute inset-0 -z-10" data-hero-bg set:html={heroBg} />
+  <!-- Overlay in the drawing's own blue: quietens the lines behind the text. Raise /50 to fade them more -->
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[#073cb0]/50" aria-hidden="true"></div>
 
   <Container size="xlarge">
     <div class="mx-auto max-w-[936px] pb-20 pt-40 lg:pb-0 lg:pt-[310px]" fd-animate="child-fade-in-bottom">
@@ -41,3 +71,14 @@ const { eyebrow, title, description } = section;
     </div>
   </Container>
 </section>
+
+<style is:global>
+  /* Only the blue is there at first; the script reveals the drawing (html.fd-anim = motion allowed) */
+  html.fd-anim [data-hero-bg]:not([data-hero-ready]) :is([data-hero-grid], [data-hero-art]) {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  import '../../scripts/heroBlueprint.js';
+</script>
